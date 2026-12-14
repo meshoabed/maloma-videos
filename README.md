@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="090-list-flicker-one-item/">090 · الليستة بترعش كل ما أحدث عنصر واحد؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="089-godot-diagonal-speed/">089 · اللاعب بيمشي أسرع وهو مايل؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
