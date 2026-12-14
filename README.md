@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="050-permission-denied-after-update/">050 · ليه الصلاحية بقت مرفوضة لوحدها بعد التحديث؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="049-play-rejects-release/">049 · ليه جوجل بلاي بيرفض الـ release؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
