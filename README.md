@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="062-crash-on-back/">062 · ليه التطبيق بيقع لما أرجع للشاشة اللي قبلها؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="061-http-fails-in-app/">061 · ليه الرابط بيفتح في المتصفح وبيفشل جوه التطبيق؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
