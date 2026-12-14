@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="056-nested-lazy-column/">056 · ليه الشاشة بتقع لما أحط ليستة جوه ليستة؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="055-one-failure-fails-all/">055 · ليه لما ريكوست واحد يفشل كل الريكوستات بتفشل؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
