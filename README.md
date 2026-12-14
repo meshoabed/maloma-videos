@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="054-crash-after-json/">054 · ليه التطبيق بيقع بعد ما البيانات وصلت؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="053-fails-on-mobile-data/">053 · ليه التطبيق شغال على الواي فاي وبيفشل على الداتا؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
