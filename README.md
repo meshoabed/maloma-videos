@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="046-godot-falls-through-floor/">046 · الشخصية بتنزل من الأرض في Godot؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="045-arabic-plurals/">045 · الأرقام في العربي بتطلع غلط في التطبيق؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
