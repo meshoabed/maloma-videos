@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3ede4">
-<script>if(new URLSearchParams(location.search).has('app'))document.documentElement.classList.add('in-app');</script>
 <title>معلومة برمجية على السريع — مكتبة الفيديوهات</title>
 <style>
   :root{
@@ -49,10 +48,9 @@
     gap:14px;
   }
   .card{
+    all:unset;
     cursor:pointer;
     display:flex;flex-direction:column;
-    text-align:start;
-    -webkit-tap-highlight-color:transparent;
     background:var(--card);
     border:1px solid var(--line);
     border-radius:14px;
@@ -98,23 +96,6 @@
   }
   .meta{font-size:11.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
   .chip{background:rgba(47,107,255,.1);color:var(--blue-ink);border-radius:999px;padding:0 7px;font-size:11px}
-  .dl{
-    margin-top:6px;
-    display:flex;align-items:center;justify-content:center;gap:6px;
-    min-height:38px;padding:7px 10px;
-    border:1px solid rgba(47,107,255,.35);
-    border-radius:10px;
-    background:rgba(47,107,255,.07);
-    color:var(--blue-ink);
-    font-size:12.5px;font-weight:700;
-    text-decoration:none;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .dl:active{background:rgba(47,107,255,.18)}
-  .dl svg{width:15px;height:15px;flex:0 0 auto}
-  /* جوه تطبيق الأندرويد الهيدر بتاع التطبيق هو اللي بيبان */
-  .in-app header{display:none}
-  .in-app main{padding-top:14px}
   footer{max-width:1100px;margin:0 auto;padding:6px 16px 34px;color:var(--muted);font-size:12px;text-align:center}
 
   /* viewer */
@@ -177,6 +158,7 @@
 <script>
 // إضافة فيديو = سطر واحد هنا
 const VIDEOS = [
+  { n:'008', title:'!! هو اللي بيوقع تطبيقك؟', dir:'008-null-assertion-crash', file:'null-assertion-crash-1080x1920.mp4', poster:'poster.jpg', duration:'0:34', date:'2026-12-14', status:'جاهز' },
   { n:'007', title:'ليه الإشعار مش بيظهر على الموبايل الجديد؟', dir:'007-notification-permission', file:'notification-permission-1080x1920.mp4', poster:'poster.jpg', duration:'0:34', date:'2026-12-14', status:'جاهز' },
   { n:'006', title:'الـ debug شغال والـ release بيكراش؟', dir:'006-release-crash', file:'release-crash-1080x1920.mp4', poster:'poster.jpg', duration:'0:34', date:'2026-12-14', status:'جاهز' },
   { n:'005', title:'ألف Thread بيوقعوا التطبيق و 10 آلاف coroutine عادي؟', dir:'005-threads-vs-coroutines', file:'threads-vs-coroutines-1080x1920.mp4', poster:'poster.jpg', duration:'0:36', date:'2026-12-14', status:'جاهز' },
@@ -192,24 +174,10 @@ const player = document.getElementById('vplayer');
 const vtitle = document.getElementById('vtitle');
 document.getElementById('count').textContent = VIDEOS.length + ' فيديو';
 
-// اسم الملف اللي بيتحمل: عنوان الفيديو بدل اسم عشوائي
-function downloadName(v){
-  const clean = v.title
-    .replace(/[\\\/:*?"<>|؟،؛,.;!']/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-    .slice(0, 60);
-  return v.n + '-' + clean + '.mp4';
-}
-
 VIDEOS.forEach(v => {
-  const href = v.dir + '/' + v.file;
-  const name = downloadName(v);
-  const card = document.createElement('div');
+  const card = document.createElement('button');
   card.className = 'card';
-  card.tabIndex = 0;
-  card.setAttribute('role', 'button');
+  card.type = 'button';
   card.setAttribute('aria-label', 'تشغيل: ' + v.title);
   card.innerHTML =
     '<div class="thumb">' +
@@ -220,31 +188,8 @@ VIDEOS.forEach(v => {
     '<div class="body">' +
       '<div class="title">' + v.n + ' · ' + v.title + '</div>' +
       '<div class="meta"><span class="chip">' + v.status + '</span><span>' + v.date + '</span></div>' +
-      '<a class="dl" href="' + href + '" download="' + name + '" rel="noopener" aria-label="تحميل: ' + v.title + '">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>' +
-        '<span>تحميل</span>' +
-      '</a>' +
     '</div>';
-
-  card.addEventListener('click', e => {
-    if (e.target.closest('.dl')) return;
-    open(v);
-  });
-  card.addEventListener('keydown', e => {
-    if (e.target !== card) return;
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(v); }
-  });
-
-  const dl = card.querySelector('.dl');
-  dl.addEventListener('click', e => {
-    e.stopPropagation();
-    // جوه تطبيق الأندرويد: التطبيق هو اللي بيحفظ الفيديو على الموبايل
-    if (window.MalomaApp && typeof window.MalomaApp.download === 'function') {
-      e.preventDefault();
-      window.MalomaApp.download(href, name, v.title);
-    }
-  });
-
+  card.addEventListener('click', () => open(v));
   grid.appendChild(card);
 });
 

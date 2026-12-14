@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="008-null-assertion-crash/">008 · !! هو اللي بيوقع تطبيقك؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="007-notification-permission/">007 · ليه الإشعار مش بيظهر على الموبايل الجديد؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
