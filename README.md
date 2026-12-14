@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="093-coroutine-after-screen-off/">093 · قفلت الشاشة والكوروتين لسه شغال؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="092-background-copy-toast/">092 · النسخ بقى بيظهر للمستخدم من غير ما تعمله؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
