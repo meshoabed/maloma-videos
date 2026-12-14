@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="044-token-refresh-loop/">044 · الـ token refresh بيلف في حلقة؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="043-logging-token-leak/">043 · الإنترسيبتور بيطبع الـ token في الـ Log؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
