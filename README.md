@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="055-one-failure-fails-all/">055 · ليه لما ريكوست واحد يفشل كل الريكوستات بتفشل؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="054-crash-after-json/">054 · ليه التطبيق بيقع بعد ما البيانات وصلت؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
