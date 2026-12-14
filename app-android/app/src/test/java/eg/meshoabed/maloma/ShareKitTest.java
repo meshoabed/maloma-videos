@@ -30,6 +30,7 @@ import java.io.IOException;
  * بيختبر الحاجات اللي بتكسر المشاركة والتحميل على الموبايل:
  * اللينك النسبي اللي جاي من الصفحة، الـ content:// URI، وإن البروفايدر بيقدّم نفس البايتس.
  */
+// بيشتغل على JVM بنسخة أندرويد حقيقية (Robolectric)، مش على الموبايل
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34)
 public class ShareKitTest {
