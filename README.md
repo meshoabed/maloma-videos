@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="060-file-save-mobile/">060 · ليه الملف مش بيتحفظ على الموبايل؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="059-game-small-mobile/">059 · ليه اللعبة طالعة صغيرة على الموبايل في جودو؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
