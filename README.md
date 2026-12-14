@@ -1,2 +1,28 @@
-# maloma-videos
-أرشيف فيديوهات قناة «معلومة برمجية على السريع»: كل فيديو في فولدر باسمه، جواه الفيديو النهائي وملف فيه العنوان والوصف والكابشن والتاريخ والحالة.
+<div dir="rtl" align="right">
+
+<h1>أرشيف فيديوهات «معلومة برمجية على السريع»</h1>
+
+<p>القناة: <a href="https://www.youtube.com/@maloma_barmagia">youtube.com/@maloma_barmagia</a></p>
+
+<p>كل فيديو له فولدر باسمه: رقم وتسلسل واسم قصير، جوّاه الفيديو النهائي <code>.mp4</code> وملف <code>video.md</code> فيه العنوان والوصف ونص الكابشن والتاريخ والحالة. الأحدث فوق.</p>
+
+<p>الحالات: <b>مسودة</b> = لسه بيتظبط، <b>جاهز</b> = خلص ومستني النشر، <b>منشور</b> = على يوتيوب ومعه اللينك.</p>
+
+<table dir="rtl">
+  <thead>
+    <tr>
+      <th align="right">الفيديو</th>
+      <th align="right">الحالة</th>
+      <th align="right">التاريخ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="right"><a href="001-opener/">001 · الافتتاحية</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
