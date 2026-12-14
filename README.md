@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="021-recomposition-too-much/">021 · الـ recomposition بتحصل كتير؟ الأسباب والحل</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="020-anr-freeze/">020 · الـ ANR: ليه التطبيق بيتجمد وبعدين بيقفل؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
