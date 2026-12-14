@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="026-list-item-reuse/">026 · ليه النص اللي كتبته بينتقل لعنصر تاني لما بمسح عنصر؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="025-runtime-missing-lib/">025 · ليه مكتبة بتقع في الرن مع إنها موجودة في الـ gradle؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
