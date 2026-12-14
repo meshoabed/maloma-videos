@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="080-lazy-list-key-state/">080 · الليستة بتاخد حالة العنصر الغلط لما تترتب من جديد؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="079-foreach-return-nonlocal/">079 · الـ return جوه forEach طلعت من الدالة كلها؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
