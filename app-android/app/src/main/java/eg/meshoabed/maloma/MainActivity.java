@@ -107,6 +107,10 @@ public class MainActivity extends Activity {
         findViewById(R.id.retry).setOnClickListener(v -> reloadPage());
         findViewById(R.id.refresh).setOnClickListener(v -> reloadPage());
 
+        // رقم النسخة في الهيدر: أي سكرين شوت بيورّي أي بناء شغال على الموبايل
+        ((TextView) findViewById(R.id.subtitle))
+                .setText(getString(R.string.subtitle) + " · v" + BuildConfig.VERSION_NAME);
+
         applyWindowInsets(findViewById(R.id.content));
         setupWebView();
         registerDownloadReceiver();
@@ -479,10 +483,29 @@ public class MainActivity extends Activity {
      * ولو DownloadManager رفض أو فشل بنكمّل بتحميل عادي على thread تاني.
      */
     private void startShare(String url, String filename, String title, String caption) {
+        try {
+            startShareInner(url, filename, title, caption);
+        } catch (Throwable t) {
+            // أي استثناء مش متوقع لازم يبان برقم سببه، مش برسالة عامة
+            Log.e(TAG, "share crashed for " + url, t);
+            shareInFlight = false;
+            fallbackRunning = false;
+            hideDownloadBar();
+            shareFailed("crash");
+        }
+    }
+
+    /** كل فشل في المشاركة بيطلع برقم السبب وبرقم نسخة التطبيق. */
+    private void shareFailed(String reason) {
+        Log.w(TAG, "share failed: " + reason + " | version " + BuildConfig.VERSION_NAME + " | " + shareUrl);
+        toast(getString(R.string.share_failed_reason, reason) + " · " + BuildConfig.VERSION_NAME);
+    }
+
+    private void startShareInner(String url, String filename, String title, String caption) {
         String abs = ShareKit.absoluteUrl(url);
         if (abs == null) {
             Log.w(TAG, "share rejected url: " + url);
-            toast(getString(R.string.share_failed_reason, "url"));
+            shareFailed("url");
             return;
         }
         if (shareInFlight) {
@@ -493,7 +516,7 @@ public class MainActivity extends Activity {
         File dir = ShareKit.shareDir(this);
         if (!dir.exists() && !dir.mkdirs()) {
             Log.w(TAG, "share dir not writable: " + dir);
-            toast(getString(R.string.share_failed_reason, "storage"));
+            shareFailed("storage");
             return;
         }
 
@@ -615,14 +638,14 @@ public class MainActivity extends Activity {
             Log.w(TAG, "share cannot replace " + target);
             shareInFlight = false;
             hideDownloadBar();
-            toast(getString(R.string.share_failed_reason, "rename"));
+            shareFailed("rename");
             return;
         }
         if (!part.renameTo(target)) {
             Log.w(TAG, "share rename failed " + part + " -> " + target);
             shareInFlight = false;
             hideDownloadBar();
-            toast(getString(R.string.share_failed_reason, "rename"));
+            shareFailed("rename");
             return;
         }
         shareInFlight = false;
@@ -636,7 +659,7 @@ public class MainActivity extends Activity {
         if (shareUrl == null || sharePartFile == null || shareTarget == null) {
             shareInFlight = false;
             hideDownloadBar();
-            toast(getString(R.string.share_failed_reason, why));
+            shareFailed(why);
             return;
         }
         fallbackRunning = true;
@@ -696,15 +719,15 @@ public class MainActivity extends Activity {
                 if (result != null) {
                     if (part.exists()) part.delete();
                     Log.w(TAG, "share gave up: " + result + " for " + url);
-                    toast(getString(R.string.share_failed_reason, result));
+                    shareFailed(result);
                     return;
                 }
                 if (target.exists() && !target.delete()) {
-                    toast(getString(R.string.share_failed_reason, "rename"));
+                    shareFailed("rename");
                     return;
                 }
                 if (!part.renameTo(target)) {
-                    toast(getString(R.string.share_failed_reason, "rename"));
+                    shareFailed("rename");
                     return;
                 }
                 doShare(target, shareTitle, shareCaption);
@@ -726,9 +749,18 @@ public class MainActivity extends Activity {
 
     /** شيت المشاركة بملف الفيديو نفسه عن طريق content:// — مش file://. */
     private void doShare(File file, String title, String caption) {
+        try {
+            doShareInner(file, title, caption);
+        } catch (Throwable t) {
+            Log.e(TAG, "share intent crashed", t);
+            shareFailed("crash");
+        }
+    }
+
+    private void doShareInner(File file, String title, String caption) {
         if (file == null || !file.exists() || file.length() == 0) {
             Log.w(TAG, "share file missing: " + file);
-            toast(getString(R.string.share_failed_reason, "file"));
+            shareFailed("file");
             return;
         }
         Intent send = ShareKit.buildShareIntent(this, file, title, caption);

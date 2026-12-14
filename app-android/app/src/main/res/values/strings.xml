@@ -14,7 +14,6 @@
     <string name="press_back_again">دوس رجوع تاني عشان تقفل التطبيق</string>
     <string name="preparing_share">بيتجهز للمشاركة…</string>
     <string name="share_chooser">شارك الفيديو على</string>
-    <string name="share_failed">مش قادر أجهّز الفيديو للمشاركة. جرب تاني.</string>
     <string name="no_share_app">مفيش تطبيق على الموبايل يقدر يستقبل الفيديو.</string>
     <string name="share_failed_reason">مش قادر أنزّل الفيديو (%1$s)</string>
 </resources>
