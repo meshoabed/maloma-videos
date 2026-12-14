@@ -72,6 +72,11 @@ final class ShareKit {
         return new File(base, "share");
     }
 
+    /** الملف المؤقت اللي بننزّل فيه قبل ما نغيّر اسمه للاسم النهائي. */
+    static File partFileFor(File target) {
+        return new File(target.getParentFile(), target.getName() + ".part");
+    }
+
     static Uri shareUri(String packageName, String fileName) {
         return Uri.parse("content://" + packageName + ".fileprovider/share/" + Uri.encode(fileName));
     }

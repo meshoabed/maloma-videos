@@ -35,6 +35,11 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 /**
  * مكتبة فيديوهات «معلومة برمجية على السريع» كتطبيق.
@@ -67,10 +72,17 @@ public class MainActivity extends Activity {
     private String lastTitle;
     private int collisionRetries = 0;
 
+    private static final long SHARE_TIMEOUT_MS = 90000L;
+
     private long shareDownloadId = -1L;
+    private String shareUrl = "";
     private String shareTitle = "";
     private String shareCaption = "";
     private File shareTarget;
+    private File sharePartFile;
+    private long shareStartedAt = 0L;
+    private boolean shareInFlight = false;
+    private boolean fallbackRunning = false;
     private String pendingUrl;
     private String pendingName;
     private String pendingTitle;
@@ -461,53 +473,70 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- share
 
-    /** بينزّل الفيديو في فولدر التطبيق الخاص (لو مش موجود) وبعدين بيفتح شيت المشاركة. */
+    /**
+     * بينزّل الفيديو في فولدر التطبيق الخاص (لو مش موجود) وبعدين بيفتح شيت المشاركة.
+     * التنزيل بيتم في ملف ".part" وبعدين يتغيّر اسمه، فالملف الناقص عمره ما بيتشارك،
+     * ولو DownloadManager رفض أو فشل بنكمّل بتحميل عادي على thread تاني.
+     */
     private void startShare(String url, String filename, String title, String caption) {
         String abs = ShareKit.absoluteUrl(url);
         if (abs == null) {
             Log.w(TAG, "share rejected url: " + url);
-            toast(getString(R.string.share_failed));
+            toast(getString(R.string.share_failed_reason, "url"));
             return;
         }
-        url = abs;
+        if (shareInFlight) {
+            toast(getString(R.string.preparing_share));
+            return;
+        }
         String name = ShareKit.safeFileName(filename);
         File dir = ShareKit.shareDir(this);
         if (!dir.exists() && !dir.mkdirs()) {
-            toast(getString(R.string.share_failed));
+            Log.w(TAG, "share dir not writable: " + dir);
+            toast(getString(R.string.share_failed_reason, "storage"));
             return;
         }
+
         File target = new File(dir, name);
+        shareUrl = abs;
+        shareTarget = target;
+        sharePartFile = ShareKit.partFileFor(target);
         shareTitle = (title == null || title.trim().isEmpty()) ? name : title.trim();
         shareCaption = caption == null ? "" : caption.trim();
-        shareTarget = target;
 
         if (target.exists() && target.length() > 0) {
             doShare(target, shareTitle, shareCaption);
             return;
         }
+        if (sharePartFile.exists()) {
+            sharePartFile.delete();
+        }
 
         DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
         if (dm == null) {
-            toast(getString(R.string.share_failed));
+            startFallbackDownload("no-manager");
             return;
         }
-        DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
+        DownloadManager.Request req = new DownloadManager.Request(Uri.parse(abs));
         req.setMimeType("video/mp4");
         req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_HIDDEN);
         try {
-            req.setDestinationInExternalFilesDir(this, null, "share/" + name);
+            // نفس الملف اللي هنقراه بعدين — مصدر واحد للحقيقة
+            req.setDestinationUri(Uri.fromFile(sharePartFile));
         } catch (Exception e) {
-            Log.e(TAG, "share destination failed", e);
-            toast(getString(R.string.share_failed));
+            Log.e(TAG, "share destination failed for " + abs, e);
+            startFallbackDownload("destination");
             return;
         }
         try {
             shareDownloadId = dm.enqueue(req);
         } catch (Exception e) {
-            Log.e(TAG, "share download failed", e);
-            toast(getString(R.string.share_failed));
+            Log.e(TAG, "share enqueue failed for " + abs, e);
+            startFallbackDownload("enqueue");
             return;
         }
+        shareInFlight = true;
+        shareStartedAt = System.currentTimeMillis();
         showDownloadBar(getString(R.string.preparing_share));
         handler.removeCallbacks(shareTick);
         handler.postDelayed(shareTick, 400);
@@ -518,33 +547,51 @@ public class MainActivity extends Activity {
         public void run() {
             if (shareDownloadId < 0) return;
             DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
-            if (dm == null) return;
+            if (dm == null) {
+                shareDownloadId = -1L;
+                startFallbackDownload("no-manager");
+                return;
+            }
+            if (System.currentTimeMillis() - shareStartedAt > SHARE_TIMEOUT_MS) {
+                Log.w(TAG, "share download timed out for " + shareUrl);
+                try {
+                    dm.remove(shareDownloadId);
+                } catch (Exception ignored) {
+                }
+                shareDownloadId = -1L;
+                startFallbackDownload("timeout");
+                return;
+            }
             Cursor c = null;
             try {
                 c = dm.query(new DownloadManager.Query().setFilterById(shareDownloadId));
-                if (c != null && c.moveToFirst()) {
-                    int status = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
-                    if (status == DownloadManager.STATUS_SUCCESSFUL) {
-                        shareDownloadId = -1L;
-                        hideDownloadBar();
-                        doShare(shareTarget, shareTitle, shareCaption);
-                        return;
-                    }
-                    if (status == DownloadManager.STATUS_FAILED) {
-                        shareDownloadId = -1L;
-                        hideDownloadBar();
-                        toast(getString(R.string.share_failed));
-                        return;
-                    }
-                    long done = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
-                    long total = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
-                    if (total > 0) {
-                        dlProgress.setIndeterminate(false);
-                        dlProgress.setProgress((int) Math.min(100, done * 100 / total));
-                        dlText.setText(getString(R.string.preparing_share));
-                    } else {
-                        dlProgress.setIndeterminate(true);
-                    }
+                if (c == null || !c.moveToFirst()) {
+                    Log.w(TAG, "share download row gone for " + shareUrl);
+                    shareDownloadId = -1L;
+                    startFallbackDownload("id-gone");
+                    return;
+                }
+                int status = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+                if (status == DownloadManager.STATUS_SUCCESSFUL) {
+                    shareDownloadId = -1L;
+                    finishShareDownload();
+                    return;
+                }
+                if (status == DownloadManager.STATUS_FAILED) {
+                    int reason = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON));
+                    Log.w(TAG, "share download failed: reason=" + reason + " url=" + shareUrl);
+                    shareDownloadId = -1L;
+                    startFallbackDownload(String.valueOf(reason));
+                    return;
+                }
+                long done = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
+                long total = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+                if (total > 0) {
+                    dlProgress.setIndeterminate(false);
+                    dlProgress.setProgress((int) Math.min(100, done * 100 / total));
+                    dlText.setText(getString(R.string.preparing_share));
+                } else {
+                    dlProgress.setIndeterminate(true);
                 }
             } catch (Exception e) {
                 Log.w(TAG, "share progress query failed", e);
@@ -555,14 +602,136 @@ public class MainActivity extends Activity {
         }
     };
 
+    /** التنزيل خلص: نغيّر اسم .part للاسم النهائي و بعدها نشارك. */
+    private void finishShareDownload() {
+        File part = sharePartFile;
+        File target = shareTarget;
+        if (part == null || target == null || !part.exists() || part.length() == 0) {
+            Log.w(TAG, "share part missing after download for " + shareUrl);
+            startFallbackDownload("empty");
+            return;
+        }
+        if (target.exists() && !target.delete()) {
+            Log.w(TAG, "share cannot replace " + target);
+            shareInFlight = false;
+            hideDownloadBar();
+            toast(getString(R.string.share_failed_reason, "rename"));
+            return;
+        }
+        if (!part.renameTo(target)) {
+            Log.w(TAG, "share rename failed " + part + " -> " + target);
+            shareInFlight = false;
+            hideDownloadBar();
+            toast(getString(R.string.share_failed_reason, "rename"));
+            return;
+        }
+        shareInFlight = false;
+        hideDownloadBar();
+        doShare(target, shareTitle, shareCaption);
+    }
+
+    /** خطة بديلة: تحميل عادي بـ HttpURLConnection لو DownloadManager رفض أو فشل. */
+    private void startFallbackDownload(final String why) {
+        if (fallbackRunning) return;
+        if (shareUrl == null || sharePartFile == null || shareTarget == null) {
+            shareInFlight = false;
+            hideDownloadBar();
+            toast(getString(R.string.share_failed_reason, why));
+            return;
+        }
+        fallbackRunning = true;
+        shareInFlight = true;
+        showDownloadBar(getString(R.string.preparing_share));
+        Log.w(TAG, "share falling back to a plain download (" + why + ") for " + shareUrl);
+
+        final String url = shareUrl;
+        final File part = sharePartFile;
+        final File target = shareTarget;
+        new Thread(() -> {
+            String error = null;
+            try {
+                if (part.exists() && !part.delete()) {
+                    throw new IOException("cannot clear " + part);
+                }
+                HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(20000);
+                conn.setInstanceFollowRedirects(true);
+                conn.setRequestProperty("User-Agent", "maloma-videos-android");
+                int code = conn.getResponseCode();
+                if (code != HttpURLConnection.HTTP_OK) {
+                    error = String.valueOf(code);
+                } else {
+                    long total = conn.getContentLengthLong();
+                    InputStream in = conn.getInputStream();
+                    FileOutputStream out = new FileOutputStream(part);
+                    byte[] buf = new byte[64 * 1024];
+                    long done = 0;
+                    long lastPublish = 0;
+                    int n;
+                    while ((n = in.read(buf)) > 0) {
+                        out.write(buf, 0, n);
+                        done += n;
+                        long now = System.currentTimeMillis();
+                        if (now - lastPublish > 250) {
+                            lastPublish = now;
+                            publishShareProgress(done, total);
+                        }
+                    }
+                    out.close();
+                    in.close();
+                    if (part.length() == 0) {
+                        error = "empty";
+                    }
+                }
+            } catch (Exception e) {
+                Log.w(TAG, "share fallback failed for " + url, e);
+                error = "net";
+            }
+            final String result = error;
+            runOnUiThread(() -> {
+                fallbackRunning = false;
+                shareInFlight = false;
+                hideDownloadBar();
+                if (result != null) {
+                    if (part.exists()) part.delete();
+                    Log.w(TAG, "share gave up: " + result + " for " + url);
+                    toast(getString(R.string.share_failed_reason, result));
+                    return;
+                }
+                if (target.exists() && !target.delete()) {
+                    toast(getString(R.string.share_failed_reason, "rename"));
+                    return;
+                }
+                if (!part.renameTo(target)) {
+                    toast(getString(R.string.share_failed_reason, "rename"));
+                    return;
+                }
+                doShare(target, shareTitle, shareCaption);
+            });
+        }, "share-fallback").start();
+    }
+
+    private void publishShareProgress(final long done, final long total) {
+        runOnUiThread(() -> {
+            if (total > 0) {
+                dlProgress.setIndeterminate(false);
+                dlProgress.setProgress((int) Math.min(100, done * 100 / total));
+            } else {
+                dlProgress.setIndeterminate(true);
+            }
+            dlText.setText(getString(R.string.preparing_share));
+        });
+    }
+
     /** شيت المشاركة بملف الفيديو نفسه عن طريق content:// — مش file://. */
     private void doShare(File file, String title, String caption) {
         if (file == null || !file.exists() || file.length() == 0) {
-            toast(getString(R.string.share_failed));
+            Log.w(TAG, "share file missing: " + file);
+            toast(getString(R.string.share_failed_reason, "file"));
             return;
         }
         Intent send = ShareKit.buildShareIntent(this, file, title, caption);
-
         Intent chooser = Intent.createChooser(send, getString(R.string.share_chooser));
         chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         try {

@@ -129,6 +129,28 @@ public class ShareKitTest {
         }
     }
 
+    @Test
+    public void partFileSitsNextToTheTarget() {
+        File target = new File("/tmp/share/083-عنوان.mp4");
+        assertEquals("083-عنوان.mp4.part", ShareKit.partFileFor(target).getName());
+        assertEquals("/tmp/share", ShareKit.partFileFor(target).getParent());
+    }
+
+    @Test
+    public void aFinishedPartFileBecomesTheShareableFile() throws IOException {
+        Context ctx = RuntimeEnvironment.getApplication();
+        File target = new File(ShareKit.shareDir(ctx), "083-part.mp4");
+        File part = ShareKit.partFileFor(target);
+        writeFile(part, new byte[]{4, 5, 6});
+        assertTrue(part.exists());
+        if (target.exists()) {
+            assertTrue(target.delete());
+        }
+        assertTrue(part.renameTo(target));
+        assertFalse(part.exists());
+        assertArrayEquals(new byte[]{4, 5, 6}, readAll(target));
+    }
+
     private ShareFileProvider provider(Context ctx) {
         ShareFileProvider provider = new ShareFileProvider();
         ProviderInfo info = new ProviderInfo();
@@ -148,6 +170,18 @@ public class ShareKitTest {
         } finally {
             out.close();
         }
+    }
+
+    private static byte[] readAll(File file) throws IOException {
+        FileInputStream in = new FileInputStream(file);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[4096];
+        int n;
+        while ((n = in.read(buf)) > 0) {
+            out.write(buf, 0, n);
+        }
+        in.close();
+        return out.toByteArray();
     }
 
     private static byte[] readAll(ParcelFileDescriptor fd) throws IOException {
