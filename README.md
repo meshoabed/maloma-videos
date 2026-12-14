@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="040-broadcast-receiver-silent/">040 · الـ BroadcastReceiver مش بيتنادى؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="039-keyboard-covers-field/">039 · الكيبورد بيغطي الخانة اللي بكتب فيها؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
