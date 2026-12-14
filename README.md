@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="085-shallow-copy-mutation/">085 · غيّرت في النسخة ولقيت الأصل اتغير؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="084-screen-not-updating/">084 · الشاشة مش بتتحدث لما أغير القيمة؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
