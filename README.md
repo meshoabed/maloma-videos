@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="073-library-build-fails/">073 · ضفت مكتبة والـ build بقى بيرفض يكمبايل؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="072-picked-file-lost/">072 · الملف اللي المستخدم اختاره بيقفل بعد الريستارت؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
