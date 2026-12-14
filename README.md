@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="035-godot-area2d-signal/">035 · ليه إشارة الـ Area2D مش بتشتغل في جودو؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="034-godot-export-inspector/">034 · ليه الـ export مش ظاهر في الـ Inspector في جودو؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
