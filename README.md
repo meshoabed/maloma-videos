@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="023-reload-current-scene/">023 · كل رصاصة بتعيد المرحلة؟ reload_current_scene مش الحل</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="022-signal-double-connect/">022 · السكور بيزيد اتنين من ضربة واحدة؟ السيجنال متوصل مرتين</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
