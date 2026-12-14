@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="082-enemy-dies-still-attacks/">082 · العدو بيموت وبيكمل يضربك؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="081-list-last-item-hidden/">081 · آخر عنصر في الليستة مستخبي تحت الشريط؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
