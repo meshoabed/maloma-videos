@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="006-release-crash/">006 · الـ debug شغال والـ release بيكراش؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="005-threads-vs-coroutines/">005 · ألف Thread بيوقعوا التطبيق و 10 آلاف coroutine عادي؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
