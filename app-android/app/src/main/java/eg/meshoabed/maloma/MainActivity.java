@@ -4,6 +4,7 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.DownloadManager;
 import android.content.BroadcastReceiver;
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -33,6 +34,8 @@ import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import java.io.File;
 
 /**
  * مكتبة فيديوهات «معلومة برمجية على السريع» كتطبيق.
@@ -64,6 +67,11 @@ public class MainActivity extends Activity {
     private String lastUrl;
     private String lastTitle;
     private int collisionRetries = 0;
+
+    private long shareDownloadId = -1L;
+    private String shareTitle = "";
+    private String shareCaption = "";
+    private File shareTarget;
     private String pendingUrl;
     private String pendingName;
     private String pendingTitle;
@@ -296,6 +304,15 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void share(String url, String filename, String title, String caption) {
+            final String u = url;
+            final String f = filename;
+            final String t = title;
+            final String c = caption;
+            runOnUiThread(() -> startShare(u, f, t, c));
+        }
+
+        @JavascriptInterface
         public String appVersion() {
             return BuildConfig.VERSION_NAME;
         }
@@ -440,6 +457,124 @@ public class MainActivity extends Activity {
         }
     };
 
+    // ---------------------------------------------------------------- share
+
+    /** بينزّل الفيديو في فولدر التطبيق الخاص (لو مش موجود) وبعدين بيفتح شيت المشاركة. */
+    private void startShare(String url, String filename, String title, String caption) {
+        if (url == null || !url.startsWith("https://")) {
+            toast(getString(R.string.share_failed));
+            return;
+        }
+        String name = safeFileName(filename);
+        File base = getExternalFilesDir(null);
+        if (base == null) base = getCacheDir();
+        File dir = new File(base, "share");
+        if (!dir.exists() && !dir.mkdirs()) {
+            toast(getString(R.string.share_failed));
+            return;
+        }
+        File target = new File(dir, name);
+        shareTitle = (title == null || title.trim().isEmpty()) ? name : title.trim();
+        shareCaption = caption == null ? "" : caption.trim();
+        shareTarget = target;
+
+        if (target.exists() && target.length() > 0) {
+            doShare(target, shareTitle, shareCaption);
+            return;
+        }
+
+        DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+        if (dm == null) {
+            toast(getString(R.string.share_failed));
+            return;
+        }
+        DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
+        req.setMimeType("video/mp4");
+        req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_HIDDEN);
+        req.setDestinationUri(Uri.fromFile(target));
+        try {
+            shareDownloadId = dm.enqueue(req);
+        } catch (Exception e) {
+            Log.e(TAG, "share download failed", e);
+            toast(getString(R.string.share_failed));
+            return;
+        }
+        showDownloadBar(getString(R.string.preparing_share));
+        handler.removeCallbacks(shareTick);
+        handler.postDelayed(shareTick, 400);
+    }
+
+    private final Runnable shareTick = new Runnable() {
+        @Override
+        public void run() {
+            if (shareDownloadId < 0) return;
+            DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+            if (dm == null) return;
+            Cursor c = null;
+            try {
+                c = dm.query(new DownloadManager.Query().setFilterById(shareDownloadId));
+                if (c != null && c.moveToFirst()) {
+                    int status = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+                    if (status == DownloadManager.STATUS_SUCCESSFUL) {
+                        shareDownloadId = -1L;
+                        hideDownloadBar();
+                        doShare(shareTarget, shareTitle, shareCaption);
+                        return;
+                    }
+                    if (status == DownloadManager.STATUS_FAILED) {
+                        shareDownloadId = -1L;
+                        hideDownloadBar();
+                        toast(getString(R.string.share_failed));
+                        return;
+                    }
+                    long done = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
+                    long total = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+                    if (total > 0) {
+                        dlProgress.setIndeterminate(false);
+                        dlProgress.setProgress((int) Math.min(100, done * 100 / total));
+                        dlText.setText(getString(R.string.preparing_share));
+                    } else {
+                        dlProgress.setIndeterminate(true);
+                    }
+                }
+            } catch (Exception e) {
+                Log.w(TAG, "share progress query failed", e);
+            } finally {
+                if (c != null) c.close();
+            }
+            handler.postDelayed(this, 500);
+        }
+    };
+
+    /** شيت المشاركة بملف الفيديو نفسه عن طريق content:// — مش file://. */
+    private void doShare(File file, String title, String caption) {
+        if (file == null || !file.exists() || file.length() == 0) {
+            toast(getString(R.string.share_failed));
+            return;
+        }
+        Uri uri = Uri.parse("content://" + getPackageName() + ".fileprovider/share/"
+                + Uri.encode(file.getName()));
+        String text = caption.isEmpty() ? title : title + "\n\n" + caption;
+
+        Intent send = new Intent(Intent.ACTION_SEND);
+        send.setType("video/mp4");
+        send.putExtra(Intent.EXTRA_STREAM, uri);
+        send.putExtra(Intent.EXTRA_TEXT, text);
+        send.putExtra(Intent.EXTRA_TITLE, title);
+        send.putExtra(Intent.EXTRA_SUBJECT, title);
+        send.setClipData(ClipData.newRawUri(title, uri));
+        send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+        Intent chooser = Intent.createChooser(send, getString(R.string.share_chooser));
+        chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        try {
+            startActivity(chooser);
+        } catch (Exception e) {
+            Log.e(TAG, "no share target", e);
+            toast(getString(R.string.no_share_app));
+        }
+    }
+
     private final BroadcastReceiver downloadReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -516,6 +651,10 @@ public class MainActivity extends Activity {
             handler.removeCallbacks(tick);
             handler.postDelayed(tick, 400);
         }
+        if (shareDownloadId >= 0) {
+            handler.removeCallbacks(shareTick);
+            handler.postDelayed(shareTick, 400);
+        }
     }
 
     @Override
@@ -524,6 +663,7 @@ public class MainActivity extends Activity {
         web.onPause();
         web.pauseTimers();
         handler.removeCallbacks(tick);
+        handler.removeCallbacks(shareTick);
     }
 
     @Override
