@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="091-integer-division-zero/">091 · الحسبة طلعت صفر ومفيش أي خطأ؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="090-list-flicker-one-item/">090 · الليستة بترعش كل ما أحدث عنصر واحد؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
