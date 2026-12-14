@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="020-anr-freeze/">020 · الـ ANR: ليه التطبيق بيتجمد وبعدين بيقفل؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="019-release-null-data/">019 · ليه البيانات بترجع null في الـ release build؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
