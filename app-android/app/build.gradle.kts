@@ -13,8 +13,8 @@ android {
         applicationId = "eg.meshoabed.maloma"
         minSdk = 24
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
 
     signingConfigs {
@@ -48,5 +48,21 @@ android {
 
     lint {
         abortOnError = false
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+}
+
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.14.1")
+}
+
+// كل بناء release بيشغّل اختبارات الوحدة الأول (المشاركة والتحميل)
+tasks.whenTaskAdded {
+    if (name == "assembleRelease") {
+        dependsOn("testReleaseUnitTest")
     }
 }

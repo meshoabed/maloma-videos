@@ -357,7 +357,8 @@ function downloadName(v){
 }
 
 VIDEOS.forEach(v => {
-  const href = v.dir + '/' + v.file;
+  // لينك كامل: التطبيق بيبعته للـ DownloadManager والـ Intent، والمسار النسبي مش كفاية
+  const href = new URL(v.dir + '/' + v.file, location.href).href;
   const name = downloadName(v);
   const card = document.createElement('div');
   card.className = 'card';
@@ -457,7 +458,7 @@ document.getElementById('close').addEventListener('click', close);
 if (SHARE_READY) {
   document.getElementById('vshare').addEventListener('click', () => {
     if (!currentVideo) return;
-    window.MalomaApp.share(currentVideo.dir + '/' + currentVideo.file,
+    window.MalomaApp.share(new URL(currentVideo.dir + '/' + currentVideo.file, location.href).href,
                            downloadName(currentVideo), currentVideo.title, tagsOf(currentVideo));
   });
 }

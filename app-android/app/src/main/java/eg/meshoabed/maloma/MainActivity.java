@@ -4,7 +4,6 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.DownloadManager;
 import android.content.BroadcastReceiver;
-import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -327,10 +326,13 @@ public class MainActivity extends Activity {
     }
 
     private void startDownload(String url, String filename, String title) {
-        if (url == null || !url.startsWith("https://")) {
+        String abs = ShareKit.absoluteUrl(url);
+        if (abs == null) {
+            Log.w(TAG, "download rejected url: " + url);
             toast(getString(R.string.download_failed));
             return;
         }
+        url = abs;
         if (!canWritePublicDownloads()) {
             pendingUrl = url;
             pendingName = filename;
@@ -339,7 +341,7 @@ public class MainActivity extends Activity {
             return;
         }
 
-        String name = safeFileName(filename);
+        String name = ShareKit.safeFileName(filename);
         String label = (title == null || title.trim().isEmpty()) ? name : title.trim();
 
         DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
@@ -461,14 +463,15 @@ public class MainActivity extends Activity {
 
     /** بينزّل الفيديو في فولدر التطبيق الخاص (لو مش موجود) وبعدين بيفتح شيت المشاركة. */
     private void startShare(String url, String filename, String title, String caption) {
-        if (url == null || !url.startsWith("https://")) {
+        String abs = ShareKit.absoluteUrl(url);
+        if (abs == null) {
+            Log.w(TAG, "share rejected url: " + url);
             toast(getString(R.string.share_failed));
             return;
         }
-        String name = safeFileName(filename);
-        File base = getExternalFilesDir(null);
-        if (base == null) base = getCacheDir();
-        File dir = new File(base, "share");
+        url = abs;
+        String name = ShareKit.safeFileName(filename);
+        File dir = ShareKit.shareDir(this);
         if (!dir.exists() && !dir.mkdirs()) {
             toast(getString(R.string.share_failed));
             return;
@@ -491,7 +494,13 @@ public class MainActivity extends Activity {
         DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
         req.setMimeType("video/mp4");
         req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_HIDDEN);
-        req.setDestinationUri(Uri.fromFile(target));
+        try {
+            req.setDestinationInExternalFilesDir(this, null, "share/" + name);
+        } catch (Exception e) {
+            Log.e(TAG, "share destination failed", e);
+            toast(getString(R.string.share_failed));
+            return;
+        }
         try {
             shareDownloadId = dm.enqueue(req);
         } catch (Exception e) {
@@ -552,18 +561,7 @@ public class MainActivity extends Activity {
             toast(getString(R.string.share_failed));
             return;
         }
-        Uri uri = Uri.parse("content://" + getPackageName() + ".fileprovider/share/"
-                + Uri.encode(file.getName()));
-        String text = caption.isEmpty() ? title : title + "\n\n" + caption;
-
-        Intent send = new Intent(Intent.ACTION_SEND);
-        send.setType("video/mp4");
-        send.putExtra(Intent.EXTRA_STREAM, uri);
-        send.putExtra(Intent.EXTRA_TEXT, text);
-        send.putExtra(Intent.EXTRA_TITLE, title);
-        send.putExtra(Intent.EXTRA_SUBJECT, title);
-        send.setClipData(ClipData.newRawUri(title, uri));
-        send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        Intent send = ShareKit.buildShareIntent(this, file, title, caption);
 
         Intent chooser = Intent.createChooser(send, getString(R.string.share_chooser));
         chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
@@ -594,21 +592,6 @@ public class MainActivity extends Activity {
         } else {
             registerReceiver(downloadReceiver, filter);
         }
-    }
-
-    /** اسم الملف بيتشال منه أي حرف مش مسموح في أسماء الملفات. */
-    private String safeFileName(String raw) {
-        String name = (raw == null) ? "" : raw.trim();
-        name = name.replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", "");
-        name = name.replaceAll("\\s+", " ").trim();
-        if (name.isEmpty()) name = "maloma-video";
-        if (name.length() > 80) {
-            name = name.substring(0, 80).trim();
-        }
-        if (!name.toLowerCase().endsWith(".mp4")) {
-            name = name + ".mp4";
-        }
-        return name;
     }
 
     // ---------------------------------------------------------------- lifecycle
