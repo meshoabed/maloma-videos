@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="052-missing-on-tablet/">052 · ليه التطبيق مش لاقيه على التابلت في جوجل بلاي؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="051-notification-sound-cached/">051 · ليه مش قادر أغيّر صوت الإشعار؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
