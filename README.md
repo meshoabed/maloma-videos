@@ -2,7 +2,7 @@
 
 <h1>أرشيف فيديوهات «معلومة برمجية على السريع»</h1>
 
-<p>القناة: <a href="https://www.youtube.com/@maloma_barmagia">youtube.com/@maloma_barmagia</a></p>
+<p>القناة: <a href="https://www.youtube.com/@maloma_barmagia">youtube.com/@maloma_barmagia</a><br>صفحة المشاهدة: <a href="https://meshoabed.github.io/maloma-videos/">meshoabed.github.io/maloma-videos</a></p>
 
 <p>كل فيديو له فولدر باسمه: رقم وتسلسل واسم قصير، جوّاه الفيديو النهائي <code>.mp4</code> وملف <code>video.md</code> فيه العنوان والوصف ونص الكابشن والتاريخ والحالة. الأحدث فوق.</p>
 
@@ -17,6 +17,11 @@
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td align="right"><a href="002-app-size/">002 · حجم التطبيق ١٠٠ ميجا</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
     <tr>
       <td align="right"><a href="001-opener/">001 · الافتتاحية</a></td>
       <td align="right">جاهز</td>
