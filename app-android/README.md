@@ -12,21 +12,34 @@
 
 https://github.com/meshoabed/maloma-videos/releases/latest/download/maloma-videos.apk
 
+## التوقيع
+
+مفتاح التوقيع **مش** في الريبو (الريبو عام، وأي مفتاح فيه يبقى مفتاح أي حد).
+البناء بياخده من أسرار الريبو:
+
+| السر | إيه فيه |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | ملف الـ keystore كامل، base64 في سطر واحد |
+| `ANDROID_KEYSTORE_PASSWORD` | كلمة سر الـ keystore |
+| `ANDROID_KEY_PASSWORD` | كلمة سر المفتاح (الاسم المستعار `maloma`) |
+
+الـ workflow بيفك الملف في `$RUNNER_TEMP` ويمسحه مع نهاية الشغل، والـ APK بيتوقّع
+بـ APK Signature Scheme v2.
+
 ## البناء محليا
 
 ```bash
+export MALOMA_STORE_FILE=/path/to/release.jks
+export MALOMA_STORE_PASSWORD=...
+export MALOMA_KEY_ALIAS=maloma
+export MALOMA_KEY_PASSWORD=...
 cd app-android
 gradle :app:assembleRelease
 # الناتج: app/build/outputs/apk/release/app-release.apk
 ```
 
-محتاج JDK 17 و Android SDK 35. البناء على GitHub Actions بيشتغل من
-`.github/workflows/android-apk.yml` مع كل تعديل في `app-android/`.
-
-## المفتاح
-
-`keystore/maloma-test.jks` مفتاح توقيع تجريبي (كلمة السر `maloma2026`، الاسم المستعار `maloma`)
-عشان النسخ الجديدة تتحمل فوق القديمة على نفس الموبايل. مش للنشر على أي متجر.
+محتاج JDK 17 و Android SDK 35. من غير متغيرات البيئة دي البناء بيفشل،
+وده مقصود: مفيش نسخة تطلع من غير توقيع.
 
 ## الدنيا ماشية إزاي
 

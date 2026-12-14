@@ -2,6 +2,9 @@ plugins {
     id("com.android.application")
 }
 
+// المفتاح مش في الريبو. الـ CI بيحط مساره وكلمات السر في متغيرات بيئة من أسرار الريبو.
+fun envOrNull(name: String): String? = System.getenv(name)?.takeIf { it.isNotBlank() }
+
 android {
     namespace = "eg.meshoabed.maloma"
     compileSdk = 35
@@ -10,16 +13,19 @@ android {
         applicationId = "eg.meshoabed.maloma"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     signingConfigs {
         create("release") {
-            storeFile = file("../keystore/maloma-test.jks")
-            storePassword = "maloma2026"
-            keyAlias = "maloma"
-            keyPassword = "maloma2026"
+            val storePath = envOrNull("MALOMA_STORE_FILE")
+            if (storePath != null) {
+                storeFile = file(storePath)
+                storePassword = envOrNull("MALOMA_STORE_PASSWORD")
+                keyAlias = envOrNull("MALOMA_KEY_ALIAS")
+                keyPassword = envOrNull("MALOMA_KEY_PASSWORD")
+            }
         }
     }
 

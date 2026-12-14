@@ -3,3 +3,7 @@ build/
 local.properties
 *.iml
 .idea/
+# مفاتيح التوقيع عمرها ما تدخل الريبو
+*.jks
+*.keystore
+keystore/
