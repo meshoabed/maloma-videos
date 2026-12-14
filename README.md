@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="009-val-not-immutable/">009 · val معناها إن الليستة مش هتتغير؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="008-null-assertion-crash/">008 · !! هو اللي بيوقع تطبيقك؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
