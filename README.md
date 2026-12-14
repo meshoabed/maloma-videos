@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="014-list-scroll-jump/">014 · ليه الليستة بترجع لفوق لما بحدّث عنصر؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="013-lambda-same-number/">013 · ليه الـ lambda بتطبع نفس الرقم كل مرة؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
