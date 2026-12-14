@@ -43,8 +43,27 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Put the signing key in place
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64}" ]; then
+            echo "secret ANDROID_KEYSTORE_BASE64 is missing" >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/signing/release.jks"
+          chmod 600 "$RUNNER_TEMP/signing/release.jks"
+          rm -f "$RUNNER_TEMP/signing/release.jks.b64"
+
       - name: Build release APK
         working-directory: app-android
+        env:
+          MALOMA_STORE_FILE: ${{ runner.temp }}/signing/release.jks
+          MALOMA_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          MALOMA_KEY_ALIAS: maloma
+          MALOMA_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: gradle :app:assembleRelease --no-daemon --stacktrace
 
       - name: Inspect the APK
