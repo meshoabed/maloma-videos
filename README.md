@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="094-request-repeat-on-rotation/">094 · الريكوست بيتكرر كل ما تلف الشاشة؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="093-coroutine-after-screen-off/">093 · قفلت الشاشة والكوروتين لسه شغال؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
