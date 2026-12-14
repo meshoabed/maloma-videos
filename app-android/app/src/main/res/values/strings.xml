@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">معلومة برمجية على السريع</string>
+    <string name="subtitle">مكتبة الفيديوهات</string>
+    <string name="refresh">تحديث</string>
+    <string name="offline_title">مفيش نت</string>
+    <string name="offline_body">اتأكد من الاتصال بالإنترنت وجرب تاني</string>
+    <string name="retry">جرب تاني</string>
+    <string name="downloading">بيتحمل…</string>
+    <string name="downloading_pct">بيتحمل %1$d%%</string>
+    <string name="saved_to">اتحفظ في مجلد Download: %1$s</string>
+    <string name="download_failed">التحميل ماكملش. جرب تاني.</string>
+    <string name="download_started">بدأ التحميل…</string>
+    <string name="press_back_again">دوس رجوع تاني عشان تقفل التطبيق</string>
+</resources>
