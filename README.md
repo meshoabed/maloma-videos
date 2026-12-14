@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="083-godot-web-save-lost/">083 · حفظ اللعبة على الويب بيضيع؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="082-enemy-dies-still-attacks/">082 · العدو بيموت وبيكمل يضربك؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
