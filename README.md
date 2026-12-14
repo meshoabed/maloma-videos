@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="027-screen-reload-on-back/">027 · ليه الشاشة بتحمّل من الأول لما ارجع لها؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="026-list-item-reuse/">026 · ليه النص اللي كتبته بينتقل لعنصر تاني لما بمسح عنصر؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
