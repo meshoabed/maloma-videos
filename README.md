@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="048-crash-one-device/">048 · ليه التطبيق بيقع على موبايل واحد بس؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="047-touch-not-registered/">047 · الدوس على الشاشة مش بيتحس في الموبايل؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
