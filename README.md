@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="038-splash-android12/">038 · ليه السپلاش سكرين بيطلع غلط على أندرويد 12؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="037-apk-missing-icon/">037 · نصّبت الـ APK والتطبيق مش موجود في الدروب؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
