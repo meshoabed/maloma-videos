@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="087-notification-tap-android12/">087 · الإشعار مش بيفتح التطبيق على أندرويد ١٢؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="086-data-lost-after-hour/">086 · رجعت للتطبيق بعد ساعة والبيانات اختفت؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
