@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="070-export-files-missing/">070 · ليه الملفات مش موجودة في نسخة الأندرويد؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="069-launched-effect-stale/">069 · ليه الكود جوه LaunchedEffect بيشوف قيمة قديمة؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
