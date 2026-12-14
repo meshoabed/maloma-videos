@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="018-prefs-multi-process/">018 · ليه SharedPreferences مش شغالة بين عمليتين؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="017-commit-vs-apply/">017 · commit ولا apply في SharedPreferences؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
