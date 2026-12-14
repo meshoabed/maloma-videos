@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="077-camera-photo-crash/">077 · التطبيق بيقع لما يفتح صورة من الكاميرا؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="076-night-mode-colors/">076 · الوضع الليلي بيقلب ألوان التطبيق لوحده؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
