@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="058-get-node-null/">058 · ليه get_node بيرجع null في جودو؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="057-blurry-image-new-phone/">057 · ليه الصورة طالعة مشوّشة على موبايل جديد؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
