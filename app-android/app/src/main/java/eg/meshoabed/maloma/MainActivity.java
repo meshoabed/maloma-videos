@@ -98,7 +98,7 @@ public class MainActivity extends Activity {
     private TextView tabLessons;
     private View tabVideosLine;
     private View tabLessonsLine;
-    private int activeTab = 0;
+    private int activeTab = 1;
     private volatile boolean lessonDetailOpen = false;
 
     @Override
@@ -305,7 +305,7 @@ public class MainActivity extends Activity {
         tabVideos.setOnClickListener(v -> selectTab(0));
         tabLessons.setOnClickListener(v -> selectTab(1));
         setupLessonsWeb();
-        selectTab(0);
+        selectTab(1);   // الدروس هي الشاشة اللي بتفتح الأول
     }
 
     private void setupLessonsWeb() {
@@ -907,12 +907,13 @@ public class MainActivity extends Activity {
             exitFullscreen();
             return;
         }
-        if (activeTab == 1) {
-            if (lessonDetailOpen) {
-                lessonsWeb.evaluateJavascript("window.lessonsBack && window.lessonsBack();", null);
-                return;
-            }
-            selectTab(0);
+        if (activeTab == 0) {
+            // الفيديوهات فرع من الدروس، فالرجوع بيرجّع للدروس
+            selectTab(1);
+            return;
+        }
+        if (lessonDetailOpen) {
+            lessonsWeb.evaluateJavascript("window.lessonsBack && window.lessonsBack();", null);
             return;
         }
         if (web.canGoBack()) {
