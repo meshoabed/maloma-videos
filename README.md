@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="003-rotation-leaks/">003 · ليه تطبيقك بياكل رام كل ما تلف الموبايل؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="002-app-size/">002 · حجم التطبيق ١٠٠ ميجا</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
