@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="029-suspend-blocks-ui/">029 · ليه suspend function بتهنج الشاشة؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="028-flow-still-collecting/">028 · ليه الـ Flow لسه شغال بعد ما الشاشة اتقفلت؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
