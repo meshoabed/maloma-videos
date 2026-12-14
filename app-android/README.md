@@ -23,6 +23,10 @@ https://github.com/meshoabed/maloma-videos/releases/latest/download/maloma-video
 | `ANDROID_KEYSTORE_PASSWORD` | كلمة سر الـ keystore |
 | `ANDROID_KEY_PASSWORD` | كلمة سر المفتاح (الاسم المستعار `maloma`) |
 
+الملف نوعه PKCS12، والنوع ده بيخلي كلمة سر المفتاح هي هي كلمة سر الـ keystore،
+فالسرّين `ANDROID_KEYSTORE_PASSWORD` و `ANDROID_KEY_PASSWORD` فيهم نفس القيمة.
+لو غيّرت واحدة، غيّر التانية معاها.
+
 الـ workflow بيفك الملف في `$RUNNER_TEMP` ويمسحه مع نهاية الشغل، والـ APK بيتوقّع
 بـ APK Signature Scheme v2.
 
