@@ -3,102 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>معلومة برمجية على السريع — أرشيف الفيديوهات</title>
+<meta name="theme-color" content="#f3ede4">
+<title>معلومة برمجية على السريع — مكتبة الفيديوهات</title>
 <style>
-  :root{--bg:#0d0f14;--card:#161a22;--line:#242a35;--text:#e9ecf1;--muted:#98a2b3;--blue:#2f6bff}
+  :root{
+    --paper:#f3ede4;
+    --paper-2:#efe7db;
+    --card:#fffdf8;
+    --line:#e2d9c9;
+    --ink:#20242c;
+    --muted:#7a7466;
+    --blue:#2f6bff;
+    --blue-ink:#1d4ed8;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.7}
-  header{padding:44px 18px 26px;text-align:center;border-bottom:1px solid var(--line);background:radial-gradient(120% 140% at 50% 0%,#17203a 0%,var(--bg) 62%)}
-  header h1{margin:0 0 8px;font-size:clamp(22px,5.5vw,38px);letter-spacing:.2px}
-  header p{margin:0;color:var(--muted);font-size:15px}
-  header a{color:#8fb0ff;text-decoration:none}
-  main{max-width:1040px;margin:0 auto;padding:26px 14px 56px}
-  .grid{display:grid;gap:20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:20px;align-items:start}
-  @media (max-width:720px){.card{grid-template-columns:1fr}.player.vertical video{max-width:100%}}
-  .player{background:#000;border-radius:12px;overflow:hidden;display:flex;justify-content:center;border:1px solid var(--line)}
-  .player.vertical video{width:100%;max-width:250px;height:auto;aspect-ratio:9/16;display:block}
-  .meta h2{margin:0 0 8px;font-size:19px}
-  .row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;color:var(--muted);font-size:14px;margin-bottom:12px}
-  .chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;background:rgba(47,107,255,.14);color:#9db8ff;border:1px solid rgba(47,107,255,.35)}
-  .chip.published{background:rgba(46,160,67,.14);color:#7ee2a0;border-color:rgba(46,160,67,.35)}
-  .meta p{margin:0 0 12px;color:var(--muted);font-size:15px}
-  .links{display:flex;flex-wrap:wrap;gap:10px;font-size:14px}
-  .links a{color:#9db8ff;text-decoration:none;border:1px solid rgba(47,107,255,.35);border-radius:10px;padding:7px 12px;background:rgba(47,107,255,.08)}
-  .links a:hover{background:rgba(47,107,255,.18)}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 18px 36px;border-top:1px solid var(--line)}
+  html,body{margin:0}
+  body{
+    background:var(--paper);
+    background-image:radial-gradient(rgba(0,0,0,.045) 1px, transparent 1px);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  header{
+    padding:22px 16px 18px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, #f7f2e9 0%, var(--paper) 100%);
+  }
+  .head-in{
+    max-width:1100px;margin:0 auto;
+    display:flex;align-items:center;gap:12px;
+  }
+  .head-in img{width:46px;height:46px;border-radius:12px;display:block;box-shadow:0 2px 8px rgba(47,107,255,.25)}
+  .head-in h1{margin:0;font-size:clamp(18px,4.6vw,26px);letter-spacing:.2px}
+  .head-in p{margin:0;font-size:13px;color:var(--muted)}
+  .head-in a{margin-inline-start:auto;font-size:13px;color:var(--blue-ink);text-decoration:none;white-space:nowrap}
+  main{max-width:1100px;margin:0 auto;padding:18px 14px 40px}
+  .count{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:14px;
+  }
+  .card{
+    all:unset;
+    cursor:pointer;
+    display:flex;flex-direction:column;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(32,36,44,.06);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .card:active{transform:scale(.985)}
+  @media (hover:hover){
+    .card:hover{box-shadow:0 8px 22px rgba(32,36,44,.13);transform:translateY(-2px)}
+  }
+  .thumb{position:relative;background:#000;aspect-ratio:9/16;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .dur{
+    position:absolute;inset-inline-start:8px;bottom:8px;
+    background:rgba(16,18,22,.78);color:#fff;
+    font-size:12px;padding:2px 7px;border-radius:7px;
+    font-variant-numeric:tabular-nums;
+  }
+  .play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    opacity:0;transition:opacity .12s ease;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.25) 100%);
+  }
+  .play span{
+    width:52px;height:52px;border-radius:50%;
+    background:rgba(255,255,255,.92);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.28);
+  }
+  .play span::after{
+    content:"";display:block;width:0;height:0;
+    border-top:10px solid transparent;border-bottom:10px solid transparent;
+    border-inline-start:16px solid var(--blue);
+    margin-inline-start:4px;
+  }
+  @media (hover:hover){.card:hover .play{opacity:1}}
+  @media (hover:none){.play{opacity:1}.play span{width:44px;height:44px}}
+  .body{padding:9px 10px 11px;display:flex;flex-direction:column;gap:3px}
+  .title{
+    font-size:14px;font-weight:700;line-height:1.45;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .meta{font-size:11.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+  .chip{background:rgba(47,107,255,.1);color:var(--blue-ink);border-radius:999px;padding:0 7px;font-size:11px}
+  footer{max-width:1100px;margin:0 auto;padding:6px 16px 34px;color:var(--muted);font-size:12px;text-align:center}
+
+  /* viewer */
+  #viewer{
+    position:fixed;inset:0;z-index:50;
+    display:none;align-items:center;justify-content:center;
+    background:rgba(12,14,18,.9);
+    padding:12px;
+  }
+  #viewer.open{display:flex}
+  .sheet{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .sheet h2{
+    margin:0;color:#fff;font-size:15px;font-weight:600;text-align:center;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .sheet video{
+    width:auto;max-width:100%;
+    height:min(74vh, 74svh);
+    aspect-ratio:9/16;
+    background:#000;border-radius:14px;
+    box-shadow:0 10px 40px rgba(0,0,0,.5);
+  }
+  .close{
+    all:unset;cursor:pointer;
+    color:#fff;font-size:26px;line-height:1;
+    width:40px;height:40px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.14);
+  }
 </style>
 </head>
 <body>
+
 <header>
-  <h1>معلومة برمجية على السريع</h1>
-  <p>أرشيف الفيديوهات — تشغيل مباشر من المتصفح</p>
-  <p><a href="https://www.youtube.com/@maloma_barmagia">القناة على يوتيوب</a></p>
+  <div class="head-in">
+    <img src="logo.png" alt="شعار معلومة برمجية على السريع" width="46" height="46">
+    <div>
+      <h1>معلومة برمجية على السريع</h1>
+      <p>مكتبة الفيديوهات — دوس على أي فيديو يتشغل هنا</p>
+    </div>
+    <a href="https://www.youtube.com/@maloma_barmagia">القناة على يوتيوب</a>
+  </div>
 </header>
 
 <main>
-  <div class="grid">
-
-    <article class="card">
-      <div class="player vertical">
-        <video controls playsinline preload="metadata" src="003-rotation-leaks/rotation-leaks-1080x1920.mp4"></video>
-      </div>
-      <div class="meta">
-        <h2>003 · ليه تطبيقك بياكل رام كل ما تلف الموبايل؟</h2>
-        <div class="row">
-          <span class="chip">جاهز</span>
-          <span>2026-12-14</span>
-          <span>38 ثانية · 1080×1920 · بصوت</span>
-        </div>
-        <p>كل لفة موبايل بتعمل MainActivity جديدة والقديمة بتفضل ماسكة الرام: Handler.postDelayed وListener وSingleton ماسك context، وبعدها الحل وLeakCanary.</p>
-        <div class="links">
-          <a href="003-rotation-leaks/rotation-leaks-1080x1920.mp4" target="_blank" rel="noopener">تشغيل في تاب لوحده</a>
-          <a href="003-rotation-leaks/video.md" target="_blank" rel="noopener">تفاصيل الفيديو</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="player vertical">
-        <video controls playsinline preload="metadata" src="002-app-size/app-size-1080x1920.mp4"></video>
-      </div>
-      <div class="meta">
-        <h2>002 · حجم التطبيق ١٠٠ ميجا</h2>
-        <div class="row">
-          <span class="chip">جاهز</span>
-          <span>2026-12-14</span>
-          <span>31 ثانية · 1080×1920 · بصوت</span>
-        </div>
-        <p>شاشة التطبيق بتقول ١٠٠ ميجا، ونفس الصورة مكررة خمس مرات في مجلدات الكثافة في أندرويد ستوديو، كل واحدة ٢ ميجا: ٢ × ٥ = ١٠ ميجا.</p>
-        <div class="links">
-          <a href="002-app-size/app-size-1080x1920.mp4" target="_blank" rel="noopener">تشغيل في تاب لوحده</a>
-          <a href="002-app-size/video.md" target="_blank" rel="noopener">تفاصيل الفيديو</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="player vertical">
-        <video controls playsinline preload="metadata" src="001-opener/opener-1080x1920.mp4"></video>
-      </div>
-      <div class="meta">
-        <h2>001 · الافتتاحية</h2>
-        <div class="row">
-          <span class="chip">جاهز</span>
-          <span>2026-12-14</span>
-          <span>2.2 ثانية · بدون صوت</span>
-        </div>
-        <p>افتتاحية القناة اللي بتتفتح بيها كل الفيديوهات: الصورة ثابتة، وبعدها الشارة الزرقاء تسحب اسم القناة لليمين وتقف وقفة نظيفة تقدر تقطع عليها.</p>
-        <div class="links">
-          <a href="001-opener/opener-1080x1920.mp4" target="_blank" rel="noopener">النسخة الطولية (1080×1920)</a>
-          <a href="001-opener/opener-1920x1080.mp4" target="_blank" rel="noopener">النسخة الأفقية (1920×1080)</a>
-        </div>
-      </div>
-    </article>
-
-  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
 </main>
 
-<footer>معلومة برمجية على السريع — كل فيديو في فولدر باسمه، والفيديو بيشتغل من هنا مباشرة.</footer>
+<footer>معلومة برمجية على السريع — كل فيديو في فولدر باسمه، والأحدث فوق.</footer>
+
+<div id="viewer" aria-hidden="true">
+  <div class="sheet">
+    <button class="close" id="close" aria-label="قفل">×</button>
+    <h2 id="vtitle"></h2>
+    <video id="vplayer" controls playsinline preload="metadata"></video>
+  </div>
+</div>
+
+<script>
+// إضافة فيديو = سطر واحد هنا
+const VIDEOS = [
+  { n:'003', title:'ليه تطبيقك بياكل رام كل ما تلف الموبايل؟', dir:'003-rotation-leaks', file:'rotation-leaks-1080x1920.mp4', poster:'poster.jpg', duration:'0:38', date:'2026-12-14', status:'جاهز' },
+  { n:'002', title:'حجم التطبيق ١٠٠ ميجا — نفس الصورة ٥ مرات', dir:'002-app-size', file:'app-size-1080x1920.mp4', poster:'poster.jpg', duration:'0:31', date:'2026-12-14', status:'جاهز' },
+  { n:'001', title:'الافتتاحية', dir:'001-opener', file:'opener-1080x1920.mp4', poster:'poster.jpg', duration:'0:02', date:'2026-12-14', status:'جاهز' }
+];
+
+const grid = document.getElementById('grid');
+const viewer = document.getElementById('viewer');
+const player = document.getElementById('vplayer');
+const vtitle = document.getElementById('vtitle');
+document.getElementById('count').textContent = VIDEOS.length + ' فيديو';
+
+VIDEOS.forEach(v => {
+  const card = document.createElement('button');
+  card.className = 'card';
+  card.type = 'button';
+  card.setAttribute('aria-label', 'تشغيل: ' + v.title);
+  card.innerHTML =
+    '<div class="thumb">' +
+      '<img loading="lazy" src="' + v.dir + '/' + v.poster + '" alt="' + v.title + '">' +
+      '<div class="play"><span></span></div>' +
+      '<div class="dur">' + v.duration + '</div>' +
+    '</div>' +
+    '<div class="body">' +
+      '<div class="title">' + v.n + ' · ' + v.title + '</div>' +
+      '<div class="meta"><span class="chip">' + v.status + '</span><span>' + v.date + '</span></div>' +
+    '</div>';
+  card.addEventListener('click', () => open(v));
+  grid.appendChild(card);
+});
+
+function open(v){
+  vtitle.textContent = v.title;
+  player.poster = v.dir + '/' + v.poster;
+  player.src = v.dir + '/' + v.file;
+  viewer.classList.add('open');
+  viewer.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+  const p = player.play();
+  if (p && p.catch) p.catch(() => {});
+}
+
+function close(){
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+  viewer.classList.remove('open');
+  viewer.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('close').addEventListener('click', close);
+viewer.addEventListener('click', e => { if (e.target === viewer) close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+</script>
 </body>
 </html>
