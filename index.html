@@ -144,6 +144,24 @@
   .in-app main{padding-top:14px}
   footer{max-width:1100px;margin:0 auto;padding:6px 16px 34px;color:var(--muted);font-size:12px;text-align:center}
 
+  /* سطر الهاشتاجات تحت كل كارت — دوسة واحدة تنسخه */
+  .tags{margin-top:4px}
+  .tagcopy{
+    display:flex;align-items:center;gap:5px;width:100%;
+    padding:4px 6px;
+    border:1px dashed rgba(32,36,44,.22);
+    border-radius:9px;
+    background:rgba(32,36,44,.03);
+    color:var(--muted);
+    font:inherit;font-size:10.5px;line-height:1.35;
+    text-align:start;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tagcopy:active{background:rgba(32,36,44,.09)}
+  .tagcopy .tagtxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl}
+  .tagcopy svg{width:12px;height:12px;flex:0 0 auto}
+  .tagcopy.copied{border-color:rgba(47,107,255,.55);background:rgba(47,107,255,.12);color:var(--blue-ink)}
+
   /* viewer */
   #viewer{
     position:fixed;inset:0;z-index:50;
@@ -218,20 +236,20 @@ const VIDEOS = [
   { n:'062', title:'ليه التطبيق بيقع لما أرجع للشاشة اللي قبلها؟', dir:'062-crash-on-back', file:'crash-on-back-1080x1920.mp4', poster:'poster.jpg', duration:'0:44', date:'2026-12-14', status:'جاهز' },
   { n:'061', title:'ليه الرابط بيفتح في المتصفح وبيفشل جوه التطبيق؟', dir:'061-http-fails-in-app', file:'http-fails-in-app-1080x1920.mp4', poster:'poster.jpg', duration:'0:49', date:'2026-12-14', status:'جاهز' },
   { n:'060', title:'ليه الملف مش بيتحفظ على الموبايل؟', dir:'060-file-save-mobile', file:'file-save-mobile-1080x1920.mp4', poster:'poster.jpg', duration:'0:50', date:'2026-12-14', status:'جاهز' },
-  { n:'059', title:'ليه اللعبة طالعة صغيرة على الموبايل في جودو؟', dir:'059-game-small-mobile', file:'game-small-mobile-1080x1920.mp4', poster:'poster.jpg', duration:'0:51', date:'2026-12-14', status:'جاهز' },
-  { n:'058', title:'ليه get_node بيرجع null في جودو؟', dir:'058-get-node-null', file:'get-node-null-1080x1920.mp4', poster:'poster.jpg', duration:'0:49', date:'2026-12-14', status:'جاهز' },
+  { n:'059', title:'ليه اللعبة طالعة صغيرة على الموبايل في جودو؟', dir:'059-game-small-mobile', file:'game-small-mobile-1080x1920.mp4', poster:'poster.jpg', duration:'0:51', date:'2026-12-14', status:'جاهز', tag:'جودو' },
+  { n:'058', title:'ليه get_node بيرجع null في جودو؟', dir:'058-get-node-null', file:'get-node-null-1080x1920.mp4', poster:'poster.jpg', duration:'0:49', date:'2026-12-14', status:'جاهز', tag:'جودو' },
   { n:'057', title:'ليه الصورة طالعة مشوّشة على موبايل جديد؟', dir:'057-blurry-image-new-phone', file:'blurry-image-new-phone-1080x1920.mp4', poster:'poster.jpg', duration:'0:40', date:'2026-12-14', status:'جاهز' },
   { n:'056', title:'ليه الشاشة بتقع لما أحط ليستة جوه ليستة؟', dir:'056-nested-lazy-column', file:'nested-lazy-column-1080x1920.mp4', poster:'poster.jpg', duration:'0:38', date:'2026-12-14', status:'جاهز' },
   { n:'055', title:'ليه لما ريكوست واحد يفشل كل الريكوستات بتفشل؟', dir:'055-one-failure-fails-all', file:'one-failure-fails-all-1080x1920.mp4', poster:'poster.jpg', duration:'0:43', date:'2026-12-14', status:'جاهز' },
   { n:'054', title:'ليه التطبيق بيقع بعد ما البيانات وصلت؟', dir:'054-crash-after-json', file:'crash-after-json-1080x1920.mp4', poster:'poster.jpg', duration:'0:45', date:'2026-12-14', status:'جاهز' },
   { n:'053', title:'ليه التطبيق شغال على الواي فاي وبيفشل على الداتا؟', dir:'053-fails-on-mobile-data', file:'fails-on-mobile-data-1080x1920.mp4', poster:'poster.jpg', duration:'0:49', date:'2026-12-14', status:'جاهز' },
-  { n:'052', title:'ليه التطبيق مش لاقيه على التابلت في جوجل بلاي؟', dir:'052-missing-on-tablet', file:'missing-on-tablet-1080x1920.mp4', poster:'poster.jpg', duration:'0:41', date:'2026-12-14', status:'جاهز' },
+  { n:'052', title:'ليه التطبيق مش لاقيه على التابلت في جوجل بلاي؟', dir:'052-missing-on-tablet', file:'missing-on-tablet-1080x1920.mp4', poster:'poster.jpg', duration:'0:41', date:'2026-12-14', status:'جاهز', tag:'جوجل_بلاي' },
   { n:'051', title:'ليه مش قادر أغيّر صوت الإشعار؟', dir:'051-notification-sound-cached', file:'notification-sound-cached-1080x1920.mp4', poster:'poster.jpg', duration:'0:41', date:'2026-12-14', status:'جاهز' },
   { n:'050', title:'ليه الصلاحية بقت مرفوضة لوحدها بعد التحديث؟', dir:'050-permission-denied-after-update', file:'permission-denied-after-update-1080x1920.mp4', poster:'poster.jpg', duration:'0:49', date:'2026-12-14', status:'جاهز' },
-  { n:'049', title:'ليه جوجل بلاي بيرفض الـ release؟', dir:'049-play-rejects-release', file:'play-rejects-release-1080x1920.mp4', poster:'poster.jpg', duration:'0:49', date:'2026-12-14', status:'جاهز' },
+  { n:'049', title:'ليه جوجل بلاي بيرفض الـ release؟', dir:'049-play-rejects-release', file:'play-rejects-release-1080x1920.mp4', poster:'poster.jpg', duration:'0:49', date:'2026-12-14', status:'جاهز', tag:'جوجل_بلاي' },
   { n:'048', title:'ليه التطبيق بيقع على موبايل واحد بس؟', dir:'048-crash-one-device', file:'crash-one-device-1080x1920.mp4', poster:'poster.jpg', duration:'0:52', date:'2026-12-14', status:'جاهز' },
   { n:'047', title:'الدوس على الشاشة مش بيتحس في الموبايل؟', dir:'047-touch-not-registered', file:'touch-not-registered-1080x1920.mp4', poster:'poster.jpg', duration:'0:38', date:'2026-12-14', status:'جاهز' },
-  { n:'046', title:'الشخصية بتنزل من الأرض في Godot؟', dir:'046-godot-falls-through-floor', file:'godot-falls-through-floor-1080x1920.mp4', poster:'poster.jpg', duration:'0:39', date:'2026-12-14', status:'جاهز' },
+  { n:'046', title:'الشخصية بتنزل من الأرض في Godot؟', dir:'046-godot-falls-through-floor', file:'godot-falls-through-floor-1080x1920.mp4', poster:'poster.jpg', duration:'0:39', date:'2026-12-14', status:'جاهز', tag:'جودو' },
   { n:'045', title:'الأرقام في العربي بتطلع غلط في التطبيق؟', dir:'045-arabic-plurals', file:'arabic-plurals-1080x1920.mp4', poster:'poster.jpg', duration:'0:41', date:'2026-12-14', status:'جاهز' },
   { n:'044', title:'الـ token refresh بيلف في حلقة؟', dir:'044-token-refresh-loop', file:'token-refresh-loop-1080x1920.mp4', poster:'poster.jpg', duration:'0:42', date:'2026-12-14', status:'جاهز' },
   { n:'043', title:'الإنترسيبتور بيطبع الـ token في الـ Log؟', dir:'043-logging-token-leak', file:'logging-token-leak-1080x1920.mp4', poster:'poster.jpg', duration:'0:36', date:'2026-12-14', status:'جاهز' },
@@ -242,8 +260,8 @@ const VIDEOS = [
   { n:'038', title:'ليه السپلاش سكرين بيطلع غلط على أندرويد 12؟', dir:'038-splash-android12', file:'splash-android12-1080x1920.mp4', poster:'poster.jpg', duration:'0:45', date:'2026-12-14', status:'جاهز' },
   { n:'037', title:'نصّبت الـ APK والتطبيق مش موجود في الدروب؟', dir:'037-apk-missing-icon', file:'apk-missing-icon-1080x1920.mp4', poster:'poster.jpg', duration:'0:43', date:'2026-12-14', status:'جاهز' },
   { n:'036', title:'ليه التطبيق تقيل أول مرة تفتحه وبعد كده بيبقى سريع؟', dir:'036-cold-start', file:'cold-start-1080x1920.mp4', poster:'poster.jpg', duration:'0:48', date:'2026-12-14', status:'جاهز' },
-  { n:'035', title:'ليه إشارة الـ Area2D مش بتشتغل في جودو؟', dir:'035-godot-area2d-signal', file:'godot-area2d-signal-1080x1920.mp4', poster:'poster.jpg', duration:'0:38', date:'2026-12-14', status:'جاهز' },
-  { n:'034', title:'ليه الـ export مش ظاهر في الـ Inspector في جودو؟', dir:'034-godot-export-inspector', file:'godot-export-inspector-1080x1920.mp4', poster:'poster.jpg', duration:'0:37', date:'2026-12-14', status:'جاهز' },
+  { n:'035', title:'ليه إشارة الـ Area2D مش بتشتغل في جودو؟', dir:'035-godot-area2d-signal', file:'godot-area2d-signal-1080x1920.mp4', poster:'poster.jpg', duration:'0:38', date:'2026-12-14', status:'جاهز', tag:'جودو' },
+  { n:'034', title:'ليه الـ export مش ظاهر في الـ Inspector في جودو؟', dir:'034-godot-export-inspector', file:'godot-export-inspector-1080x1920.mp4', poster:'poster.jpg', duration:'0:37', date:'2026-12-14', status:'جاهز', tag:'جودو' },
   { n:'033', title:'التيست بيقع بـ not mocked وانت مش فاهم ليه؟', dir:'033-not-mocked-test', file:'not-mocked-test-1080x1920.mp4', poster:'poster.jpg', duration:'0:36', date:'2026-12-14', status:'جاهز' },
   { n:'032', title:'ليه صور الكاميرا طالعة مقلوبة في التطبيق؟', dir:'032-exif-rotation', file:'exif-rotation-1080x1920.mp4', poster:'poster.jpg', duration:'0:36', date:'2026-12-14', status:'جاهز' },
   { n:'031', title:'Room بيكراش بعد ما غيرت الكلاس؟', dir:'031-room-schema-crash', file:'room-schema-crash-1080x1920.mp4', poster:'poster.jpg', duration:'0:42', date:'2026-12-14', status:'جاهز' },
@@ -254,8 +272,8 @@ const VIDEOS = [
   { n:'026', title:'ليه النص اللي كتبته بينتقل لعنصر تاني لما بمسح عنصر؟', dir:'026-list-item-reuse', file:'list-item-reuse-1080x1920.mp4', poster:'poster.jpg', duration:'0:38', date:'2026-12-14', status:'جاهز' },
   { n:'025', title:'ليه مكتبة بتقع في الرن مع إنها موجودة في الـ gradle؟', dir:'025-runtime-missing-lib', file:'runtime-missing-lib-1080x1920.mp4', poster:'poster.jpg', duration:'0:42', date:'2026-12-14', status:'جاهز' },
   { n:'024', title:'ليه الـ build بقى بياخد ١٠ دقايق فجأة؟', dir:'024-build-time-jump', file:'build-time-jump-1080x1920.mp4', poster:'poster.jpg', duration:'0:45', date:'2026-12-14', status:'جاهز' },
-  { n:'023', title:'كل رصاصة بتعيد المرحلة؟ reload_current_scene مش الحل', dir:'023-reload-current-scene', file:'reload-current-scene-1080x1920.mp4', poster:'poster.jpg', duration:'0:34', date:'2026-12-14', status:'جاهز' },
-  { n:'022', title:'السكور بيزيد اتنين من ضربة واحدة؟ السيجنال متوصل مرتين', dir:'022-signal-double-connect', file:'signal-double-connect-1080x1920.mp4', poster:'poster.jpg', duration:'0:32', date:'2026-12-14', status:'جاهز' },
+  { n:'023', title:'كل رصاصة بتعيد المرحلة؟ reload_current_scene مش الحل', dir:'023-reload-current-scene', file:'reload-current-scene-1080x1920.mp4', poster:'poster.jpg', duration:'0:34', date:'2026-12-14', status:'جاهز', tag:'جودو' },
+  { n:'022', title:'السكور بيزيد اتنين من ضربة واحدة؟ السيجنال متوصل مرتين', dir:'022-signal-double-connect', file:'signal-double-connect-1080x1920.mp4', poster:'poster.jpg', duration:'0:32', date:'2026-12-14', status:'جاهز', tag:'جودو' },
   { n:'021', title:'الـ recomposition بتحصل كتير؟ الأسباب والحل', dir:'021-recomposition-too-much', file:'recomposition-too-much-1080x1920.mp4', poster:'poster.jpg', duration:'0:34', date:'2026-12-14', status:'جاهز' },
   { n:'020', title:'الـ ANR: ليه التطبيق بيتجمد وبعدين بيقفل؟', dir:'020-anr-freeze', file:'anr-freeze-1080x1920.mp4', poster:'poster.jpg', duration:'0:33', date:'2026-12-14', status:'جاهز' },
   { n:'019', title:'ليه البيانات بترجع null في الـ release build؟', dir:'019-release-null-data', file:'release-null-data-1080x1920.mp4', poster:'poster.jpg', duration:'0:38', date:'2026-12-14', status:'جاهز' },
@@ -266,8 +284,8 @@ const VIDEOS = [
   { n:'014', title:'ليه الليستة بترجع لفوق لما بحدّث عنصر؟', dir:'014-list-scroll-jump', file:'list-scroll-jump-1080x1920.mp4', poster:'poster.jpg', duration:'0:39', date:'2026-12-14', status:'جاهز' },
   { n:'013', title:'ليه الـ lambda بتطبع نفس الرقم كل مرة؟', dir:'013-lambda-same-number', file:'lambda-same-number-1080x1920.mp4', poster:'poster.jpg', duration:'0:47', date:'2026-12-14', status:'جاهز' },
   { n:'012', title:'ليه التطبيق بيرجع زي ما كان لما تلف الشاشة؟', dir:'012-rotation-state-loss', file:'rotation-state-loss-1080x1920.mp4', poster:'poster.jpg', duration:'0:38', date:'2026-12-14', status:'جاهز' },
-  { n:'011', title:'ليه اللعبة بتقولي Attempt to call function on a null instance؟', dir:'011-free-null-instance', file:'free-null-instance-1080x1920.mp4', poster:'poster.jpg', duration:'0:31', date:'2026-12-14', status:'جاهز' },
-  { n:'010', title:'ليه اللاعب بيمشي أسرع على الموبايل؟', dir:'010-framerate-speed', file:'framerate-speed-1080x1920.mp4', poster:'poster.jpg', duration:'0:36', date:'2026-12-14', status:'جاهز' },
+  { n:'011', title:'ليه اللعبة بتقولي Attempt to call function on a null instance؟', dir:'011-free-null-instance', file:'free-null-instance-1080x1920.mp4', poster:'poster.jpg', duration:'0:31', date:'2026-12-14', status:'جاهز', tag:'جودو' },
+  { n:'010', title:'ليه اللاعب بيمشي أسرع على الموبايل؟', dir:'010-framerate-speed', file:'framerate-speed-1080x1920.mp4', poster:'poster.jpg', duration:'0:36', date:'2026-12-14', status:'جاهز', tag:'جودو' },
   { n:'009', title:'val معناها إن الليستة مش هتتغير؟', dir:'009-val-not-immutable', file:'val-not-immutable-1080x1920.mp4', poster:'poster.jpg', duration:'0:38', date:'2026-12-14', status:'جاهز' },
   { n:'008', title:'!! هو اللي بيوقع تطبيقك؟', dir:'008-null-assertion-crash', file:'null-assertion-crash-1080x1920.mp4', poster:'poster.jpg', duration:'0:34', date:'2026-12-14', status:'جاهز' },
   { n:'007', title:'ليه الإشعار مش بيظهر على الموبايل الجديد؟', dir:'007-notification-permission', file:'notification-permission-1080x1920.mp4', poster:'poster.jpg', duration:'0:34', date:'2026-12-14', status:'جاهز' },
@@ -287,7 +305,29 @@ document.getElementById('count').textContent = VIDEOS.length + ' فيديو';
 
 // المشاركة بتشتغل جوه تطبيق الأندرويد بس (المتصفح العادي مفيش عنده الجسر)
 const SHARE_READY = !!(window.MalomaApp && typeof window.MalomaApp.share === 'function');
-const SHARE_TAGS = '#برمجة #أندرويد #كوتلن #معلومة_برمجية';
+// هاشتاجات كل فيديو: الافتراضي كوتلن، ولو الفيديو عن جودو أو جوجل بلاي بنحط tag في سطره
+function tagsOf(v){
+  return ['#برمجة', '#أندرويد', '#' + (v.tag || 'كوتلن'), '#معلومة_برمجية'].join(' ');
+}
+function legacyCopy(t){
+  const ta = document.createElement('textarea');
+  ta.value = t;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function copyText(t){
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(t).catch(() => legacyCopy(t));
+  }
+  return Promise.resolve(legacyCopy(t));
+}
 if (SHARE_READY) document.documentElement.classList.add('can-share');
 let currentVideo = null;
 
@@ -318,6 +358,10 @@ VIDEOS.forEach(v => {
     '</div>' +
     '<div class="body">' +
       '<div class="title">' + v.n + ' · ' + v.title + '</div>' +
+      '<div class="tags"><button class="tagcopy" type="button" aria-label="نسخ هاشتاجات: ' + v.title + '">' +
+        '<span class="tagtxt">' + tagsOf(v) + '</span>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>' +
+      '</button></div>' +
       '<div class="meta"><span class="chip">' + v.status + '</span><span>' + v.date + '</span></div>' +
       '<a class="dl" href="' + href + '" download="' + name + '" rel="noopener" aria-label="تحميل: ' + v.title + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>' +
@@ -348,12 +392,26 @@ VIDEOS.forEach(v => {
     }
   });
 
+  const tc = card.querySelector('.tagcopy');
+  const tagtxt = tc.querySelector('.tagtxt');
+  const tagLabel = tagsOf(v);
+  tagtxt.textContent = tagLabel;
+  tc.addEventListener('click', e => {
+    e.stopPropagation();
+    e.preventDefault();
+    copyText(tagLabel);
+    tc.classList.add('copied');
+    tagtxt.textContent = 'اتنسخ ✓';
+    clearTimeout(tc._t);
+    tc._t = setTimeout(() => { tc.classList.remove('copied'); tagtxt.textContent = tagLabel; }, 1400);
+  });
+
   const sh = card.querySelector('.sh');
   if (sh) {
     sh.addEventListener('click', e => {
       e.stopPropagation();
       e.preventDefault();
-      window.MalomaApp.share(href, name, v.title, SHARE_TAGS);
+      window.MalomaApp.share(href, name, v.title, tagsOf(v));
     });
   }
 
@@ -386,7 +444,7 @@ if (SHARE_READY) {
   document.getElementById('vshare').addEventListener('click', () => {
     if (!currentVideo) return;
     window.MalomaApp.share(currentVideo.dir + '/' + currentVideo.file,
-                           downloadName(currentVideo), currentVideo.title, SHARE_TAGS);
+                           downloadName(currentVideo), currentVideo.title, tagsOf(currentVideo));
   });
 }
 viewer.addEventListener('click', e => { if (e.target === viewer) close(); });
