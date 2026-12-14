@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="041-fgs-type-android14/">041 · من أندرويد 14 كل خدمة foreground لازم نوعها</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="040-broadcast-receiver-silent/">040 · الـ BroadcastReceiver مش بيتنادى؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
