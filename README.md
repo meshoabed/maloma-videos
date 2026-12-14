@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="068-background-padding/">068 · ليه الخلفية مش مغطية المساحة كلها؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="067-smart-cast/">067 · ليه الكوتلن رافض يعمل smart cast؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
