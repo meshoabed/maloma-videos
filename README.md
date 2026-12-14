@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="078-kotlin-extension-not-called/">078 · الـ extension اللي كتبتها مش بتتنفذ؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="077-camera-photo-crash/">077 · التطبيق بيقع لما يفتح صورة من الكاميرا؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
