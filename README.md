@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="095-button-press-hits-game/">095 · الدوس على الزرار بيلعب في اللعبة كمان؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="094-request-repeat-on-rotation/">094 · الريكوست بيتكرر كل ما تلف الشاشة؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
