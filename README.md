@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="017-commit-vs-apply/">017 · commit ولا apply في SharedPreferences؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="016-deeplink-not-page/">016 · الديب لينك بيفتح التطبيق ومش بيفتح الصفحة؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
