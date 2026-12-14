@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="064-camera-crash/">064 · ليه التطبيق بيقفل لما أفتح الكاميرا؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="063-alarm-late/">063 · ليه المنبّه بيوصل متأخر؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
