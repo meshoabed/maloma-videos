@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="012-rotation-state-loss/">012 · ليه التطبيق بيرجع زي ما كان لما تلف الشاشة؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="011-free-null-instance/">011 · ليه اللعبة بتقولي Attempt to call function on a null instance؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
