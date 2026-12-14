@@ -18,6 +18,11 @@
   </thead>
   <tbody>
     <tr>
+      <td align="right"><a href="086-data-lost-after-hour/">086 · رجعت للتطبيق بعد ساعة والبيانات اختفت؟</a></td>
+      <td align="right">جاهز</td>
+      <td align="right">2026-12-14</td>
+    </tr>
+    <tr>
       <td align="right"><a href="085-shallow-copy-mutation/">085 · غيّرت في النسخة ولقيت الأصل اتغير؟</a></td>
       <td align="right">جاهز</td>
       <td align="right">2026-12-14</td>
