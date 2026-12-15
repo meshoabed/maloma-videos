@@ -20,19 +20,6 @@
     line-height:1.85;-webkit-text-size-adjust:100%;
   }
   .wrap{padding:14px 14px 40px;max-width:760px;margin:0 auto}
-  .sec{font-size:13px;font-weight:700;color:var(--muted);margin:6px 0 10px;display:flex;align-items:center;gap:8px}
-  .sec::after{content:"";flex:1;height:1px;background:var(--line)}
-  .sec:first-child{margin-top:0}
-
-  .lesson{
-    display:flex;gap:12px;align-items:flex-start;
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:13px 14px;margin-bottom:10px;cursor:pointer;
-    box-shadow:0 1px 2px rgba(32,36,44,.06);-webkit-tap-highlight-color:transparent;
-  }
-  .lesson:active{transform:scale(.995)}
-  .lesson .t{flex:1 1 auto;min-width:0;font-weight:700;font-size:15px;line-height:1.55;margin:0}
-  .chev{flex:0 0 auto;align-self:center;color:var(--muted);font-size:19px;line-height:1}
 
   .video{
     display:flex;gap:12px;align-items:center;
@@ -52,7 +39,7 @@
     color:#fff;font-size:20px;text-shadow:0 1px 6px rgba(0,0,0,.45);
   }
   .video .col{flex:1 1 auto;min-width:0}
-  .video .t{font-weight:700;font-size:14.5px;line-height:1.5;margin:0 0 4px}
+  .video .t{font-weight:700;font-size:14.5px;line-height:1.55;margin:0 0 4px}
   .video .m{font-size:12px;color:var(--muted);margin:0}
 
   .empty{
@@ -60,22 +47,6 @@
     padding:20px 16px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.8;
   }
   .empty b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px;font-weight:700}
-
-  #detail{display:none}
-  #detail.open{display:block}
-  .back{
-    all:unset;display:inline-flex;align-items:center;gap:8px;
-    min-height:40px;padding:6px 14px 6px 12px;border-radius:999px;
-    background:rgba(47,107,255,.08);color:var(--blue-ink);
-    font-size:13.5px;font-weight:700;cursor:pointer;margin-bottom:14px;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .back:active{background:rgba(47,107,255,.18)}
-  .dtitle{font-size:19.5px;font-weight:800;line-height:1.55;margin:0 0 4px}
-  .dsec{color:var(--muted);font-size:12.5px;font-weight:700;margin:0 0 6px}
-  .body{font-size:16px;line-height:2;margin:0}
-  .body p{margin:0 0 12px}
-  .body p:last-child{margin-bottom:0}
 
   #player{position:fixed;inset:0;background:#0d0f13;display:none;z-index:50}
   #player.open{display:flex;flex-direction:column}
@@ -90,19 +61,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div id="list">
-    <p class="sec">كورس جافا المختصر</p>
-    <div id="course"></div>
-    <p class="sec">فيديوهات جافا</p>
-    <div id="videos"></div>
-  </div>
-
-  <div id="detail">
-    <button class="back" id="back" type="button"><span>→</span><span>رجوع</span></button>
-    <p class="dsec">شروحات جافا</p>
-    <h1 class="dtitle" id="dtitle"></h1>
-    <div class="body" id="dbody"></div>
-  </div>
+  <div id="videos"></div>
 </div>
 
 <div id="player">
@@ -113,43 +72,17 @@
 
 <script>
 var BASE = 'https://meshoabed.github.io/maloma-videos/';
-var LESSONS = [];
 var VIDEOS = [];
-
-var listEl = document.getElementById('list');
-var detailEl = document.getElementById('detail');
-var playerEl = document.getElementById('player');
-var courseEl = document.getElementById('course');
 var videosEl = document.getElementById('videos');
+var playerEl = document.getElementById('player');
 
 function esc(s){
   return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
   });
 }
-function paragraphs(text){
-  return String(text || '').split(/\n{2,}/).map(function(p){
-    return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>';
-  }).join('');
-}
 function app(state){
   if (window.MalomaApp && MalomaApp.javaOpen) MalomaApp.javaOpen(state);
-}
-
-function renderCourse(){
-  if (!LESSONS.length) {
-    courseEl.innerHTML = '<div class="empty"><b>الكورس بيتجهّز</b>الدروس هتظهر هنا أول ما تنزل.</div>';
-    return;
-  }
-  courseEl.innerHTML = LESSONS.map(function(l, i){
-    return '<div class="lesson" role="button" tabindex="0" data-i="' + i + '">' +
-      '<p class="t">' + esc(l.title) + '</p>' +
-      '<div class="chev">‹</div>' +
-    '</div>';
-  }).join('');
-  Array.prototype.forEach.call(courseEl.querySelectorAll('.lesson'), function(el){
-    el.addEventListener('click', function(){ openLesson(parseInt(el.getAttribute('data-i'), 10)); });
-  });
 }
 
 function renderVideos(){
@@ -176,23 +109,11 @@ function renderVideos(){
   });
 }
 
-function openLesson(i){
-  var l = LESSONS[i];
-  if (!l) return;
-  document.getElementById('dtitle').textContent = l.title || '';
-  document.getElementById('dbody').innerHTML = paragraphs(l.body);
-  listEl.style.display = 'none';
-  detailEl.classList.add('open');
-  window.scrollTo(0, 0);
-  app('detail');
-}
-
 function playVideo(i){
   var v = VIDEOS[i];
   if (!v) return;
-  var src = BASE + v.dir + '/' + v.file;
   var pv = document.getElementById('pv');
-  pv.src = src;
+  pv.src = BASE + v.dir + '/' + v.file;
   document.getElementById('ptitle').textContent = v.title || '';
   playerEl.classList.add('open');
   var p = pv.play();
@@ -211,26 +132,10 @@ function closePlayer(){
 
 function javaBack(){
   if (playerEl.classList.contains('open')) { closePlayer(); return true; }
-  if (detailEl.classList.contains('open')) {
-    detailEl.classList.remove('open');
-    listEl.style.display = '';
-    window.scrollTo(0, 0);
-    app('list');
-    return true;
-  }
   return false;
 }
 
-document.getElementById('back').addEventListener('click', javaBack);
 document.getElementById('pclose').addEventListener('click', closePlayer);
-
-window.renderJavaCourse = function(data){
-  try {
-    var parsed = (typeof data === 'string') ? JSON.parse(data) : data;
-    LESSONS = (parsed && parsed.lessons) ? parsed.lessons : [];
-  } catch (e) { LESSONS = []; }
-  renderCourse();
-};
 
 window.renderJavaVideos = function(data){
   try {

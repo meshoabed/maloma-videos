@@ -28,6 +28,10 @@ public class ShareFileProvider extends ContentProvider {
 
     @Override
     public String getType(Uri uri) {
+        java.util.List<String> segments = uri.getPathSegments();
+        if (segments.size() == 2 && "updates".equals(segments.get(0))) {
+            return "application/vnd.android.package-archive";
+        }
         return "video/mp4";
     }
 
@@ -75,17 +79,21 @@ public class ShareFileProvider extends ContentProvider {
 
     private File fileForUri(Uri uri) {
         java.util.List<String> segments = uri.getPathSegments();
-        if (segments.size() != 2 || !"share".equals(segments.get(0))) {
+        if (segments.size() != 2) {
+            throw new IllegalArgumentException("bad uri: " + uri);
+        }
+        String folder = segments.get(0);
+        if (!"share".equals(folder) && !"updates".equals(folder)) {
             throw new IllegalArgumentException("bad uri: " + uri);
         }
         String name = segments.get(1);
         File base = getContext().getExternalFilesDir(null);
         if (base == null) base = getContext().getCacheDir();
         try {
-            File dir = new File(base, "share").getCanonicalFile();
+            File dir = new File(base, folder).getCanonicalFile();
             File file = new File(dir, name).getCanonicalFile();
             if (!file.getPath().startsWith(dir.getPath() + File.separator)) {
-                throw new IllegalArgumentException("outside share dir: " + uri);
+                throw new IllegalArgumentException("outside the app folder: " + uri);
             }
             return file;
         } catch (IOException e) {

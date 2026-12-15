@@ -29,6 +29,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -95,6 +96,11 @@ public class MainActivity extends Activity {
     private int activeTab = 0;
     private volatile String javaState = "list";
 
+    private View updateBar;
+    private TextView updateText;
+    private Button updateAction;
+    private volatile Updater.Info pendingUpdate;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -120,6 +126,7 @@ public class MainActivity extends Activity {
         setupWebView();
         setupTabs();
         registerDownloadReceiver();
+        setupUpdater();
 
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState);
@@ -289,6 +296,72 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ---------------------------------------------------------------- updates
+
+    private void setupUpdater() {
+        updateBar = findViewById(R.id.update_bar);
+        updateText = findViewById(R.id.update_text);
+        updateAction = findViewById(R.id.update_action);
+        updateAction.setOnClickListener(v -> {
+            Updater.openInstallSettings(this);
+            toast(getString(R.string.update_needs_permission));
+        });
+        // أي ملف ناقص من محاولة قديمة بيتشال قبل ما نبدأ
+        new Thread(() -> Updater.clean(getApplicationContext()), "update-clean").start();
+        checkForUpdate();
+    }
+
+    /**
+     * بيبص على ملف النسخة على الموقع في الخلفية.
+     * لو النت وقع أو الملف مش موجود، التطبيق بيكمل عادي ومفيش أي رسالة.
+     */
+    private void checkForUpdate() {
+        final int current = BuildConfig.VERSION_CODE;
+        new Thread(() -> {
+            final Updater.Info info = Updater.latest();
+            if (info == null || !Updater.isNewer(current, info.code)) {
+                return;
+            }
+            pendingUpdate = info;
+            runOnUiThread(() -> showUpdateBar(getString(R.string.update_installing, info.name)));
+
+            File apk;
+            try {
+                apk = Updater.download(getApplicationContext(), info.apk);
+            } catch (Exception e) {
+                Log.w(TAG, "update download failed", e);
+                runOnUiThread(() -> hideUpdateBar());
+                return;
+            }
+            runOnUiThread(() -> {
+                if (Updater.canInstall(MainActivity.this)) {
+                    hideUpdateBar();
+                    if (!Updater.install(MainActivity.this, apk)) {
+                        showUpdateBar(getString(R.string.update_ready, info.name));
+                    }
+                } else {
+                    showUpdateBar(getString(R.string.update_needs_permission));
+                }
+            });
+        }, "update-check").start();
+    }
+
+    private void showUpdateBar(String message) {
+        if (updateBar == null) {
+            return;
+        }
+        updateText.setText(message);
+        boolean needsPermission = !Updater.canInstall(this);
+        updateAction.setVisibility(needsPermission ? View.VISIBLE : View.GONE);
+        updateBar.setVisibility(View.VISIBLE);
+    }
+
+    private void hideUpdateBar() {
+        if (updateBar != null) {
+            updateBar.setVisibility(View.GONE);
+        }
+    }
+
     // ---------------------------------------------------------------- tabs
 
     private void setupTabs() {
@@ -319,18 +392,11 @@ public class MainActivity extends Activity {
         javaWeb.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
-                injectJavaCourse();
                 injectJavaVideos(JavaVideos.cachedJson());
                 loadJavaVideos();
             }
         });
         javaWeb.loadUrl("file:///android_asset/java.html");
-    }
-
-    private void injectJavaCourse() {
-        javaWeb.evaluateJavascript(
-                "window.renderJavaCourse && window.renderJavaCourse("
-                        + JavaCourse.rawJson(this) + ");", null);
     }
 
     private void injectJavaVideos(String json) {

@@ -10,33 +10,33 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 
-/**
- * فيديوهات جافا بتتطلع من ليستة المكتبة نفسها.
- * الليستة دي هي نفس الشكل اللي الموقع بيستخدمه، فالتست بيشتغل على نفس الشكل.
- */
+/** فيديوهات جافا بتيجي من ليستة واحدة على الموقع، والشكل اللي الصفحة بتاخده. */
 @RunWith(RobolectricTestRunner.class)
 public class JavaVideosTest {
 
-    private static final String LIBRARY = "const VIDEOS = [\n"
-            + "  { n:'108', title:'درس جافا الأول', dir:'java-01-what-is-java', file:'what-is-java-1080x1920.mp4',"
-            + " poster:'poster.jpg', duration:'0:49', date:'2026-12-15', status:'جاهز', tag:'جافا' },\n"
-            + "  { n:'095', title:'حاجة كوتلن', dir:'095-button-press', file:'x.mp4', poster:'poster.jpg',"
-            + " duration:'0:35', date:'2026-12-14', status:'جاهز' },\n"
-            + "  { n:'109', title:'درس جافا التاني', dir:'java-02-setup', file:'setup-1080x1920.mp4',"
-            + " poster:'poster.jpg', duration:'0:52', date:'2026-12-15', status:'جاهز' },\n"
-            + "];\n";
+    private static final String LIST = "{"
+            + "\"videos\":["
+            + "{\"title\":\"جافا إيه أصلاً؟\",\"dir\":\"java-01-what-is-java\","
+            + "\"file\":\"what-is-java-1080x1920.mp4\",\"poster\":\"poster.jpg\",\"duration\":\"0:49\"},"
+            + "{\"title\":\"نزّل الجافا\",\"dir\":\"java-02-install-and-run\","
+            + "\"file\":\"install-1080x1920.mp4\",\"poster\":\"poster.jpg\",\"duration\":\"0:52\"}"
+            + "]}";
+
+    private JSONArray parsed(String body) throws Exception {
+        return new JSONObject(JavaVideos.parse(body)).getJSONArray("videos");
+    }
 
     @Test
-    public void onlyJavaVideosArePickedUp() throws Exception {
-        JSONArray videos = new JSONObject(JavaVideos.parseFromLibraryHtml(LIBRARY)).getJSONArray("videos");
+    public void theListKeepsEveryVideoInOrder() throws Exception {
+        JSONArray videos = parsed(LIST);
         assertEquals(2, videos.length());
-        assertEquals("درس جافا الأول", videos.getJSONObject(0).getString("title"));
-        assertEquals("درس جافا التاني", videos.getJSONObject(1).getString("title"));
+        assertEquals("جافا إيه أصلاً؟", videos.getJSONObject(0).getString("title"));
+        assertEquals("نزّل الجافا", videos.getJSONObject(1).getString("title"));
     }
 
     @Test
     public void videosCarryNoNumbers() throws Exception {
-        JSONArray videos = new JSONObject(JavaVideos.parseFromLibraryHtml(LIBRARY)).getJSONArray("videos");
+        JSONArray videos = parsed(LIST);
         for (int i = 0; i < videos.length(); i++) {
             assertFalse("a lesson number leaked into the java list", videos.getJSONObject(i).has("n"));
         }
@@ -44,8 +44,7 @@ public class JavaVideosTest {
 
     @Test
     public void entriesKeepWhatThePlayerNeeds() throws Exception {
-        JSONArray videos = new JSONObject(JavaVideos.parseFromLibraryHtml(LIBRARY)).getJSONArray("videos");
-        JSONObject first = videos.getJSONObject(0);
+        JSONObject first = parsed(LIST).getJSONObject(0);
         assertEquals("java-01-what-is-java", first.getString("dir"));
         assertEquals("what-is-java-1080x1920.mp4", first.getString("file"));
         assertEquals("poster.jpg", first.getString("poster"));
@@ -53,8 +52,19 @@ public class JavaVideosTest {
     }
 
     @Test
-    public void aPageWithoutTheListIsEmptyNotBroken() throws Exception {
-        assertTrue(JavaVideos.parseFromLibraryHtml("<html>nothing here</html>").contains("\"videos\":[]"));
-        assertTrue(JavaVideos.parseFromLibraryHtml(null).contains("\"videos\":[]"));
+    public void anIncompleteEntryIsSkippedNotShownBroken() throws Exception {
+        String list = "{\"videos\":[{\"title\":\"من غير ملف\",\"dir\":\"x\"},"
+                + "{\"title\":\"سليم\",\"dir\":\"java-03\",\"file\":\"a.mp4\"}]}";
+        JSONArray videos = parsed(list);
+        assertEquals(1, videos.length());
+        assertEquals("سليم", videos.getJSONObject(0).getString("title"));
+    }
+
+    @Test
+    public void aBrokenOrMissingListIsEmptyNotACrash() {
+        assertTrue(JavaVideos.parse(null).contains("\"videos\":[]"));
+        assertTrue(JavaVideos.parse("not json").contains("\"videos\":[]"));
+        assertTrue(JavaVideos.parse("{\"videos\":[]}").contains("\"videos\":[]"));
+        assertTrue(JavaVideos.cachedJson().contains("\"videos\":[]"));
     }
 }

@@ -196,6 +196,42 @@
             </LinearLayout>
         </FrameLayout>
 
+
+        <LinearLayout
+            android:id="@+id/update_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/header_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="8dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/update_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/ink"
+                android:textSize="12.5sp" />
+
+            <Button
+                android:id="@+id/update_action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@color/blue"
+                android:minWidth="0dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/update_allow"
+                android:textColor="#ffffff"
+                android:textSize="12.5sp"
+                android:visibility="gone" />
+        </LinearLayout>
         <LinearLayout
             android:id="@+id/dl_bar"
             android:layout_width="match_parent"

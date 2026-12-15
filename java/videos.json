@@ -1,0 +1,36 @@
+{
+ "videos": [
+  {
+   "title": "جافا إيه أصلاً، وليه بتشتغل على أي جهاز؟",
+   "dir": "java-01-what-is-java",
+   "file": "what-is-java-1080x1920.mp4",
+   "poster": "poster.jpg",
+   "duration": "0:49",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "نزّل الجافا وشغّل أول برنامج",
+   "dir": "java-02-install-and-run",
+   "file": "install-and-run-1080x1920.mp4",
+   "poster": "poster.jpg",
+   "duration": "0:56",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "الطباعة على الشاشة",
+   "dir": "java-03-printing",
+   "file": "printing-1080x1920.mp4",
+   "poster": "poster.jpg",
+   "duration": "0:51",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "المتغيرات والأنواع",
+   "dir": "java-04-variables-and-types",
+   "file": "variables-and-types-1080x1920.mp4",
+   "poster": "poster.jpg",
+   "duration": "0:46",
+   "date": "2026-12-15"
+  }
+ ]
+}

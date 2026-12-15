@@ -18,4 +18,8 @@
     <string name="share_chooser">شارك الفيديو على</string>
     <string name="no_share_app">مفيش تطبيق على الموبايل يقدر يستقبل الفيديو.</string>
     <string name="share_failed_reason">مش قادر أنزّل الفيديو (%1$s)</string>
+    <string name="update_ready">فيه نسخة أحدث (%1$s) جاهزة</string>
+    <string name="update_installing">بينزّل النسخة %1$s…</string>
+    <string name="update_allow">افتح السماح بالتثبيت</string>
+    <string name="update_needs_permission">عشان التطبيق يحدّث نفسه، لازم تسمح له ينصّب تطبيقات. دوس الزرار وهات السماح.</string>
 </resources>
