@@ -92,9 +92,11 @@ public class MainActivity extends Activity {
     private boolean exitArmed = false;
 
     private WebView javaWeb;
+    private WebView consoleWeb;
     private Tabs tabs;
     private int activeTab = 0;
     private volatile String javaState = "list";
+    private volatile String consoleState = "list";
 
     private View updateBar;
     private TextView updateText;
@@ -366,10 +368,12 @@ public class MainActivity extends Activity {
 
     private void setupTabs() {
         tabs = new Tabs(findViewById(R.id.content));
-        tabs.videosTab.setOnClickListener(v -> selectTab(0));
-        tabs.javaTab.setOnClickListener(v -> selectTab(1));
+        tabs.videosTab.setOnClickListener(v -> selectTab(Tabs.VIDEOS));
+        tabs.javaTab.setOnClickListener(v -> selectTab(Tabs.JAVA));
+        tabs.consoleTab.setOnClickListener(v -> selectTab(Tabs.CONSOLE));
         setupJavaWeb();
-        selectTab(0);   // التطبيق بيفتح على مكتبة الفيديوهات
+        setupConsoleWeb();
+        selectTab(Tabs.VIDEOS);   // التطبيق بيفتح على مكتبة الفيديوهات
     }
 
     private void setupJavaWeb() {
@@ -392,44 +396,80 @@ public class MainActivity extends Activity {
         javaWeb.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
-                injectJavaVideos(JavaVideos.cachedJson());
-                loadJavaVideos();
+                injectVideos(javaWeb, VideoList.cachedJson(VideoList.JAVA_URL));
+                loadVideos(javaWeb, VideoList.JAVA_URL);
             }
         });
         javaWeb.loadUrl("file:///android_asset/java.html");
     }
 
-    private void injectJavaVideos(String json) {
-        javaWeb.evaluateJavascript(
-                "window.renderJavaVideos && window.renderJavaVideos(" + json + ");", null);
+    private void injectVideos(WebView target, String json) {
+        target.evaluateJavascript(
+                "window.renderVideos && window.renderVideos(" + json + ");", null);
     }
 
-    /** فيديوهات جافا بتتقرا من ليستة المكتبة في الخلفية، والصفحة بتتحدث لوحدها. */
-    private void loadJavaVideos() {
+    /** ليستة القسم بتتقرا من الموقع في الخلفية، والصفحة بتتحدث لوحدها. */
+    private void loadVideos(WebView target, String url) {
         new Thread(() -> {
-            final String json = JavaVideos.refresh();
-            runOnUiThread(() -> injectJavaVideos(json));
-        }, "java-videos").start();
+            final String json = VideoList.refresh(url);
+            runOnUiThread(() -> injectVideos(target, json));
+        }, "video-list").start();
+    }
+
+    private void setupConsoleWeb() {
+        consoleWeb = findViewById(R.id.web_console);
+        WebSettings s = consoleWeb.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setAllowFileAccess(true);       // console.html جوه assets
+        s.setAllowContentAccess(false);
+        s.setTextZoom(100);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        consoleWeb.setBackgroundColor(0xFFF3EDE4);
+        consoleWeb.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        consoleWeb.addJavascriptInterface(new Bridge(), "MalomaApp");
+        consoleWeb.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                injectVideos(consoleWeb, VideoList.cachedJson(VideoList.CONSOLE_URL));
+                loadVideos(consoleWeb, VideoList.CONSOLE_URL);
+            }
+        });
+        consoleWeb.loadUrl("file:///android_asset/console.html");
     }
 
     private void selectTab(int which) {
         activeTab = which;
-        boolean java = which == 1;
         tabs.paint(which);
         errorView.setVisibility(View.GONE);
         pageBar.setVisibility(View.GONE);
-        web.setVisibility(java ? View.GONE : View.VISIBLE);
-        javaWeb.setVisibility(java ? View.VISIBLE : View.GONE);
-        if (java) {
+        web.setVisibility(which == Tabs.VIDEOS ? View.VISIBLE : View.GONE);
+        javaWeb.setVisibility(which == Tabs.JAVA ? View.VISIBLE : View.GONE);
+        consoleWeb.setVisibility(which == Tabs.CONSOLE ? View.VISIBLE : View.GONE);
+        if (which == Tabs.VIDEOS) {
+            web.onResume();
+        } else {
             // نقفل مشغل الفيديو لو كان فاتح، عشان الصوت ما يفضلش شغال في الخلفية
             web.evaluateJavascript(
                     "(function(){var c=document.getElementById('close');if(c)c.click();})();", null);
             web.onPause();
+        }
+        if (which == Tabs.JAVA) {
             javaWeb.onResume();
-            loadJavaVideos();   // أي درس جديد ينزل يبان أول ما يفتح القسم
+            loadVideos(javaWeb, VideoList.JAVA_URL);   // أي درس جديد ينزل يبان أول ما يفتح القسم
         } else {
-            web.onResume();
             javaWeb.onPause();
+        }
+        if (which == Tabs.CONSOLE) {
+            consoleWeb.onResume();
+            loadVideos(consoleWeb, VideoList.CONSOLE_URL);
+        } else {
+            consoleWeb.onPause();
         }
     }
 
@@ -480,6 +520,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void javaOpen(String state) {
             javaState = (state == null) ? "list" : state;
+        }
+
+        @JavascriptInterface
+        public void consoleOpen(String state) {
+            consoleState = (state == null) ? "list" : state;
         }
 
         @JavascriptInterface
@@ -962,12 +1007,20 @@ public class MainActivity extends Activity {
             exitFullscreen();
             return;
         }
-        if (activeTab == 1) {
+        if (activeTab == Tabs.JAVA) {
             if (!"list".equals(javaState)) {
-                javaWeb.evaluateJavascript("window.javaBack && window.javaBack();", null);
+                javaWeb.evaluateJavascript("window.pageBack && window.pageBack();", null);
                 return;
             }
-            selectTab(0);
+            selectTab(Tabs.VIDEOS);
+            return;
+        }
+        if (activeTab == Tabs.CONSOLE) {
+            if (!"list".equals(consoleState)) {
+                consoleWeb.evaluateJavascript("window.pageBack && window.pageBack();", null);
+                return;
+            }
+            selectTab(Tabs.VIDEOS);
             return;
         }
         if (web.canGoBack()) {

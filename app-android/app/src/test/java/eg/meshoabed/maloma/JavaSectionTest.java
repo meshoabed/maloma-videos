@@ -37,7 +37,19 @@ public class JavaSectionTest {
         assertFalse("a course list came back", page.contains("كورس جافا"));
         assertFalse("a lesson detail screen came back", page.contains("dbody"));
         assertFalse("a lesson number line came back", page.contains("الدرس "));
-        assertTrue("the page should still render the videos", page.contains("renderJavaVideos"));
+        assertTrue("the page should still render the videos", page.contains("renderVideos"));
+    }
+
+    @Test
+    public void theConsoleTabStartsWithACleanEmptyState() throws Exception {
+        String page = asset("console.html");
+        assertTrue("the console page should render a video list", page.contains("renderVideos"));
+        assertTrue("the console page needs a friendly empty state",
+                page.contains("دروس الكونسل لسه هتنزل"));
+        assertFalse("the console page must not carry lessons of its own", page.contains("كورس"));
+        assertFalse("no lesson numbering in the console page", page.contains("الدرس "));
+        assertTrue("the console page talks to the app on its own hook",
+                page.contains("MalomaApp.consoleOpen"));
     }
 
     private String asset(String name) throws Exception {

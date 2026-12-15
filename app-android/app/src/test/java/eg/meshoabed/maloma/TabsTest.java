@@ -24,19 +24,21 @@ public class TabsTest {
     }
 
     @Test
-    public void videosIsTheFirstTabAndJavaIsSecond() {
+    public void theTabsAreInOrderVideosJavaConsole() {
         View root = inflate();
         LinearLayout bar = root.findViewById(R.id.tabs);
         assertNotNull("the tab bar is missing from the layout", bar);
-        assertEquals(2, bar.getChildCount());
+        assertEquals(3, bar.getChildCount());
         assertSame(root.findViewById(R.id.tab_videos), bar.getChildAt(0));
         assertSame(root.findViewById(R.id.tab_java), bar.getChildAt(1));
+        assertSame(root.findViewById(R.id.tab_console), bar.getChildAt(2));
     }
 
     @Test
     public void tabsBindAndPaintBothWays() {
         Tabs tabs = new Tabs(inflate());   // throws if any tab view is missing
-        tabs.paint(0);
-        tabs.paint(1);
+        tabs.paint(Tabs.VIDEOS);
+        tabs.paint(Tabs.JAVA);
+        tabs.paint(Tabs.CONSOLE);
     }
 }

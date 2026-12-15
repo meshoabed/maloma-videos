@@ -9,40 +9,45 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * فيديوهات جافا: ليستة واحدة على الموقع، جنب الفيديوهات نفسها.
+ * ليستة فيديوهات على الموقع، واحدة لكل قسم (جافا، كونسل...).
  * أي درس جديد يتضاف في الليستة بيظهر في التطبيق من غير تحديث.
  * مفيش أرقام هنا: العنوان والمدة بس.
  */
-final class JavaVideos {
+final class VideoList {
 
     private static final String TAG = "MalomaVideos";
-    static final String LIST_URL = "https://meshoabed.github.io/maloma-videos/java/videos.json";
+    private static final String BASE = "https://meshoabed.github.io/maloma-videos/";
+    static final String JAVA_URL = BASE + "java/videos.json";
+    static final String CONSOLE_URL = BASE + "console/videos.json";
 
-    private static String cached;
+    private static final Map<String, String> CACHE = new HashMap<>();
 
-    private JavaVideos() {
+    private VideoList() {
     }
 
-    /** آخر ليستة معروفة، ولو مفيش بترجّع ليستة فاضية. */
-    static String cachedJson() {
-        return cached != null ? cached : empty();
+    /** آخر ليستة معروفة للقسم ده، ولو مفيش بترجّع ليستة فاضية. */
+    static String cachedJson(String url) {
+        String json = CACHE.get(url);
+        return json != null ? json : empty();
     }
 
     static String empty() {
         return "{\"videos\":[]}";
     }
 
-    /** بتجيب الليستة من الموقع. لازم تتنادى من ثريد مش الـ UI. */
-    static String refresh() {
-        String body = httpGet(LIST_URL);
+    /** بتجيب ليستة القسم من الموقع. لازم تتنادى من ثريد مش الـ UI. */
+    static String refresh(String url) {
+        String body = httpGet(url);
         if (body == null) {
-            return cachedJson();
+            return cachedJson(url);
         }
         String json = parse(body);
         if (!empty().equals(json)) {
-            cached = json;
+            CACHE.put(url, json);
         }
         return json;
     }
@@ -71,7 +76,7 @@ final class JavaVideos {
                 String dir = v.optString("dir").trim();
                 String file = v.optString("file").trim();
                 if (title.isEmpty() || dir.isEmpty() || file.isEmpty()) {
-                    Log.w(TAG, "skipping an incomplete java video entry");
+                    Log.w(TAG, "skipping an incomplete video entry");
                     continue;
                 }
                 JSONObject item = new JSONObject();
@@ -86,7 +91,7 @@ final class JavaVideos {
             result.put("videos", out);
             return result.toString();
         } catch (Exception e) {
-            Log.w(TAG, "the java video list is not readable", e);
+            Log.w(TAG, "a video list is not readable", e);
             return empty();
         }
     }
@@ -101,7 +106,7 @@ final class JavaVideos {
             c.setRequestProperty("Cache-Control", "no-cache");
             int code = c.getResponseCode();
             if (code != 200) {
-                Log.w(TAG, "the java video list returned " + code);
+                Log.w(TAG, "video list " + url + " returned " + code);
                 return null;
             }
             InputStream in = c.getInputStream();
@@ -114,7 +119,7 @@ final class JavaVideos {
             in.close();
             return new String(out.toByteArray(), "UTF-8");
         } catch (Exception e) {
-            Log.w(TAG, "cannot read the java video list", e);
+            Log.w(TAG, "cannot read " + url, e);
             return null;
         } finally {
             if (c != null) {

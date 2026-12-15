@@ -90,8 +90,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/tab_videos"
+                    android:maxLines="1"
                     android:textColor="@color/ink"
-                    android:textSize="14sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <View
@@ -116,11 +117,38 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/tab_java"
+                    android:maxLines="1"
                     android:textColor="@color/muted"
-                    android:textSize="14sp" />
+                    android:textSize="13sp" />
 
                 <View
                     android:id="@+id/tab_java_line"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@android:color/transparent" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tab_console"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="10dp">
+
+                <TextView
+                    android:id="@+id/tab_console_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tab_console"
+                    android:maxLines="1"
+                    android:textColor="@color/muted"
+                    android:textSize="13sp" />
+
+                <View
+                    android:id="@+id/tab_console_line"
                     android:layout_width="match_parent"
                     android:layout_height="2dp"
                     android:layout_marginTop="8dp"
@@ -150,6 +178,12 @@
 
             <WebView
                 android:id="@+id/web_java"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <WebView
+                android:id="@+id/web_console"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:visibility="gone" />

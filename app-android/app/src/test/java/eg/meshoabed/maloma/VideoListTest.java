@@ -12,7 +12,7 @@ import org.robolectric.RobolectricTestRunner;
 
 /** فيديوهات جافا بتيجي من ليستة واحدة على الموقع، والشكل اللي الصفحة بتاخده. */
 @RunWith(RobolectricTestRunner.class)
-public class JavaVideosTest {
+public class VideoListTest {
 
     private static final String LIST = "{"
             + "\"videos\":["
@@ -23,7 +23,7 @@ public class JavaVideosTest {
             + "]}";
 
     private JSONArray parsed(String body) throws Exception {
-        return new JSONObject(JavaVideos.parse(body)).getJSONArray("videos");
+        return new JSONObject(VideoList.parse(body)).getJSONArray("videos");
     }
 
     @Test
@@ -62,9 +62,9 @@ public class JavaVideosTest {
 
     @Test
     public void aBrokenOrMissingListIsEmptyNotACrash() {
-        assertTrue(JavaVideos.parse(null).contains("\"videos\":[]"));
-        assertTrue(JavaVideos.parse("not json").contains("\"videos\":[]"));
-        assertTrue(JavaVideos.parse("{\"videos\":[]}").contains("\"videos\":[]"));
-        assertTrue(JavaVideos.cachedJson().contains("\"videos\":[]"));
+        assertTrue(VideoList.parse(null).contains("\"videos\":[]"));
+        assertTrue(VideoList.parse("not json").contains("\"videos\":[]"));
+        assertTrue(VideoList.parse("{\"videos\":[]}").contains("\"videos\":[]"));
+        assertTrue(VideoList.cachedJson(VideoList.JAVA_URL).contains("\"videos\":[]"));
     }
 }

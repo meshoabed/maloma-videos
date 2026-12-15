@@ -85,7 +85,7 @@ function app(state){
   if (window.MalomaApp && MalomaApp.javaOpen) MalomaApp.javaOpen(state);
 }
 
-function renderVideos(){
+function drawVideos(){
   if (!VIDEOS.length) {
     videosEl.innerHTML = '<div class="empty"><b>الدروس المصورة لسه هتنزل</b>' +
       'أول ما ينزل فيديو جافا هيظهر هنا على طول، من غير ما تحدّث التطبيق.</div>';
@@ -137,15 +137,15 @@ function javaBack(){
 
 document.getElementById('pclose').addEventListener('click', closePlayer);
 
-window.renderJavaVideos = function(data){
+window.renderVideos = function(data){
   try {
     var parsed = (typeof data === 'string') ? JSON.parse(data) : data;
     VIDEOS = (parsed && parsed.videos) ? parsed.videos : [];
   } catch (e) { VIDEOS = []; }
-  renderVideos();
+  drawVideos();
 };
 
-window.javaBack = javaBack;
+window.pageBack = javaBack;
 </script>
 </body>
 </html>
