@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">معلومة برمجية على السريع</string>
-    <string name="subtitle">مكتبة الفيديوهات والدروس</string>
+    <string name="subtitle">مكتبة الفيديوهات</string>
     <string name="refresh">تحديث</string>
     <string name="offline_title">مفيش نت</string>
     <string name="offline_body">اتأكد من الاتصال بالإنترنت وجرب تاني</string>
@@ -16,7 +16,4 @@
     <string name="share_chooser">شارك الفيديو على</string>
     <string name="no_share_app">مفيش تطبيق على الموبايل يقدر يستقبل الفيديو.</string>
     <string name="share_failed_reason">مش قادر أنزّل الفيديو (%1$s)</string>
-    <string name="tab_videos">الفيديوهات</string>
-    <string name="tab_lessons">الدروس</string>
-    <string name="copied">اتنسخ الكود</string>
 </resources>
