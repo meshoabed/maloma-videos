@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.TextView;
 
 /**
- * شريط التبويبات: الفيديوهات، شروحات جافا، شرح جافا Console.
+ * شريط التبويبات: الفيديوهات، شروحات جافا، شرح جافا Console، شرح جودوت.
  * كل الحاجات اللي بتلمس الشريط هنا، عشان تختبر من غير ما تشغّل الشاشة كلها.
  */
 final class Tabs {
@@ -13,6 +13,7 @@ final class Tabs {
     static final int VIDEOS = 0;
     static final int JAVA = 1;
     static final int CONSOLE = 2;
+    static final int GODOT = 3;
 
     private static final int INK = 0xFF20242C;
     private static final int MUTED = 0xFF7A7466;
@@ -22,6 +23,7 @@ final class Tabs {
     final View videosTab;
     final View javaTab;
     final View consoleTab;
+    final View godotTab;
     private final TextView[] labels;
     private final View[] lines;
 
@@ -29,19 +31,23 @@ final class Tabs {
         videosTab = root.findViewById(R.id.tab_videos);
         javaTab = root.findViewById(R.id.tab_java);
         consoleTab = root.findViewById(R.id.tab_console);
+        godotTab = root.findViewById(R.id.tab_godot);
         TextView videosLabel = root.findViewById(R.id.tab_videos_label);
         TextView javaLabel = root.findViewById(R.id.tab_java_label);
         TextView consoleLabel = root.findViewById(R.id.tab_console_label);
+        TextView godotLabel = root.findViewById(R.id.tab_godot_label);
         View videosLine = root.findViewById(R.id.tab_videos_line);
         View javaLine = root.findViewById(R.id.tab_java_line);
         View consoleLine = root.findViewById(R.id.tab_console_line);
-        if (videosTab == null || javaTab == null || consoleTab == null
+        View godotLine = root.findViewById(R.id.tab_godot_line);
+        if (videosTab == null || javaTab == null || consoleTab == null || godotTab == null
                 || videosLabel == null || javaLabel == null || consoleLabel == null
-                || videosLine == null || javaLine == null || consoleLine == null) {
+                || godotLabel == null || videosLine == null || javaLine == null
+                || consoleLine == null || godotLine == null) {
             throw new IllegalStateException("tabs are missing from the layout");
         }
-        labels = new TextView[]{videosLabel, javaLabel, consoleLabel};
-        lines = new View[]{videosLine, javaLine, consoleLine};
+        labels = new TextView[]{videosLabel, javaLabel, consoleLabel, godotLabel};
+        lines = new View[]{videosLine, javaLine, consoleLine, godotLine};
     }
 
     /** يلوّن الشريط حسب التبويب المفتوح. */

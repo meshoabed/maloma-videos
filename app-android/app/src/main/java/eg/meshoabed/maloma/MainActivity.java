@@ -93,10 +93,12 @@ public class MainActivity extends Activity {
 
     private WebView javaWeb;
     private WebView consoleWeb;
+    private WebView godotWeb;
     private Tabs tabs;
     private int activeTab = 0;
     private volatile String javaState = "list";
     private volatile String consoleState = "list";
+    private volatile String godotState = "list";
 
     private View updateBar;
     private TextView updateText;
@@ -371,8 +373,10 @@ public class MainActivity extends Activity {
         tabs.videosTab.setOnClickListener(v -> selectTab(Tabs.VIDEOS));
         tabs.javaTab.setOnClickListener(v -> selectTab(Tabs.JAVA));
         tabs.consoleTab.setOnClickListener(v -> selectTab(Tabs.CONSOLE));
+        tabs.godotTab.setOnClickListener(v -> selectTab(Tabs.GODOT));
         setupJavaWeb();
         setupConsoleWeb();
+        setupGodotWeb();
         selectTab(Tabs.VIDEOS);   // التطبيق بيفتح على مكتبة الفيديوهات
     }
 
@@ -443,6 +447,33 @@ public class MainActivity extends Activity {
         consoleWeb.loadUrl("file:///android_asset/console.html");
     }
 
+    private void setupGodotWeb() {
+        godotWeb = findViewById(R.id.web_godot);
+        WebSettings s = godotWeb.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setAllowFileAccess(true);       // godot.html جوه assets
+        s.setAllowContentAccess(false);
+        s.setTextZoom(100);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        godotWeb.setBackgroundColor(0xFFF3EDE4);
+        godotWeb.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        godotWeb.addJavascriptInterface(new Bridge(), "MalomaApp");
+        godotWeb.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                injectVideos(godotWeb, VideoList.cachedJson(VideoList.GODOT_URL));
+                loadVideos(godotWeb, VideoList.GODOT_URL);
+            }
+        });
+        godotWeb.loadUrl("file:///android_asset/godot.html");
+    }
+
     private void selectTab(int which) {
         activeTab = which;
         tabs.paint(which);
@@ -451,6 +482,7 @@ public class MainActivity extends Activity {
         web.setVisibility(which == Tabs.VIDEOS ? View.VISIBLE : View.GONE);
         javaWeb.setVisibility(which == Tabs.JAVA ? View.VISIBLE : View.GONE);
         consoleWeb.setVisibility(which == Tabs.CONSOLE ? View.VISIBLE : View.GONE);
+        godotWeb.setVisibility(which == Tabs.GODOT ? View.VISIBLE : View.GONE);
         if (which == Tabs.VIDEOS) {
             web.onResume();
         } else {
@@ -470,6 +502,12 @@ public class MainActivity extends Activity {
             loadVideos(consoleWeb, VideoList.CONSOLE_URL);
         } else {
             consoleWeb.onPause();
+        }
+        if (which == Tabs.GODOT) {
+            godotWeb.onResume();
+            loadVideos(godotWeb, VideoList.GODOT_URL);   // أي درس جديد ينزل يبان أول ما يفتح القسم
+        } else {
+            godotWeb.onPause();
         }
     }
 
@@ -525,6 +563,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void consoleOpen(String state) {
             consoleState = (state == null) ? "list" : state;
+        }
+
+        @JavascriptInterface
+        public void godotOpen(String state) {
+            godotState = (state == null) ? "list" : state;
         }
 
         @JavascriptInterface
@@ -1018,6 +1061,14 @@ public class MainActivity extends Activity {
         if (activeTab == Tabs.CONSOLE) {
             if (!"list".equals(consoleState)) {
                 consoleWeb.evaluateJavascript("window.pageBack && window.pageBack();", null);
+                return;
+            }
+            selectTab(Tabs.VIDEOS);
+            return;
+        }
+        if (activeTab == Tabs.GODOT) {
+            if (!"list".equals(godotState)) {
+                godotWeb.evaluateJavascript("window.pageBack && window.pageBack();", null);
                 return;
             }
             selectTab(Tabs.VIDEOS);

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح جودوت</title>
+<style>
+  :root{
+    --paper:#f3ede4; --card:#fffdf8; --line:#e2d9c9; --ink:#20242c;
+    --muted:#7a7466; --blue:#2f6bff; --blue-ink:#1d4ed8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--paper);
+    background-image:radial-gradient(rgba(0,0,0,.045) 1px, transparent 1px);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    line-height:1.85;-webkit-text-size-adjust:100%;
+  }
+  .wrap{padding:14px 14px 40px;max-width:760px;margin:0 auto}
+
+  .video{
+    display:flex;gap:12px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:10px;margin-bottom:10px;cursor:pointer;
+    box-shadow:0 1px 2px rgba(32,36,44,.06);-webkit-tap-highlight-color:transparent;
+  }
+  .video:active{transform:scale(.995)}
+  .thumb{
+    flex:0 0 auto;width:64px;height:88px;border-radius:10px;overflow:hidden;
+    background:linear-gradient(160deg,#e9e1d4,#dcd3c4);
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:20px;text-shadow:0 1px 6px rgba(0,0,0,.45);
+  }
+  .video .col{flex:1 1 auto;min-width:0}
+  .video .t{font-weight:700;font-size:14.5px;line-height:1.55;margin:0 0 4px}
+  .video .m{font-size:12px;color:var(--muted);margin:0}
+
+  .empty{
+    background:var(--card);border:1px dashed var(--line);border-radius:14px;
+    padding:20px 16px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.8;
+  }
+  .empty b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px;font-weight:700}
+
+  #player{position:fixed;inset:0;background:#0d0f13;display:none;z-index:50}
+  #player.open{display:flex;flex-direction:column}
+  #player .top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;color:#f3ede4;font-size:13px}
+  #player .close{
+    all:unset;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;
+    padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  #player video{flex:1;width:100%;background:#000;min-height:0}
+  #ptitle{padding:10px 14px 18px;color:#f3ede4;font-size:14px;line-height:1.6;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="videos"></div>
+</div>
+
+<div id="player">
+  <div class="top"><span>درس جودوت</span><button class="close" id="pclose" type="button">قفل</button></div>
+  <video id="pv" controls playsinline preload="metadata"></video>
+  <p id="ptitle"></p>
+</div>
+
+<script>
+var BASE = 'https://meshoabed.github.io/maloma-videos/';
+var VIDEOS = [];
+var videosEl = document.getElementById('videos');
+var playerEl = document.getElementById('player');
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+function app(state){
+  if (window.MalomaApp && MalomaApp.godotOpen) MalomaApp.godotOpen(state);
+}
+
+function drawVideos(){
+  if (!VIDEOS.length) {
+    videosEl.innerHTML = '<div class="empty"><b>دروس جودوت لسه هتنزل</b>' +
+      'أول ما ينزل درس هنا هيظهر على طول، من غير ما تحدّث التطبيق.</div>';
+    return;
+  }
+  videosEl.innerHTML = VIDEOS.map(function(v, i){
+    var poster = v.poster ? (BASE + v.dir + '/' + v.poster) : '';
+    return '<div class="video" role="button" tabindex="0" data-i="' + i + '">' +
+      '<div class="thumb">' +
+        (poster ? '<img src="' + esc(poster) + '" alt="" onerror="this.style.display=\'none\'">' : '') +
+        '<div class="play">▶</div>' +
+      '</div>' +
+      '<div class="col">' +
+        '<p class="t">' + esc(v.title) + '</p>' +
+        '<p class="m">' + (v.duration ? esc(v.duration) : 'فيديو') + '</p>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  Array.prototype.forEach.call(videosEl.querySelectorAll('.video'), function(el){
+    el.addEventListener('click', function(){ playVideo(parseInt(el.getAttribute('data-i'), 10)); });
+  });
+}
+
+function playVideo(i){
+  var v = VIDEOS[i];
+  if (!v) return;
+  var pv = document.getElementById('pv');
+  pv.src = BASE + v.dir + '/' + v.file;
+  document.getElementById('ptitle').textContent = v.title || '';
+  playerEl.classList.add('open');
+  var p = pv.play();
+  if (p && p.catch) p.catch(function(){});
+  app('player');
+}
+
+function closePlayer(){
+  var pv = document.getElementById('pv');
+  try { pv.pause(); } catch (e) {}
+  pv.removeAttribute('src');
+  pv.load();
+  playerEl.classList.remove('open');
+  app('list');
+}
+
+function javaBack(){
+  if (playerEl.classList.contains('open')) { closePlayer(); return true; }
+  return false;
+}
+
+document.getElementById('pclose').addEventListener('click', closePlayer);
+
+window.renderVideos = function(data){
+  try {
+    var parsed = (typeof data === 'string') ? JSON.parse(data) : data;
+    VIDEOS = (parsed && parsed.videos) ? parsed.videos : [];
+  } catch (e) { VIDEOS = []; }
+  drawVideos();
+};
+
+window.pageBack = javaBack;
+</script>
+</body>
+</html>

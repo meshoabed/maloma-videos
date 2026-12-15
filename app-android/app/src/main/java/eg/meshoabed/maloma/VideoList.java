@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * ليستة فيديوهات على الموقع، واحدة لكل قسم (جافا، كونسل...).
+ * ليستة فيديوهات على الموقع، واحدة لكل قسم (جافا، كونسل، جودوت).
  * أي درس جديد يتضاف في الليستة بيظهر في التطبيق من غير تحديث.
  * مفيش أرقام هنا: العنوان والمدة بس.
  */
@@ -23,6 +23,7 @@ final class VideoList {
     private static final String BASE = "https://meshoabed.github.io/maloma-videos/";
     static final String JAVA_URL = BASE + "java/videos.json";
     static final String CONSOLE_URL = BASE + "console/videos.json";
+    static final String GODOT_URL = BASE + "godot/videos.json";
 
     private static final Map<String, String> CACHE = new HashMap<>();
 

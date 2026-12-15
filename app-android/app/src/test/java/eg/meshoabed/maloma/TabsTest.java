@@ -15,7 +15,10 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 
-/** شريط التبويبات في الشاشة الحقيقية: الفيديوهات الأول، وشروحات جافا بعده. */
+/**
+ * شريط التبويبات في الشاشة الحقيقية:
+ * الفيديوهات، شروحات جافا، شرح جافا Console، شرح جودوت.
+ */
 @RunWith(RobolectricTestRunner.class)
 public class TabsTest {
 
@@ -25,25 +28,31 @@ public class TabsTest {
     }
 
     @Test
-    public void theTabsAreInOrderVideosJavaConsole() {
+    public void theTabsAreInOrderVideosJavaConsoleGodot() {
         View root = inflate();
         LinearLayout bar = root.findViewById(R.id.tabs);
         assertNotNull("the tab bar is missing from the layout", bar);
-        assertEquals(3, bar.getChildCount());
+        assertEquals(4, bar.getChildCount());
         assertSame(root.findViewById(R.id.tab_videos), bar.getChildAt(0));
         assertSame(root.findViewById(R.id.tab_java), bar.getChildAt(1));
         assertSame(root.findViewById(R.id.tab_console), bar.getChildAt(2));
+        assertSame(root.findViewById(R.id.tab_godot), bar.getChildAt(3));
     }
 
-    /**
-     * التاب التالت اسمه «شرح جافا Console» ويفضل زي ما هو: الكورس كونسل بس.
-     * التست ده بيثبت الاسم عشان ما يتغيرش بالغلط.
-     */
+    /** اسم تاب الكونسل مثبت: الكورس كونسل بس، والاسم ما يتغيرش بالغلط. */
     @Test
     public void theConsoleTabKeepsItsConsoleName() {
         View root = inflate();
         TextView console = root.findViewById(R.id.tab_console_label);
         assertEquals("شرح جافا Console", console.getText().toString());
+    }
+
+    /** تاب جودوت اسمه لوحده، مش نسخة من اسم تاب تاني. */
+    @Test
+    public void theGodotTabHasItsOwnName() {
+        View root = inflate();
+        TextView godot = root.findViewById(R.id.tab_godot_label);
+        assertEquals("شرح جودوت", godot.getText().toString());
     }
 
     @Test
@@ -52,5 +61,6 @@ public class TabsTest {
         tabs.paint(Tabs.VIDEOS);
         tabs.paint(Tabs.JAVA);
         tabs.paint(Tabs.CONSOLE);
+        tabs.paint(Tabs.GODOT);
     }
 }
