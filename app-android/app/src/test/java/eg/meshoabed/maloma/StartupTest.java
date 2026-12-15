@@ -34,6 +34,12 @@ public class StartupTest {
         assertNotNull(error);
         assertEquals("no error screen at launch", View.GONE, error.getVisibility());
 
+        View javaTab = activity.findViewById(R.id.tab_java);
+        assertNotNull("the java tab should be there", javaTab);
+        WebView java = activity.findViewById(R.id.web_java);
+        assertNotNull(java);
+        assertEquals("the java section starts hidden", View.GONE, java.getVisibility());
+
         ShadowWebView shadow = Shadows.shadowOf(web);
         String url = shadow.getLastLoadedUrl();
         assertNotNull("the library page should be loading", url);

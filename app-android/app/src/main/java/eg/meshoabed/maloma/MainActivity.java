@@ -90,6 +90,11 @@ public class MainActivity extends Activity {
     private boolean pageFailed = false;
     private boolean exitArmed = false;
 
+    private WebView javaWeb;
+    private Tabs tabs;
+    private int activeTab = 0;
+    private volatile String javaState = "list";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -113,6 +118,7 @@ public class MainActivity extends Activity {
 
         applyWindowInsets(findViewById(R.id.content));
         setupWebView();
+        setupTabs();
         registerDownloadReceiver();
 
         if (savedInstanceState != null) {
@@ -283,6 +289,83 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ---------------------------------------------------------------- tabs
+
+    private void setupTabs() {
+        tabs = new Tabs(findViewById(R.id.content));
+        tabs.videosTab.setOnClickListener(v -> selectTab(0));
+        tabs.javaTab.setOnClickListener(v -> selectTab(1));
+        setupJavaWeb();
+        selectTab(0);   // التطبيق بيفتح على مكتبة الفيديوهات
+    }
+
+    private void setupJavaWeb() {
+        javaWeb = findViewById(R.id.web_java);
+        WebSettings s = javaWeb.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setAllowFileAccess(true);       // java.html جوه assets
+        s.setAllowContentAccess(false);
+        s.setTextZoom(100);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        javaWeb.setBackgroundColor(0xFFF3EDE4);
+        javaWeb.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        javaWeb.addJavascriptInterface(new Bridge(), "MalomaApp");
+        javaWeb.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                injectJavaCourse();
+                injectJavaVideos(JavaVideos.cachedJson());
+                loadJavaVideos();
+            }
+        });
+        javaWeb.loadUrl("file:///android_asset/java.html");
+    }
+
+    private void injectJavaCourse() {
+        javaWeb.evaluateJavascript(
+                "window.renderJavaCourse && window.renderJavaCourse("
+                        + JavaCourse.rawJson(this) + ");", null);
+    }
+
+    private void injectJavaVideos(String json) {
+        javaWeb.evaluateJavascript(
+                "window.renderJavaVideos && window.renderJavaVideos(" + json + ");", null);
+    }
+
+    /** فيديوهات جافا بتتقرا من ليستة المكتبة في الخلفية، والصفحة بتتحدث لوحدها. */
+    private void loadJavaVideos() {
+        new Thread(() -> {
+            final String json = JavaVideos.refresh();
+            runOnUiThread(() -> injectJavaVideos(json));
+        }, "java-videos").start();
+    }
+
+    private void selectTab(int which) {
+        activeTab = which;
+        boolean java = which == 1;
+        tabs.paint(which);
+        errorView.setVisibility(View.GONE);
+        pageBar.setVisibility(View.GONE);
+        web.setVisibility(java ? View.GONE : View.VISIBLE);
+        javaWeb.setVisibility(java ? View.VISIBLE : View.GONE);
+        if (java) {
+            // نقفل مشغل الفيديو لو كان فاتح، عشان الصوت ما يفضلش شغال في الخلفية
+            web.evaluateJavascript(
+                    "(function(){var c=document.getElementById('close');if(c)c.click();})();", null);
+            web.onPause();
+            javaWeb.onResume();
+        } else {
+            web.onResume();
+            javaWeb.onPause();
+        }
+    }
+
     // ---------------------------------------------------------------- errors
 
     private boolean hasNetwork() {
@@ -325,6 +408,11 @@ public class MainActivity extends Activity {
             final String t = title;
             final String c = caption;
             runOnUiThread(() -> startShare(u, f, t, c));
+        }
+
+        @JavascriptInterface
+        public void javaOpen(String state) {
+            javaState = (state == null) ? "list" : state;
         }
 
         @JavascriptInterface
@@ -805,6 +893,14 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (fullscreenView != null) {
             exitFullscreen();
+            return;
+        }
+        if (activeTab == 1) {
+            if (!"list".equals(javaState)) {
+                javaWeb.evaluateJavascript("window.javaBack && window.javaBack();", null);
+                return;
+            }
+            selectTab(0);
             return;
         }
         if (web.canGoBack()) {
