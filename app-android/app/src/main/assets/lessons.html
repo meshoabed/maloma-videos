@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدروس</title>
+<style>
+  :root{
+    --paper:#f3ede4; --card:#fffdf8; --line:#e2d9c9; --ink:#20242c;
+    --muted:#7a7466; --blue:#2f6bff; --blue-ink:#1d4ed8;
+    --code:#20242c; --code-ink:#f3ede4; --code-dim:#b9b2a6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--paper);
+    background-image:radial-gradient(rgba(0,0,0,.045) 1px, transparent 1px);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    line-height:1.85;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{padding:14px 14px 40px;max-width:760px;margin:0 auto}
+  .lead{color:var(--muted);font-size:13px;margin:0 0 12px}
+
+  .lesson{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px;margin-bottom:12px;cursor:pointer;
+    box-shadow:0 1px 2px rgba(32,36,44,.06);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lesson:active{transform:scale(.995)}
+  .num{
+    flex:0 0 auto;min-width:38px;height:34px;padding:0 8px;border-radius:10px;
+    background:rgba(47,107,255,.1);color:var(--blue-ink);
+    font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .lesson .col{flex:1 1 auto;min-width:0}
+  .lesson .t{font-weight:700;font-size:15.5px;line-height:1.5;margin:0 0 4px}
+  .lesson .b{
+    font-size:13.5px;color:var(--muted);margin:0;line-height:1.7;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .chev{flex:0 0 auto;align-self:center;color:var(--muted);font-size:20px;line-height:1;padding-inline-start:2px}
+
+  #detail{display:none}
+  #detail.open{display:block}
+  .back{
+    all:unset;display:inline-flex;align-items:center;gap:8px;
+    min-height:40px;padding:6px 14px 6px 12px;border-radius:999px;
+    background:rgba(47,107,255,.08);color:var(--blue-ink);
+    font-size:13.5px;font-weight:700;cursor:pointer;margin-bottom:14px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .back:active{background:rgba(47,107,255,.18)}
+  .dtitle{font-size:19.5px;font-weight:800;line-height:1.55;margin:0 0 4px}
+  .dnum{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+  .intro{font-size:15.5px;line-height:1.95;margin:0 0 16px}
+  .intro p{margin:0 0 10px}
+  .intro p:last-child{margin-bottom:0}
+
+  .codewrap{background:var(--code);border-radius:12px;overflow:hidden;margin:0 0 10px}
+  .codehead{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:7px 10px 7px 12px;border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .codehead .lbl{color:var(--code-dim);font-size:11.5px;letter-spacing:.5px;font-family:ui-monospace,monospace}
+  .copy{
+    all:unset;cursor:pointer;color:#fff;background:rgba(255,255,255,.13);
+    border-radius:8px;padding:5px 11px;font-size:12px;font-weight:700;min-height:30px;
+    display:inline-flex;align-items:center;gap:6px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .copy:active{background:rgba(255,255,255,.24)}
+  .code{overflow-x:auto;direction:ltr;-webkit-overflow-scrolling:touch}
+  .code pre{
+    margin:0;padding:12px;direction:ltr;text-align:left;white-space:pre;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Droid Sans Mono",monospace;
+    font-size:12.5px;line-height:1.7;color:var(--code-ink);
+  }
+
+  .breakhead{
+    display:flex;align-items:center;gap:8px;
+    font-size:12.5px;color:var(--muted);font-weight:700;
+    margin:16px 0 8px;letter-spacing:.2px;
+  }
+  .breakhead::after{content:"";flex:1;height:1px;background:var(--line)}
+  .ln{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:9px 10px 10px;margin-bottom:9px;
+  }
+  .ln .cl{
+    display:block;direction:ltr;text-align:left !important;unicode-bidi:isolate;white-space:pre;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
+    background:rgba(32,36,44,.055);border-radius:8px;
+    padding:6px 8px;margin:0 0 7px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Droid Sans Mono",monospace;
+    font-size:11.5px;line-height:1.62;color:#14213d;
+  }
+  .ln .cl.blank{color:var(--muted);font-style:italic}
+  .ln .why{margin:0;font-size:14.5px;line-height:1.8}
+  .empty{color:var(--muted);font-size:14px;text-align:center;padding:30px 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="lead" id="lead"></p>
+  <div id="list"></div>
+  <div id="detail">
+    <button class="back" id="back" type="button"><span>→</span><span>رجوع للدروس</span></button>
+    <h1 class="dtitle" id="dtitle"></h1>
+    <p class="dnum" id="dnum"></p>
+    <div class="intro" id="dintro"></div>
+    <div class="codewrap" id="codewrap">
+      <div class="codehead"><span class="lbl">Java</span><button class="copy" id="copy" type="button">نسخ الكود</button></div>
+      <div class="code"><pre id="dcode"></pre></div>
+    </div>
+    <div class="breakhead" id="breakhead">سطر بسطر</div>
+    <div id="dbreak"></div>
+  </div>
+</div>
+<script>
+var LESSONS = [];
+var listEl = document.getElementById('list');
+var detailEl = document.getElementById('detail');
+var leadEl = document.getElementById('lead');
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+
+function paragraphs(text){
+  return String(text || '').split(/\n{2,}/).map(function(p){
+    return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>';
+  }).join('');
+}
+
+function codeText(l){
+  return (l.lines || []).map(function(x){ return x.c; }).join('\n').replace(/\s+$/, '');
+}
+
+function renderList(){
+  if (!LESSONS.length) { listEl.innerHTML = '<div class="empty">مفيش دروس لسه.</div>'; return; }
+  leadEl.textContent = LESSONS.length + ' درس';
+  listEl.innerHTML = LESSONS.map(function(l, i){
+    return '<div class="lesson" role="button" tabindex="0" data-i="' + i + '">' +
+      '<div class="num">' + esc(l.n) + '</div>' +
+      '<div class="col">' +
+        '<p class="t">' + esc(l.title) + '</p>' +
+        '<p class="b">' + esc(String(l.intro || '').replace(/\s+/g, ' ')) + '</p>' +
+      '</div>' +
+      '<div class="chev">‹</div>' +
+    '</div>';
+  }).join('');
+  Array.prototype.forEach.call(listEl.querySelectorAll('.lesson'), function(el){
+    el.addEventListener('click', function(){ openLesson(parseInt(el.getAttribute('data-i'), 10)); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLesson(parseInt(el.getAttribute('data-i'), 10)); }
+    });
+  });
+}
+
+function renderBreak(l){
+  var box = document.getElementById('dbreak');
+  var rows = (l.lines || []).map(function(x){
+    var isBlank = !String(x.c).trim();
+    return '<div class="ln">' +
+      '<code class="cl' + (isBlank ? ' blank' : '') + '" dir="ltr">' + (isBlank ? '&nbsp;' : esc(x.c)) + '</code>' +
+      (x.w ? '<p class="why">' + esc(x.w) + '</p>' : '') +
+    '</div>';
+  }).join('');
+  box.innerHTML = rows;
+  document.getElementById('breakhead').style.display = rows ? '' : 'none';
+}
+
+function openLesson(i){
+  var l = LESSONS[i];
+  if (!l) return;
+  document.getElementById('dtitle').textContent = l.title || '';
+  document.getElementById('dnum').textContent = 'الدرس ' + (l.n || '');
+  document.getElementById('dintro').innerHTML = paragraphs(l.intro);
+  var code = codeText(l);
+  document.getElementById('dcode').textContent = code;
+  document.getElementById('codewrap').style.display = code ? '' : 'none';
+  renderBreak(l);
+  listEl.style.display = 'none';
+  leadEl.style.display = 'none';
+  detailEl.classList.add('open');
+  window.scrollTo(0, 0);
+  if (window.MalomaApp && MalomaApp.lessonOpen) MalomaApp.lessonOpen(true);
+}
+
+function lessonsBack(){
+  if (!detailEl.classList.contains('open')) return false;
+  detailEl.classList.remove('open');
+  listEl.style.display = '';
+  leadEl.style.display = '';
+  window.scrollTo(0, 0);
+  if (window.MalomaApp && MalomaApp.lessonOpen) MalomaApp.lessonOpen(false);
+  return true;
+}
+
+document.getElementById('back').addEventListener('click', lessonsBack);
+
+document.getElementById('copy').addEventListener('click', function(){
+  var text = document.getElementById('dcode').textContent;
+  var btn = document.getElementById('copy');
+  function done(){ btn.textContent = 'اتنسخ ✓'; setTimeout(function(){ btn.textContent = 'نسخ الكود'; }, 1400); }
+  if (window.MalomaApp && MalomaApp.copy) { MalomaApp.copy(text); done(); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(function(){}); }
+});
+
+window.renderLessons = function(data){
+  try {
+    var parsed = (typeof data === 'string') ? JSON.parse(data) : data;
+    LESSONS = (parsed && parsed.lessons) ? parsed.lessons : [];
+  } catch (e) { LESSONS = []; }
+  renderList();
+};
+window.lessonsBack = lessonsBack;
+</script>
+</body>
+</html>

@@ -13,8 +13,8 @@ android {
         applicationId = "eg.meshoabed.maloma"
         minSdk = 24
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.5"
+        versionCode = 8
+        versionName = "1.7"
     }
 
     signingConfigs {
