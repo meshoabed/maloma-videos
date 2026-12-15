@@ -50,6 +50,7 @@ public class JavaSectionTest {
         assertFalse("no lesson numbering in the console page", page.contains("الدرس "));
         assertTrue("the console page talks to the app on its own hook",
                 page.contains("MalomaApp.consoleOpen"));
+        assertFalse("the page still carries the old Console name", page.contains("Console"));
     }
 
     private String asset(String name) throws Exception {
