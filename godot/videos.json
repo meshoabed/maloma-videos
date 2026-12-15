@@ -23,6 +23,14 @@
    "poster": "poster.jpg",
    "duration": "2:03",
    "date": "2026-12-15"
+  },
+  {
+   "title": "نخلي الشخصية تتحرك",
+   "dir": "godot-04-animation",
+   "file": "animation-1080x1920.mp4",
+   "poster": "poster.jpg",
+   "duration": "2:00",
+   "date": "2026-12-15"
   }
  ]
 }
