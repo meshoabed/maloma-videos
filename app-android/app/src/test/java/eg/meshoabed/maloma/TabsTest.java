@@ -1,7 +1,6 @@
 package eg.meshoabed.maloma;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
 
@@ -37,20 +36,14 @@ public class TabsTest {
     }
 
     /**
-     * التاب التالت اسمه جافا سكريبت، مش Console.
-     * التست ده بيفشل لو الاسم القديم رجع في أي تاب.
+     * التاب التالت اسمه «شرح جافا Console» ويفضل زي ما هو: الكورس كونسل بس.
+     * التست ده بيثبت الاسم عشان ما يتغيرش بالغلط.
      */
     @Test
-    public void theConsoleTabIsNamedForJavaScript() {
+    public void theConsoleTabKeepsItsConsoleName() {
         View root = inflate();
         TextView console = root.findViewById(R.id.tab_console_label);
-        assertEquals("شرح جافا سكريبت", console.getText().toString());
-        int[] labels = {R.id.tab_videos_label, R.id.tab_java_label, R.id.tab_console_label};
-        for (int id : labels) {
-            TextView t = root.findViewById(id);
-            assertFalse("a tab label still says Console",
-                    t.getText().toString().contains("Console"));
-        }
+        assertEquals("شرح جافا Console", console.getText().toString());
     }
 
     @Test

@@ -5,7 +5,7 @@
     <string name="refresh">تحديث</string>
     <string name="tab_videos">الفيديوهات</string>
     <string name="tab_java">شروحات جافا</string>
-    <string name="tab_console">شرح جافا سكريبت</string>
+    <string name="tab_console">شرح جافا Console</string>
     <string name="offline_title">مفيش نت</string>
     <string name="offline_body">اتأكد من الاتصال بالإنترنت وجرب تاني</string>
     <string name="retry">جرب تاني</string>
