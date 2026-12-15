@@ -4,8 +4,6 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.DownloadManager;
 import android.content.BroadcastReceiver;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -92,11 +90,6 @@ public class MainActivity extends Activity {
     private boolean pageFailed = false;
     private boolean exitArmed = false;
 
-    private WebView lessonsWeb;
-    private Tabs tabs;
-    private int activeTab = 1;
-    private volatile boolean lessonDetailOpen = false;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -120,7 +113,6 @@ public class MainActivity extends Activity {
 
         applyWindowInsets(findViewById(R.id.content));
         setupWebView();
-        setupTabs();
         registerDownloadReceiver();
 
         if (savedInstanceState != null) {
@@ -291,68 +283,6 @@ public class MainActivity extends Activity {
         }
     }
 
-    // ---------------------------------------------------------------- tabs
-
-    private void setupTabs() {
-        tabs = new Tabs(findViewById(R.id.content));
-        tabs.videosTab.setOnClickListener(v -> selectTab(0));
-        tabs.lessonsTab.setOnClickListener(v -> selectTab(1));
-        setupLessonsWeb();
-        selectTab(1);   // الدروس هي الشاشة اللي بتفتح الأول
-    }
-
-    private void setupLessonsWeb() {
-        lessonsWeb = findViewById(R.id.web_lessons);
-        WebSettings s = lessonsWeb.getSettings();
-        s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);
-        s.setSupportZoom(false);
-        s.setBuiltInZoomControls(false);
-        s.setDisplayZoomControls(false);
-        s.setLoadWithOverviewMode(true);
-        s.setUseWideViewPort(true);
-        s.setAllowFileAccess(true);      // lessons.html جوه assets
-        s.setAllowContentAccess(false);
-        s.setBlockNetworkLoads(true);    // صفحة محلية، ملهاش دعوة بالنت
-        s.setTextZoom(100);
-        lessonsWeb.setBackgroundColor(0xFFF3EDE4);
-        lessonsWeb.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        lessonsWeb.addJavascriptInterface(new Bridge(), "MalomaApp");
-        lessonsWeb.setWebViewClient(new WebViewClient() {
-            @Override
-            public void onPageFinished(WebView view, String url) {
-                injectLessons();
-            }
-        });
-        lessonsWeb.loadUrl("file:///android_asset/lessons.html");
-    }
-
-    /** الدروس بتتحقن من assets/lessons.json بعد ما الصفحة تحمّل. */
-    private void injectLessons() {
-        lessonsWeb.evaluateJavascript(
-                "window.renderLessons && window.renderLessons(" + Lesson.rawJson(this) + ");", null);
-    }
-
-    private void selectTab(int which) {
-        activeTab = which;
-        boolean lessons = which == 1;
-        tabs.paint(which);
-        errorView.setVisibility(View.GONE);
-        pageBar.setVisibility(View.GONE);
-        web.setVisibility(lessons ? View.GONE : View.VISIBLE);
-        lessonsWeb.setVisibility(lessons ? View.VISIBLE : View.GONE);
-        if (lessons) {
-            // نقفل مشغل الفيديو لو كان فاتح، عشان الصوت ما يفضلش شغال في الخلفية
-            web.evaluateJavascript(
-                    "(function(){var c=document.getElementById('close');if(c)c.click();})();", null);
-            web.onPause();
-            lessonsWeb.onResume();
-        } else {
-            web.onResume();
-            lessonsWeb.onPause();
-        }
-    }
-
     // ---------------------------------------------------------------- errors
 
     private boolean hasNetwork() {
@@ -395,24 +325,6 @@ public class MainActivity extends Activity {
             final String t = title;
             final String c = caption;
             runOnUiThread(() -> startShare(u, f, t, c));
-        }
-
-        @JavascriptInterface
-        public void copy(String text) {
-            final String t = (text == null) ? "" : text;
-            runOnUiThread(() -> {
-                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                if (cm == null) {
-                    return;
-                }
-                cm.setPrimaryClip(ClipData.newPlainText("lesson", t));
-                toast(getString(R.string.copied));
-            });
-        }
-
-        @JavascriptInterface
-        public void lessonOpen(boolean open) {
-            lessonDetailOpen = open;
         }
 
         @JavascriptInterface
@@ -893,15 +805,6 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (fullscreenView != null) {
             exitFullscreen();
-            return;
-        }
-        if (activeTab == 0) {
-            // الفيديوهات فرع من الدروس، فالرجوع بيرجّع للدروس
-            selectTab(1);
-            return;
-        }
-        if (lessonDetailOpen) {
-            lessonsWeb.evaluateJavascript("window.lessonsBack && window.lessonsBack();", null);
             return;
         }
         if (web.canGoBack()) {
