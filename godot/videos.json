@@ -1,3 +1,12 @@
 {
- "videos": []
+ "videos": [
+  {
+   "title": "نزّل جودوت واعمل أول مشروع من الصفر",
+   "dir": "godot-01-install",
+   "file": "install-1080x1920.mp4",
+   "poster": "poster.jpg",
+   "duration": "2:01",
+   "date": "2026-12-15"
+  }
+ ]
 }
