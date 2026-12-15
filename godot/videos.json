@@ -7,6 +7,14 @@
    "poster": "poster.jpg",
    "duration": "2:01",
    "date": "2026-12-15"
+  },
+  {
+   "title": "نفهم المحرر خطوة بخطوة",
+   "dir": "godot-02-editor",
+   "file": "editor-1080x1920.mp4",
+   "poster": "poster.jpg",
+   "duration": "2:01",
+   "date": "2026-12-15"
   }
  ]
 }
