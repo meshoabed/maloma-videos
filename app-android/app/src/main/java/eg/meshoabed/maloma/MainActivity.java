@@ -426,6 +426,7 @@ public class MainActivity extends Activity {
                     "(function(){var c=document.getElementById('close');if(c)c.click();})();", null);
             web.onPause();
             javaWeb.onResume();
+            loadJavaVideos();   // أي درس جديد ينزل يبان أول ما يفتح القسم
         } else {
             web.onResume();
             javaWeb.onPause();
