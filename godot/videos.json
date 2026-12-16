@@ -31,6 +31,14 @@
    "poster": "poster.jpg",
    "duration": "2:00",
    "date": "2026-12-15"
+  },
+  {
+   "title": "نخلي الشخصية تمشي بالأسهم",
+   "dir": "godot-05-move",
+   "file": "move-1080x1920.mp4",
+   "poster": "poster.jpg",
+   "duration": "2:24",
+   "date": "2026-12-16"
   }
  ]
 }
