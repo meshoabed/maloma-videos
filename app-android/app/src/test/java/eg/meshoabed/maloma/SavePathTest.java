@@ -3,13 +3,12 @@ package eg.meshoabed.maloma;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.fail;
 import static org.junit.Assert.assertTrue;
 
 import android.content.ContentValues;
 import android.content.Context;
 import android.provider.MediaStore;
-
-import com.sun.net.httpserver.HttpServer;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -20,11 +19,13 @@ import org.robolectric.annotation.Config;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
-import java.net.InetSocketAddress;
+import java.net.InetAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
 import java.net.SocketTimeoutException;
-import java.net.URL;
 import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -96,17 +97,10 @@ public class SavePathTest {
     public void copyMovesEveryByteAndReportsProgress() throws Exception {
         byte[] payload = new byte[300_000];
         new Random(7).nextBytes(payload);
-        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        server.createContext("/v.mp4", exchange -> {
-            exchange.getResponseHeaders().add("Content-Type", "video/mp4");
-            exchange.sendResponseHeaders(200, payload.length);
-            exchange.getResponseBody().write(payload);
-            exchange.close();
-        });
-        server.start();
+        ServerSocket server = serveOnce(200, payload);
         try {
-            URL url = new URL("http://127.0.0.1:" + server.getAddress().getPort() + "/v.mp4");
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            String url = "http://127.0.0.1:" + server.getLocalPort() + "/v.mp4";
+            HttpURLConnection conn = MainActivity.openConnection(url);
             long total = conn.getContentLengthLong();
             assertEquals(payload.length, total);
 
@@ -118,8 +112,54 @@ public class SavePathTest {
             assertArrayEquals(payload, out.toByteArray());
             assertTrue("التقدم ما اتناداش", calls.get() > 0);
         } finally {
-            server.stop(0);
+            server.close();
         }
+    }
+
+    @Test
+    public void aServerErrorBecomesAReadableReason() throws Exception {
+        ServerSocket server = serveOnce(404, "not found".getBytes(StandardCharsets.UTF_8));
+        try {
+            String url = "http://127.0.0.1:" + server.getLocalPort() + "/gone.mp4";
+            try {
+                MainActivity.openConnection(url);
+                fail("المفروض يرمي HttpStatusException");
+            } catch (Saver.HttpStatusException e) {
+                assertEquals(404, e.code);
+                assertEquals(ctx().getString(R.string.reason_http, 404), Saver.reasonText(ctx(), e));
+            }
+        } finally {
+            server.close();
+        }
+    }
+
+    /** سيرفر HTTP صغير بياخد طلب واحد ويرد بكود ورد. */
+    private static ServerSocket serveOnce(final int status, final byte[] payload) throws IOException {
+        final ServerSocket server = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"));
+        Thread thread = new Thread(() -> {
+            try (Socket socket = server.accept()) {
+                InputStream in = socket.getInputStream();
+                StringBuilder head = new StringBuilder();
+                int c;
+                while ((c = in.read()) != -1) {
+                    head.append((char) c);
+                    if (head.length() >= 4 && head.substring(head.length() - 4).equals("\r\n\r\n")) break;
+                }
+                OutputStream out = socket.getOutputStream();
+                String reason = (status == 200) ? "OK" : "Error";
+                String headers = "HTTP/1.1 " + status + " " + reason + "\r\n"
+                        + "Content-Type: video/mp4\r\n"
+                        + "Content-Length: " + payload.length + "\r\n"
+                        + "Connection: close\r\n\r\n";
+                out.write(headers.getBytes(StandardCharsets.US_ASCII));
+                out.write(payload);
+                out.flush();
+            } catch (IOException ignored) {
+            }
+        }, "test-http");
+        thread.setDaemon(true);
+        thread.start();
+        return server;
     }
 
     // ------------------------------------------------------------ سبب الفشل

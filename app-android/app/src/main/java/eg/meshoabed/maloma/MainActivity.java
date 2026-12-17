@@ -666,7 +666,7 @@ public class MainActivity extends Activity {
         }, "download").start();
     }
 
-    private static HttpURLConnection openConnection(String url) throws IOException {
+    static HttpURLConnection openConnection(String url) throws IOException {
         HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
         conn.setConnectTimeout(15000);
         conn.setReadTimeout(20000);
