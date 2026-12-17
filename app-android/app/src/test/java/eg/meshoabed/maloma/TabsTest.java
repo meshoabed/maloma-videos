@@ -17,7 +17,7 @@ import org.robolectric.RuntimeEnvironment;
 
 /**
  * شريط التبويبات في الشاشة الحقيقية:
- * الفيديوهات، شروحات جافا، شرح جافا Console، شرح جودوت.
+ * الفيديوهات، شروحات جافا، شرح جافا Console، شرح جودوت، شروحات يوتيوب.
  */
 @RunWith(RobolectricTestRunner.class)
 public class TabsTest {
@@ -28,15 +28,16 @@ public class TabsTest {
     }
 
     @Test
-    public void theTabsAreInOrderVideosJavaConsoleGodot() {
+    public void theTabsAreInOrderVideosJavaConsoleGodotShorts() {
         View root = inflate();
         LinearLayout bar = root.findViewById(R.id.tabs);
         assertNotNull("the tab bar is missing from the layout", bar);
-        assertEquals(4, bar.getChildCount());
+        assertEquals(5, bar.getChildCount());
         assertSame(root.findViewById(R.id.tab_videos), bar.getChildAt(0));
         assertSame(root.findViewById(R.id.tab_java), bar.getChildAt(1));
         assertSame(root.findViewById(R.id.tab_console), bar.getChildAt(2));
         assertSame(root.findViewById(R.id.tab_godot), bar.getChildAt(3));
+        assertSame(root.findViewById(R.id.tab_shorts), bar.getChildAt(4));
     }
 
     /** اسم تاب الكونسل مثبت: الكورس كونسل بس، والاسم ما يتغيرش بالغلط. */
@@ -55,6 +56,14 @@ public class TabsTest {
         assertEquals("شرح جودوت", godot.getText().toString());
     }
 
+    /** تاب يوتيوب اسمه لوحده، وبيلوّن زي الباقي. */
+    @Test
+    public void theShortsTabHasItsOwnName() {
+        View root = inflate();
+        TextView shorts = root.findViewById(R.id.tab_shorts_label);
+        assertEquals("شروحات يوتيوب", shorts.getText().toString());
+    }
+
     @Test
     public void tabsBindAndPaintBothWays() {
         Tabs tabs = new Tabs(inflate());   // throws if any tab view is missing
@@ -62,5 +71,6 @@ public class TabsTest {
         tabs.paint(Tabs.JAVA);
         tabs.paint(Tabs.CONSOLE);
         tabs.paint(Tabs.GODOT);
+        tabs.paint(Tabs.SHORTS);
     }
 }

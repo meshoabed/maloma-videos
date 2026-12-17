@@ -19,7 +19,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 
 /**
- * أربع تابات لازم يقرأوا كلهم على سطر واحد على أضيق شاشة.
+ * خمس تابات لازم يقرأوا كلهم على سطر واحد على أضيق شاشة.
  * التست بيقيس عرض النص الحقيقي ويقارنه بعرض عمود التاب،
  * عشان ما ينفعش تاب يتقص من غير ما حد ياخد باله.
  */
@@ -38,7 +38,7 @@ public class TabFitTest {
         root.layout(0, 0, width, root.getMeasuredHeight());
 
         LinearLayout bar = root.findViewById(R.id.tabs);
-        assertEquals(4, bar.getChildCount());
+        assertEquals(5, bar.getChildCount());
         for (int i = 0; i < bar.getChildCount(); i++) {
             ViewGroup tab = (ViewGroup) bar.getChildAt(i);
             TextView label = (TextView) tab.getChildAt(0);

@@ -94,11 +94,13 @@ public class MainActivity extends Activity {
     private WebView javaWeb;
     private WebView consoleWeb;
     private WebView godotWeb;
+    private WebView shortsWeb;
     private Tabs tabs;
     private int activeTab = 0;
     private volatile String javaState = "list";
     private volatile String consoleState = "list";
     private volatile String godotState = "list";
+    private volatile String shortsState = "list";
 
     private View updateBar;
     private TextView updateText;
@@ -374,9 +376,11 @@ public class MainActivity extends Activity {
         tabs.javaTab.setOnClickListener(v -> selectTab(Tabs.JAVA));
         tabs.consoleTab.setOnClickListener(v -> selectTab(Tabs.CONSOLE));
         tabs.godotTab.setOnClickListener(v -> selectTab(Tabs.GODOT));
+        tabs.shortsTab.setOnClickListener(v -> selectTab(Tabs.SHORTS));
         setupJavaWeb();
         setupConsoleWeb();
         setupGodotWeb();
+        setupShortsWeb();
         selectTab(Tabs.VIDEOS);   // التطبيق بيفتح على مكتبة الفيديوهات
     }
 
@@ -474,6 +478,33 @@ public class MainActivity extends Activity {
         godotWeb.loadUrl("file:///android_asset/godot.html");
     }
 
+    private void setupShortsWeb() {
+        shortsWeb = findViewById(R.id.web_shorts);
+        WebSettings s = shortsWeb.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setAllowFileAccess(true);       // shorts.html جوه assets
+        s.setAllowContentAccess(false);
+        s.setTextZoom(100);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        shortsWeb.setBackgroundColor(0xFFF3EDE4);
+        shortsWeb.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        shortsWeb.addJavascriptInterface(new Bridge(), "MalomaApp");
+        shortsWeb.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                injectVideos(shortsWeb, VideoList.cachedJson(VideoList.SHORTS_URL));
+                loadVideos(shortsWeb, VideoList.SHORTS_URL);
+            }
+        });
+        shortsWeb.loadUrl("file:///android_asset/shorts.html");
+    }
+
     private void selectTab(int which) {
         activeTab = which;
         tabs.paint(which);
@@ -483,6 +514,7 @@ public class MainActivity extends Activity {
         javaWeb.setVisibility(which == Tabs.JAVA ? View.VISIBLE : View.GONE);
         consoleWeb.setVisibility(which == Tabs.CONSOLE ? View.VISIBLE : View.GONE);
         godotWeb.setVisibility(which == Tabs.GODOT ? View.VISIBLE : View.GONE);
+        shortsWeb.setVisibility(which == Tabs.SHORTS ? View.VISIBLE : View.GONE);
         if (which == Tabs.VIDEOS) {
             web.onResume();
         } else {
@@ -508,6 +540,12 @@ public class MainActivity extends Activity {
             loadVideos(godotWeb, VideoList.GODOT_URL);   // أي درس جديد ينزل يبان أول ما يفتح القسم
         } else {
             godotWeb.onPause();
+        }
+        if (which == Tabs.SHORTS) {
+            shortsWeb.onResume();
+            loadVideos(shortsWeb, VideoList.SHORTS_URL);   // أي فيديو جديد ينزل يبان أول ما يفتح القسم
+        } else {
+            shortsWeb.onPause();
         }
     }
 
@@ -568,6 +606,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void godotOpen(String state) {
             godotState = (state == null) ? "list" : state;
+        }
+
+        @JavascriptInterface
+        public void shortsOpen(String state) {
+            shortsState = (state == null) ? "list" : state;
         }
 
         @JavascriptInterface
@@ -1069,6 +1112,14 @@ public class MainActivity extends Activity {
         if (activeTab == Tabs.GODOT) {
             if (!"list".equals(godotState)) {
                 godotWeb.evaluateJavascript("window.pageBack && window.pageBack();", null);
+                return;
+            }
+            selectTab(Tabs.VIDEOS);
+            return;
+        }
+        if (activeTab == Tabs.SHORTS) {
+            if (!"list".equals(shortsState)) {
+                shortsWeb.evaluateJavascript("window.pageBack && window.pageBack();", null);
                 return;
             }
             selectTab(Tabs.VIDEOS);
