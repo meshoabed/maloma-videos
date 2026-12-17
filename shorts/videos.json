@@ -1,6 +1,14 @@
 {
  "videos": [
   {
+   "title": "ليه الصورة بتختفي لما ترجع تاني للليستة؟",
+   "dir": "script1-imagecache",
+   "file": "imagecache-1080x1920.mp4",
+   "duration": "1:17",
+   "date": "2026-12-17",
+   "poster": "poster.jpg"
+  },
+  {
    "title": "ليه السبينر بيلف على الفاضي وما بيقفش؟",
    "dir": "script2-spinner",
    "file": "spinner-1080x1920.mp4",
