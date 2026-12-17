@@ -42,6 +42,16 @@ public class ShortsSectionTest {
                 page.contains("download=\""));
     }
 
+    /** اللينك بيتكوّن تحت shorts/، مش في جذر الموقع (ده اللي كسر التحميل مرة). */
+    @Test
+    public void theFileLinkSitsUnderTheShortsFolder() throws Exception {
+        String page = asset("shorts.html");
+        assertTrue("the page must build its links under shorts/",
+                page.contains("BASE + 'shorts/'"));
+        assertTrue("the file link must use that folder", page.contains("DIR_BASE + v.dir"));
+        assertTrue("the poster link must use that folder", page.contains("DIR_BASE + v.dir + '/' + v.poster"));
+    }
+
     /** التاب ده مش نسخة من تاب جودوت ولا الكونسل. */
     @Test
     public void theShortsPageIsItsOwnPage() throws Exception {

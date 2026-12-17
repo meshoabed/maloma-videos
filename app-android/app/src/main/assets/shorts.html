@@ -82,6 +82,7 @@
 
 <script>
 var BASE = 'https://meshoabed.github.io/maloma-videos/';
+var DIR_BASE = BASE + 'shorts/';   // كل فيديوهات التاب دي تحت shorts/
 var VIDEOS = [];
 var videosEl = document.getElementById('videos');
 var playerEl = document.getElementById('player');
@@ -99,7 +100,7 @@ function app(state){
 }
 
 /* لينك كامل، والاسم من العنوان بدل اسم عشوائي */
-function fileUrl(v){ return BASE + v.dir + '/' + v.file; }
+function fileUrl(v){ return DIR_BASE + v.dir + '/' + v.file; }
 function downloadName(v){
   var clean = String(v.title || '')
     .replace(/[\\\/:*?"<>|؟،؛,.;!']/g, '')
@@ -118,7 +119,7 @@ function drawVideos(){
     return;
   }
   videosEl.innerHTML = VIDEOS.map(function(v, i){
-    var poster = v.poster ? (BASE + v.dir + '/' + v.poster) : '';
+    var poster = v.poster ? (DIR_BASE + v.dir + '/' + v.poster) : '';
     return '<div class="video" role="button" tabindex="0" data-i="' + i + '">' +
       '<div class="thumb">' +
         (poster ? '<img src="' + esc(poster) + '" alt="" onerror="this.style.display=\'none\'">' : '') +
