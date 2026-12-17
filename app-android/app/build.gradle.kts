@@ -15,6 +15,7 @@ android {
         targetSdk = 35
         versionCode = 20
         versionName = "2.7"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
@@ -63,11 +64,21 @@ android {
 dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.14.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test:rules:1.6.1")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }
 
 // كل بناء release بيشغّل اختبارات الوحدة الأول (المشاركة والتحميل)
 tasks.whenTaskAdded {
     if (name == "assembleRelease") {
         dependsOn("testReleaseUnitTest")
+    }
+}
+
+// واختبار الحفظ على جهاز أندرويد بيتجمّع كمان، عشان ما يبقاش كود مش بيتصرّف
+tasks.whenTaskAdded {
+    if (name == "assembleRelease") {
+        dependsOn("assembleDebugAndroidTest")
     }
 }
