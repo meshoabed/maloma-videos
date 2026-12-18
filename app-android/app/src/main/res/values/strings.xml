@@ -25,7 +25,14 @@
     <string name="reason_connect">مش قادر أوصل للسيرفر</string>
     <string name="reason_ssl">مشكلة في شهادة الأمان</string>
     <string name="reason_permission">التطبيق مش مسموح له يكتب في التنزيلات</string>
-    <string name="reason_store">مكان الحفظ رفض الملف</string>
+    <string name="reason_store">مكان الحفظ رفض الملف (مكتبة الفيديو والتنزيلات)</string>
+    <string name="reason_http_missing">الفيديو مش موجود على السيرفر (%1$d)</string>
+    <string name="reason_http_refused">السيرفر رفض التحميل (%1$d)</string>
+    <string name="reason_http_busy">السيرفر مشغول دلوقتي، جرب بعد شوية (%1$d)</string>
+    <string name="reason_http_server">السيرفر عنده مشكلة دلوقتي (%1$d)</string>
+    <string name="reason_not_video">اللي رجع من السيرفر مش فيديو، غالبًا صفحة ويب</string>
+    <string name="reason_empty_file">السيرفر رجّع ملف فاضي</string>
+    <string name="reason_short_file">الملف نزل ناقص (%1$s من %2$s)</string>
     <string name="reason_no_space">مفيش مساحة كفاية على الموبايل</string>
     <string name="reason_http">السيرفر رجّع %1$d</string>
     <string name="reason_unknown">سبب مش معروف</string>

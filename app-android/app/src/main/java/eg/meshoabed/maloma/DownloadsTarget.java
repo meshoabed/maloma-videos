@@ -53,21 +53,50 @@ final class DownloadsTarget {
         return target;
     }
 
-    /** بيفتح مكان الكتابة. أي رفض من النظام بيطلع StoreException برسالته. */
+    /**
+     * بيفتح مكان الكتابة. من أندرويد 10 بنجرب مكتبة الفيديو الأول (عشان الفيديو يتفهرس
+     * مع الفيديوهات)، ولو رفضت بنجرب مكتبة التنزيلات، ولو الاتنين رفضوا بنطلع السبب.
+     * قبل أندرويد 10 بنكتب الملف مباشرة في مجلد التنزيلات.
+     */
     OutputStream open() throws IOException {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ContentResolver resolver = context.getContentResolver();
-            ContentValues values = Saver.videoValues(wanted);
-            item = resolver.insert(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), values);
-            if (item == null) {
-                throw new Saver.StoreException("MediaStore insert returned null");
+            Uri[] collections = {
+                    MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
+                    MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+            };
+            IOException refusal = null;
+            for (Uri collection : collections) {
+                try {
+                    ContentValues values = Saver.videoValues(wanted);
+                    item = resolver.insert(collection, values);
+                    if (item == null) {
+                        throw new Saver.StoreException("insert returned null for " + collection);
+                    }
+                    name = displayNameOf(resolver, item);
+                    OutputStream out = resolver.openOutputStream(item, "w");
+                    if (out == null) {
+                        throw new Saver.StoreException("openOutputStream returned null for " + collection);
+                    }
+                    Log.i(TAG, "saving through " + collection);
+                    return out;
+                } catch (Exception e) {
+                    Log.w(TAG, "MediaStore refused the file in " + collection, e);
+                    if (item != null) {
+                        try {
+                            resolver.delete(item, null, null);
+                        } catch (Exception ignored) {
+                        }
+                        item = null;
+                    }
+                    if (refusal == null) {
+                        refusal = (e instanceof IOException)
+                                ? (IOException) e
+                                : new Saver.StoreException(collection + ": " + e);
+                    }
+                }
             }
-            name = displayNameOf(resolver, item);
-            OutputStream out = resolver.openOutputStream(item, "w");
-            if (out == null) {
-                throw new Saver.StoreException("MediaStore openOutputStream returned null");
-            }
-            return out;
+            throw (refusal != null) ? refusal : new Saver.StoreException("no MediaStore collection accepted the file");
         }
 
         File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);

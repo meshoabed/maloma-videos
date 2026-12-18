@@ -66,6 +66,7 @@ public class MainActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private volatile boolean downloadRunning = false;
+    private volatile Thread downloadThread;
 
     private String shareUrl = "";
     private String shareTitle = "";
@@ -633,10 +634,12 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_WRITE_STORAGE);
             return;
         }
-        if (downloadRunning) {
+        Thread running = downloadThread;
+        if (downloadRunning && running != null && running.isAlive()) {
             toast(getString(R.string.download_busy));
             return;
         }
+        downloadRunning = false;
         startSaveUrl(abs, ShareKit.safeFileName(filename));
     }
 
@@ -644,7 +647,7 @@ public class MainActivity extends Activity {
     private void startSaveUrl(final String url, final String name) {
         downloadRunning = true;
         showDownloadBar(getString(R.string.download_started) + " " + name);
-        new Thread(() -> {
+        Thread worker = new Thread(() -> {
             DownloadsTarget dest = new DownloadsTarget(this, name);
             try {
                 HttpURLConnection conn = openConnection(url);
@@ -652,7 +655,7 @@ public class MainActivity extends Activity {
                 InputStream in = conn.getInputStream();
                 OutputStream out = dest.open();
                 final String shown = dest.name();
-                long bytes = Saver.copy(in, out, total,
+                long bytes = Saver.copyVideo(in, out, total,
                         (done, all) -> publishDownloadProgress(done, all, shown));
                 closeQuietly(out);
                 closeQuietly(in);
@@ -663,7 +666,9 @@ public class MainActivity extends Activity {
                 Log.w(TAG, "download failed for " + url, e);
                 runOnUiThread(() -> downloadFailed(e));
             }
-        }, "download").start();
+        }, "download");
+        downloadThread = worker;
+        worker.start();
     }
 
     static HttpURLConnection openConnection(String url) throws IOException {
@@ -676,6 +681,11 @@ public class MainActivity extends Activity {
         if (code != HttpURLConnection.HTTP_OK) {
             conn.disconnect();
             throw new Saver.HttpStatusException(code);
+        }
+        String type = conn.getContentType();
+        if (type != null && type.toLowerCase().contains("text/html")) {
+            conn.disconnect();
+            throw new Saver.SourceException(R.string.reason_not_video, "html instead of a video: " + type);
         }
         return conn;
     }
@@ -693,7 +703,7 @@ public class MainActivity extends Activity {
         downloadRunning = false;
         dlProgress.setIndeterminate(false);
         dlProgress.setProgress(100);
-        String line = getString(R.string.saved_to, name) + " · " + humanSize(bytes);
+        String line = getString(R.string.saved_to, name) + " · " + Saver.humanSize(bytes);
         dlText.setText(line);
         dlBar.setVisibility(View.VISIBLE);
         toast(line);
@@ -726,12 +736,6 @@ public class MainActivity extends Activity {
                 dlText.setText(getString(R.string.downloading) + " · " + name);
             }
         });
-    }
-
-    private static String humanSize(long bytes) {
-        if (bytes <= 0) return "0";
-        if (bytes < 1024L * 1024L) return (bytes / 1024L) + " ك.ب";
-        return String.format(java.util.Locale.US, "%.1f م.ب", bytes / (1024.0 * 1024.0));
     }
 
     @Override
@@ -836,7 +840,7 @@ public class MainActivity extends Activity {
                 long total = conn.getContentLengthLong();
                 InputStream in = conn.getInputStream();
                 OutputStream out = new FileOutputStream(part);
-                Saver.copy(in, out, total, this::publishShareProgress);
+                Saver.copyVideo(in, out, total, this::publishShareProgress);
                 closeQuietly(out);
                 closeQuietly(in);
                 if (part.length() == 0) {
@@ -944,7 +948,7 @@ public class MainActivity extends Activity {
                 runOnUiThread(() -> {
                     hideDownloadBar();
                     String line = getString(R.string.saved_instead_of_share, name)
-                            + " · " + humanSize(bytes);
+                            + " · " + Saver.humanSize(bytes);
                     dlText.setText(line);
                     dlBar.setVisibility(View.VISIBLE);
                     toast(line);

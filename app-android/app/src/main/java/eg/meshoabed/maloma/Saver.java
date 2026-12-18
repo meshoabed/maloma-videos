@@ -50,17 +50,18 @@ final class Saver {
         return values;
     }
 
-    /** بينقل البايتس من الشبكة للملف، وبيرجّع عدد البايتس اللي اتكتبت. */
+    /** بينقل بايتس ملف موجود على الموبايل (مش من الشبكة) وبيرجّع اللي اتكتب. */
     static long copy(InputStream in, OutputStream out, long total, Progress progress) throws IOException {
         byte[] buffer = new byte[64 * 1024];
         long done = 0L;
         long lastPublish = 0L;
         int read;
-        while ((read = in.read(buffer)) > 0) {
+        while ((read = in.read(buffer)) != -1) {
+            if (read == 0) continue;
             out.write(buffer, 0, read);
             done += read;
             long now = System.currentTimeMillis();
-            if (progress != null && (now - lastPublish > 200 || read < buffer.length)) {
+            if (progress != null && now - lastPublish > 200) {
                 lastPublish = now;
                 progress.onProgress(done, total);
             }
@@ -72,10 +73,80 @@ final class Saver {
         return done;
     }
 
+    /**
+     * نفس النقل، بس للفيديو اللي جاي من السيرفر: بيتأكد إن اللي رجع فيديو فعلاً
+     * (مش صفحة ويب) وإن الملف كامل، ولو لأ بيرمي سبب واضح بدل ما يحفظ حاجة مكسورة.
+     */
+    static long copyVideo(InputStream in, OutputStream out, long total, Progress progress) throws IOException {
+        byte[] buffer = new byte[64 * 1024];
+        int read = in.read(buffer);
+        if (read < 0) {
+            throw new SourceException(R.string.reason_empty_file, "the server sent no bytes");
+        }
+        if (read == 0 || !looksLikeVideo(buffer, read)) {
+            throw new SourceException(R.string.reason_not_video, "not a video: " + startOf(buffer, read));
+        }
+        out.write(buffer, 0, read);
+        long done = read;
+        long lastPublish = 0L;
+        while ((read = in.read(buffer)) != -1) {
+            if (read == 0) continue;
+            out.write(buffer, 0, read);
+            done += read;
+            long now = System.currentTimeMillis();
+            if (progress != null && now - lastPublish > 200) {
+                lastPublish = now;
+                progress.onProgress(done, total);
+            }
+        }
+        out.flush();
+        if (progress != null) {
+            progress.onProgress(done, total);
+        }
+        if (total > 0 && done != total) {
+            throw new SourceException(R.string.reason_short_file, "short file",
+                    humanSize(done), humanSize(total));
+        }
+        return done;
+    }
+
+    /** أول بايتس الفيديو: mp4 بيبدأ بصندوق ftyp، و webm/mkv بعلامة معروفة. */
+    static boolean looksLikeVideo(byte[] head, int length) {
+        if (length >= 8
+                && head[4] == 'f' && head[5] == 't' && head[6] == 'y' && head[7] == 'p') {
+            return true;
+        }
+        if (length >= 4
+                && (head[0] & 0xFF) == 0x1A && (head[1] & 0xFF) == 0x45
+                && (head[2] & 0xFF) == 0xDF && (head[3] & 0xFF) == 0xA3) {
+            return true;
+        }
+        return length >= 12
+                && head[0] == 'R' && head[1] == 'I' && head[2] == 'F' && head[3] == 'F';
+    }
+
+    private static String startOf(byte[] head, int length) {
+        StringBuilder text = new StringBuilder();
+        for (int i = 0; i < Math.min(length, 12); i++) {
+            char c = (char) (head[i] & 0xFF);
+            text.append(c >= 32 && c < 127 ? c : '.');
+        }
+        return text.toString();
+    }
+
     /** السبب الحقيقي للفشل بجملة عربي قصيرة، من نوع الاستثناء أو كود السيرفر. */
     static String reasonText(Context ctx, Throwable t) {
+        if (t instanceof SourceException) {
+            SourceException source = (SourceException) t;
+            return ctx.getString(source.reasonRes, source.args);
+        }
         if (t instanceof HttpStatusException) {
-            return ctx.getString(R.string.reason_http, ((HttpStatusException) t).code);
+            int code = ((HttpStatusException) t).code;
+            if (code == 404) return ctx.getString(R.string.reason_http_missing, code);
+            if (code == 403) return ctx.getString(R.string.reason_http_refused, code);
+            if (code == 429) return ctx.getString(R.string.reason_http_busy, code);
+            if (code >= 500) return ctx.getString(R.string.reason_http_server, code);
+            return ctx.getString(R.string.reason_http, code);
         }
         if (t instanceof UnknownHostException) {
             return ctx.getString(R.string.reason_no_net);
@@ -115,6 +186,12 @@ final class Saver {
                 + " (" + cause.getClass().getSimpleName() + ")";
     }
 
+    static String humanSize(long bytes) {
+        if (bytes <= 0) return "0";
+        if (bytes < 1024L * 1024L) return (bytes / 1024L) + " ك.ب";
+        return String.format(java.util.Locale.US, "%.1f م.ب", bytes / (1024.0 * 1024.0));
+    }
+
     /** السيرفر رد بكود مش 200. */
     static final class HttpStatusException extends IOException {
         final int code;
@@ -122,6 +199,18 @@ final class Saver {
         HttpStatusException(int code) {
             super("HTTP " + code);
             this.code = code;
+        }
+    }
+
+    /** اللي رجع من السيرفر مش فيديو كامل (صفحة ويب، ملف فاضي، أو ناقص). */
+    static final class SourceException extends IOException {
+        final int reasonRes;
+        final Object[] args;
+
+        SourceException(int reasonRes, String detail, Object... args) {
+            super(detail);
+            this.reasonRes = reasonRes;
+            this.args = args;
         }
     }
 
