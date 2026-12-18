@@ -172,7 +172,7 @@ public class SavePathTest {
                 Saver.reasonText(c, new UnknownHostException("meshoabed.github.io")));
         assertEquals(c.getString(R.string.reason_timeout),
                 Saver.reasonText(c, new SocketTimeoutException("timeout")));
-        assertEquals(c.getString(R.string.reason_http, 404),
+        assertEquals(c.getString(R.string.reason_http_missing, 404),
                 Saver.reasonText(c, new Saver.HttpStatusException(404)));
         assertEquals(c.getString(R.string.reason_store),
                 Saver.reasonText(c, new Saver.StoreException("insert returned null")));
