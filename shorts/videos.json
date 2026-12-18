@@ -63,6 +63,393 @@
    "duration": "1:19",
    "date": "2026-12-17",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "حجم التطبيق ١٠٠ ميجا — نفس الصورة ٥ مرات",
+   "dir": "002-app-size",
+   "file": "app-size-1080x1920.mp4",
+   "duration": "0:31",
+   "date": "2026-12-14",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/8QeBNSGXe1U"
+  },
+  {
+   "title": "ليه تطبيقك بياكل رام كل ما تلف الموبايل؟",
+   "dir": "003-rotation-leaks",
+   "file": "rotation-leaks-1080x1920.mp4",
+   "duration": "0:38",
+   "date": "2026-12-14",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/69bPpFxa6XY"
+  },
+  {
+   "title": "ليه الليستة بتتهز وانت بتنزل فيها؟",
+   "dir": "004-list-jank",
+   "file": "list-jank-1080x1920.mp4",
+   "duration": "0:40",
+   "date": "2026-12-14",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/djVkYTdWibc"
+  },
+  {
+   "title": "ألف Thread بيوقعوا التطبيق و 10 آلاف coroutine عادي؟",
+   "dir": "005-threads-vs-coroutines",
+   "file": "threads-vs-coroutines-1080x1920.mp4",
+   "duration": "0:36",
+   "date": "2026-12-14",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/QI96wmCChPU"
+  },
+  {
+   "title": "الـ debug شغال والـ release بيكراش؟",
+   "dir": "006-release-crash",
+   "file": "release-crash-1080x1920.mp4",
+   "duration": "0:34",
+   "date": "2026-12-14",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/Is3X37x-FGo"
+  },
+  {
+   "title": "ليه الإشعار مش بيظهر على الموبايل الجديد؟",
+   "dir": "007-notification-permission",
+   "file": "notification-permission-1080x1920.mp4",
+   "duration": "0:34",
+   "date": "2026-12-14",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/H7nupd9wKD4"
+  },
+  {
+   "title": "!! هو اللي بيوقع تطبيقك؟",
+   "dir": "008-null-assertion-crash",
+   "file": "null-assertion-crash-1080x1920.mp4",
+   "duration": "0:34",
+   "date": "2026-12-14",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/5clrPTYRRDw"
+  },
+  {
+   "title": "val معناها إن الليستة مش هتتغير؟",
+   "dir": "009-val-not-immutable",
+   "file": "val-not-immutable-1080x1920.mp4",
+   "duration": "0:38",
+   "date": "2026-12-14",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/nGlDpYjO2GQ"
+  },
+  {
+   "title": "ليه اللاعب بيمشي أسرع على الموبايل؟",
+   "dir": "010-framerate-speed",
+   "file": "framerate-speed-1080x1920.mp4",
+   "duration": "0:36",
+   "date": "2026-12-14",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/oz5RvRrCN3A"
+  },
+  {
+   "title": "ليه اللعبة بتقولي Attempt to call function on a null instance؟",
+   "dir": "011-free-null-instance",
+   "file": "free-null-instance-1080x1920.mp4",
+   "duration": "0:31",
+   "date": "2026-12-14",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/bjoMnTFNCck"
+  },
+  {
+   "title": "ليه التطبيق بيرجع زي ما كان لما تلف الشاشة؟",
+   "dir": "012-rotation-state-loss",
+   "file": "rotation-state-loss-1080x1920.mp4",
+   "duration": "0:38",
+   "date": "2026-12-15",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/AV8_AAzBvAo"
+  },
+  {
+   "title": "ليه الـ lambda بتطبع نفس الرقم كل مرة؟",
+   "dir": "013-lambda-same-number",
+   "file": "lambda-same-number-1080x1920.mp4",
+   "duration": "0:47",
+   "date": "2026-12-15",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/JHN2wVmi2IY"
+  },
+  {
+   "title": "ليه الليستة بترجع لفوق لما بحدّث عنصر؟",
+   "dir": "014-list-scroll-jump",
+   "file": "list-scroll-jump-1080x1920.mp4",
+   "duration": "0:39",
+   "date": "2026-12-15",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/6aFBkEPRXMA"
+  },
+  {
+   "title": "ليه WorkManager مش Service؟",
+   "dir": "015-workmanager-vs-service",
+   "file": "workmanager-vs-service-1080x1920.mp4",
+   "duration": "0:37",
+   "date": "2026-12-15",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/ve6n0Q0VE7g"
+  },
+  {
+   "title": "الديب لينك بيفتح التطبيق ومش بيفتح الصفحة؟",
+   "dir": "016-deeplink-not-page",
+   "file": "deeplink-not-page-1080x1920.mp4",
+   "duration": "0:43",
+   "date": "2026-12-15",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/WSFNDwSbLUg"
+  },
+  {
+   "title": "commit ولا apply في SharedPreferences؟",
+   "dir": "017-commit-vs-apply",
+   "file": "commit-vs-apply-1080x1920.mp4",
+   "duration": "0:36",
+   "date": "2026-12-15",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/AgTXcOUbm1A"
+  },
+  {
+   "title": "ليه SharedPreferences مش شغالة بين عمليتين؟",
+   "dir": "018-prefs-multi-process",
+   "file": "prefs-multi-process-1080x1920.mp4",
+   "duration": "0:28",
+   "date": "2026-12-15",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/1kZ86QKupD0"
+  },
+  {
+   "title": "ليه البيانات بترجع null في الـ release build؟",
+   "dir": "019-release-null-data",
+   "file": "release-null-data-1080x1920.mp4",
+   "duration": "0:38",
+   "date": "2026-12-15",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/nBGBPtCnck0"
+  },
+  {
+   "title": "الـ ANR: ليه التطبيق بيتجمد وبعدين بيقفل؟",
+   "dir": "020-anr-freeze",
+   "file": "anr-freeze-1080x1920.mp4",
+   "duration": "0:33",
+   "date": "2026-12-15",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/73D3cWF61K0"
+  },
+  {
+   "title": "الـ recomposition بتحصل كتير؟ الأسباب والحل",
+   "dir": "021-recomposition-too-much",
+   "file": "recomposition-too-much-1080x1920.mp4",
+   "duration": "0:34",
+   "date": "2026-12-15",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/Sa71MEabSLw"
+  },
+  {
+   "title": "السكور بيزيد اتنين من ضربة واحدة؟ السيجنال متوصل مرتين",
+   "dir": "022-signal-double-connect",
+   "file": "signal-double-connect-1080x1920.mp4",
+   "duration": "0:32",
+   "date": "2026-12-16",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/Acd7Pbvhseo"
+  },
+  {
+   "title": "كل رصاصة بتعيد المرحلة؟ reload_current_scene مش الحل",
+   "dir": "023-reload-current-scene",
+   "file": "reload-current-scene-1080x1920.mp4",
+   "duration": "0:34",
+   "date": "2026-12-16",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/O2UNuShMWlg"
+  },
+  {
+   "title": "ليه الـ build بقى بياخد ١٠ دقايق فجأة؟",
+   "dir": "024-build-time-jump",
+   "file": "build-time-jump-1080x1920.mp4",
+   "duration": "0:45",
+   "date": "2026-12-16",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/KMWxESCZVIM"
+  },
+  {
+   "title": "ليه مكتبة بتقع في الرن مع إنها موجودة في الـ gradle؟",
+   "dir": "025-runtime-missing-lib",
+   "file": "runtime-missing-lib-1080x1920.mp4",
+   "duration": "0:42",
+   "date": "2026-12-16",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/IHd-oCy3QPY"
+  },
+  {
+   "title": "ليه النص اللي كتبته بينتقل لعنصر تاني لما بمسح عنصر؟",
+   "dir": "026-list-item-reuse",
+   "file": "list-item-reuse-1080x1920.mp4",
+   "duration": "0:38",
+   "date": "2026-12-17",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/3C5gre2Xpkg"
+  },
+  {
+   "title": "ليه الشاشة بتحمّل من الأول لما ارجع لها؟",
+   "dir": "027-screen-reload-on-back",
+   "file": "screen-reload-on-back-1080x1920.mp4",
+   "duration": "0:42",
+   "date": "2026-12-17",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/cnYkAGepnR4"
+  },
+  {
+   "title": "ليه الـ Flow لسه شغال بعد ما الشاشة اتقفلت؟",
+   "dir": "028-flow-still-collecting",
+   "file": "flow-still-collecting-1080x1920.mp4",
+   "duration": "0:36",
+   "date": "2026-12-17",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/xEc28SxnHWk"
+  },
+  {
+   "title": "ليه suspend function بتهنج الشاشة؟",
+   "dir": "029-suspend-blocks-ui",
+   "file": "suspend-blocks-ui-1080x1920.mp4",
+   "duration": "0:36",
+   "date": "2026-12-17",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/ViKh-0a_Cdc"
+  },
+  {
+   "title": "StateFlow ولا LiveData؟",
+   "dir": "030-stateflow-vs-livedata",
+   "file": "stateflow-vs-livedata-1080x1920.mp4",
+   "duration": "0:43",
+   "date": "2026-12-17",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/9BezYsXBr7I"
+  },
+  {
+   "title": "Room بيكراش بعد ما غيرت الكلاس؟",
+   "dir": "031-room-schema-crash",
+   "file": "room-schema-crash-1080x1920.mp4",
+   "duration": "0:42",
+   "date": "2026-12-17",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/dqhk8yUECRY"
+  },
+  {
+   "title": "ليه صور الكاميرا طالعة مقلوبة في التطبيق؟",
+   "dir": "032-exif-rotation",
+   "file": "exif-rotation-1080x1920.mp4",
+   "duration": "0:36",
+   "date": "2026-12-17",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/nBCsb-zKHt0"
+  },
+  {
+   "title": "التيست بيقع بـ not mocked وانت مش فاهم ليه؟",
+   "dir": "033-not-mocked-test",
+   "file": "not-mocked-test-1080x1920.mp4",
+   "duration": "0:36",
+   "date": "2026-12-17",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/RNnrB6ve19k"
+  },
+  {
+   "title": "ليه الـ export مش ظاهر في الـ Inspector في جودو؟",
+   "dir": "034-godot-export-inspector",
+   "file": "godot-export-inspector-1080x1920.mp4",
+   "duration": "0:37",
+   "date": "2026-12-17",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/duNjjeJkx_M"
+  },
+  {
+   "title": "ليه إشارة الـ Area2D مش بتشتغل في جودو؟",
+   "dir": "035-godot-area2d-signal",
+   "file": "godot-area2d-signal-1080x1920.mp4",
+   "duration": "0:38",
+   "date": "2026-12-17",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/Bb6R6Nc6FeU"
+  },
+  {
+   "title": "ليه التطبيق تقيل أول مرة تفتحه وبعد كده بيبقى سريع؟",
+   "dir": "036-cold-start",
+   "file": "cold-start-1080x1920.mp4",
+   "duration": "0:48",
+   "date": "2026-12-18",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/fx0dKcW8NWM"
+  },
+  {
+   "title": "نصّبت الـ APK والتطبيق مش موجود في الدروب؟",
+   "dir": "037-apk-missing-icon",
+   "file": "apk-missing-icon-1080x1920.mp4",
+   "duration": "0:43",
+   "date": "2026-12-18",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/Bl2l_jvLl-k"
+  },
+  {
+   "title": "ليه السپلاش سكرين بيطلع غلط على أندرويد 12؟",
+   "dir": "038-splash-android12",
+   "file": "splash-android12-1080x1920.mp4",
+   "duration": "0:45",
+   "date": "2026-12-18",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/IZxviECidA8"
+  },
+  {
+   "title": "الكيبورد بيغطي الخانة اللي بكتب فيها؟",
+   "dir": "039-keyboard-covers-field",
+   "file": "keyboard-covers-field-1080x1920.mp4",
+   "duration": "0:47",
+   "date": "2026-12-18",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/bpSoH9aWNUY"
+  },
+  {
+   "title": "الـ BroadcastReceiver مش بيتنادى؟",
+   "dir": "040-broadcast-receiver-silent",
+   "file": "broadcast-receiver-silent-1080x1920.mp4",
+   "duration": "0:38",
+   "date": "2026-12-18",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/c_L2Az-7NrU"
+  },
+  {
+   "title": "من أندرويد 14 كل خدمة foreground لازم نوعها",
+   "dir": "041-fgs-type-android14",
+   "file": "fgs-type-android14-1080x1920.mp4",
+   "duration": "0:47",
+   "date": "2026-12-18",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/m38qe9W_Ef4"
+  },
+  {
+   "title": "Retrofit بيفضل مستني للأبد؟",
+   "dir": "042-retrofit-no-timeout",
+   "file": "retrofit-no-timeout-1080x1920.mp4",
+   "duration": "0:39",
+   "date": "2026-12-18",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/sbR5sTOKKSw"
+  },
+  {
+   "title": "الإنترسيبتور بيطبع الـ token في الـ Log؟",
+   "dir": "043-logging-token-leak",
+   "file": "logging-token-leak-1080x1920.mp4",
+   "duration": "0:36",
+   "date": "2026-12-18",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/MOyO-NFNvLk"
+  },
+  {
+   "title": "الـ token refresh بيلف في حلقة؟",
+   "dir": "044-token-refresh-loop",
+   "file": "token-refresh-loop-1080x1920.mp4",
+   "duration": "0:42",
+   "date": "2026-12-18",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/bpmlHC42e9E"
   }
  ]
 }
