@@ -9,6 +9,30 @@
    "poster": "poster.jpg"
   },
   {
+   "title": "كائن كامل في بلوك واحد",
+   "dir": "trick-02-kotlin-apply",
+   "file": "kotlin-apply-1080x1920.mp4",
+   "duration": "0:39",
+   "date": "2026-12-19",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "الخلفية طلعت برة البادينج",
+   "dir": "trick-03-compose-modifier",
+   "file": "compose-modifier-1080x1920.mp4",
+   "duration": "0:35",
+   "date": "2026-12-19",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "تلات اختصارات بينضفوا الكود",
+   "dir": "trick-04-studio-shortcuts",
+   "file": "studio-shortcuts-1080x1920.mp4",
+   "duration": "0:34",
+   "date": "2026-12-19",
+   "poster": "poster.jpg"
+  },
+  {
    "title": "كلمة واحدة بتوقف إعادة البناء",
    "dir": "trick-05-flutter-const",
    "file": "flutter-const-1080x1920.mp4",
