@@ -39,6 +39,14 @@
    "duration": "0:36",
    "date": "2026-12-19",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "اللعبة سريعة على جهاز وبطيئة على التاني",
+   "dir": "trick-09-godot-delta",
+   "file": "godot-delta-1080x1920.mp4",
+   "duration": "0:38",
+   "date": "2026-12-19",
+   "poster": "poster.jpg"
   }
  ]
 }
