@@ -450,6 +450,96 @@
    "date": "2026-12-18",
    "poster": "poster.jpg",
    "youtube": "https://youtube.com/shorts/bpmlHC42e9E"
+  },
+  {
+   "title": "الأرقام في العربي بتطلع غلط في التطبيق؟",
+   "dir": "045-arabic-plurals",
+   "file": "arabic-plurals-1080x1920.mp4",
+   "duration": "0:41",
+   "date": "2026-12-19",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/_TZVgkqfxHA"
+  },
+  {
+   "title": "الشخصية بتنزل من الأرض في Godot؟",
+   "dir": "046-godot-falls-through-floor",
+   "file": "godot-falls-through-floor-1080x1920.mp4",
+   "duration": "0:39",
+   "date": "2026-12-19",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/tPGxT04QD5U"
+  },
+  {
+   "title": "الدوس على الشاشة مش بيتحس في الموبايل؟",
+   "dir": "047-touch-not-registered",
+   "file": "touch-not-registered-1080x1920.mp4",
+   "duration": "0:38",
+   "date": "2026-12-19",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/ltmn7G-EB24"
+  },
+  {
+   "title": "ليه التطبيق بيقع على موبايل واحد بس؟",
+   "dir": "048-crash-one-device",
+   "file": "crash-one-device-1080x1920.mp4",
+   "duration": "0:52",
+   "date": "2026-12-19",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/XyTtYc6CqKc"
+  },
+  {
+   "title": "ليه جوجل بلاي بيرفض الـ release؟",
+   "dir": "049-play-rejects-release",
+   "file": "play-rejects-release-1080x1920.mp4",
+   "duration": "0:49",
+   "date": "2026-12-19",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/0EgSthYsKxE"
+  },
+  {
+   "title": "ليه الصلاحية بقت مرفوضة لوحدها بعد التحديث؟",
+   "dir": "050-permission-denied-after-update",
+   "file": "permission-denied-after-update-1080x1920.mp4",
+   "duration": "0:49",
+   "date": "2026-12-19",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/9GA5wUt9bEE"
+  },
+  {
+   "title": "ليه مش قادر أغيّر صوت الإشعار؟",
+   "dir": "051-notification-sound-cached",
+   "file": "notification-sound-cached-1080x1920.mp4",
+   "duration": "0:41",
+   "date": "2026-12-19",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/LS0Jgx70V1I"
+  },
+  {
+   "title": "ليه التطبيق مش لاقيه على التابلت في المتجر؟",
+   "dir": "052-missing-on-tablet",
+   "file": "missing-on-tablet-1080x1920.mp4",
+   "duration": "0:41",
+   "date": "2026-12-19",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/s9I1NKQwoCc"
+  },
+  {
+   "title": "ليه التطبيق شغال على الواي فاي وبيفشل على البيانات؟",
+   "dir": "053-fails-on-mobile-data",
+   "file": "fails-on-mobile-data-1080x1920.mp4",
+   "duration": "0:49",
+   "date": "2026-12-19",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/vp9HHIPvMko"
+  },
+  {
+   "title": "ليه التطبيق بيقع بعد ما البيانات وصلت؟",
+   "dir": "054-crash-after-json",
+   "file": "crash-after-json-1080x1920.mp4",
+   "duration": "0:45",
+   "date": "2026-12-19",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/hbzoGUyFMnM"
   }
  ]
 }
