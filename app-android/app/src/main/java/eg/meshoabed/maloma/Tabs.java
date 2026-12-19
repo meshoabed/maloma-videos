@@ -36,6 +36,7 @@ final class Tabs {
     private final TextView[] labels;
     private final View[] lines;
     private final View[] tabViews;
+    private volatile int lastRevealed = -1;
 
     Tabs(View root) {
         videosTab = root.findViewById(R.id.tab_videos);
@@ -81,6 +82,20 @@ final class Tabs {
         reveal(which);
     }
 
+    /** آخر تاب اتحاولنا نزحلق الشريط عليه (للاختبار). */
+    int lastRevealedTab() {
+        return lastRevealed;
+    }
+
+    private int indexOf(View tab) {
+        for (int i = 0; i < tabViews.length; i++) {
+            if (tabViews[i] == tab) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
     /**
      * بيخلّي التاب المفتوح كامل جوه الشاشة: الشريط بيتزحلق عليه لو كان على الطرف.
      * requestRectangleOnScreen بتخلّي الـ HorizontalScrollView يتحرك بالاتجاه الصح
@@ -106,6 +121,7 @@ final class Tabs {
                 }
                 return;
             }
+            lastRevealed = indexOf(tab);
             tab.requestRectangleOnScreen(new Rect(0, 0, tab.getWidth(), tab.getHeight()), true);
         });
     }

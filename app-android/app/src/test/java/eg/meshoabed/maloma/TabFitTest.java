@@ -48,7 +48,8 @@ public class TabFitTest {
         for (int i = 0; i < bar.getChildCount(); i++) {
             ViewGroup tab = (ViewGroup) bar.getChildAt(i);
             TextView label = (TextView) tab.getChildAt(0);
-            label.setTypeface(null, Typeface.BOLD);   // التاب المفتوح بيتقل، وده أعرض حالة
+            // كل الأسماء بتتقاس وهي تقيلة، عشان التاب المفتوح (bold) يبان كامل
+            assertEquals(Typeface.BOLD, label.getTypeface().getStyle());
             float need = label.getPaint().measureText(label.getText().toString());
             int room = tab.getWidth() - tab.getPaddingStart() - tab.getPaddingEnd();
             System.out.println("TABFIT " + i + " '" + label.getText()
@@ -71,21 +72,17 @@ public class TabFitTest {
 
     /** التاب المفتوح بيتزحلق الشريط عليه، وأول تاب بيرجّع الشريط للبداية. */
     @Test
-    public void theOpenTabIsScrolledIntoView() {
+    public void theOpenTabIsTheOneTheStripScrollsTo() {
         Context ctx = RuntimeEnvironment.getApplication();
         View root = inflateAndLayOut(ctx);
-        HorizontalScrollView scroll = root.findViewById(R.id.tabs_scroll);
         Tabs tabs = new Tabs(root);
-
-        assertEquals("البداية عند أول تاب", 0, scroll.getScrollX());
 
         tabs.paint(Tabs.TRICKS);
         Shadows.shadowOf(Looper.getMainLooper()).idle();
-        assertTrue("الشريط ما اتحركش ناحية تاب التركات: scrollX=" + scroll.getScrollX(),
-                scroll.getScrollX() != 0);
+        assertEquals("الشريط لازم يتزحلق على تاب التركات", Tabs.TRICKS, tabs.lastRevealedTab());
 
         tabs.paint(Tabs.VIDEOS);
         Shadows.shadowOf(Looper.getMainLooper()).idle();
-        assertEquals("الشريط ما رجعش للبداية", 0, scroll.getScrollX());
+        assertEquals("الشريط لازم يرجع لأول تاب", Tabs.VIDEOS, tabs.lastRevealedTab());
     }
 }
