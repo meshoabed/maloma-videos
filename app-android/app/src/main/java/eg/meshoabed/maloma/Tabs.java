@@ -1,12 +1,15 @@
 package eg.meshoabed.maloma;
 
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.view.View;
+import android.widget.HorizontalScrollView;
 import android.widget.TextView;
 
 /**
  * شريط التبويبات: الفيديوهات، شروحات جافا، شرح جافا Console، شرح جودوت، شروحات يوتيوب، تركات برمجية.
- * التابات على سطرين: تلاتة فوق وتلاتة تحت، عشان الستة يقرأوا كلهم على أضيق شاشة.
+ * الستة على سطر واحد بيتزحلق sideways: كل تاب عرضه على قد اسمه، والتاب المفتوح
+ * بيتزحلق الشريط نفسه عليه عشان يبان، مش يسيب آخر تاب بره الشاشة.
  * كل الحاجات اللي بتلمس الشريط هنا، عشان تختبر من غير ما تشغّل الشاشة كلها.
  */
 final class Tabs {
@@ -29,8 +32,10 @@ final class Tabs {
     final View godotTab;
     final View shortsTab;
     final View tricksTab;
+    private final HorizontalScrollView scroll;
     private final TextView[] labels;
     private final View[] lines;
+    private final View[] tabViews;
 
     Tabs(View root) {
         videosTab = root.findViewById(R.id.tab_videos);
@@ -39,6 +44,7 @@ final class Tabs {
         godotTab = root.findViewById(R.id.tab_godot);
         shortsTab = root.findViewById(R.id.tab_shorts);
         tricksTab = root.findViewById(R.id.tab_tricks);
+        scroll = root.findViewById(R.id.tabs_scroll);
         TextView videosLabel = root.findViewById(R.id.tab_videos_label);
         TextView javaLabel = root.findViewById(R.id.tab_java_label);
         TextView consoleLabel = root.findViewById(R.id.tab_console_label);
@@ -52,7 +58,7 @@ final class Tabs {
         View shortsLine = root.findViewById(R.id.tab_shorts_line);
         View tricksLine = root.findViewById(R.id.tab_tricks_line);
         if (videosTab == null || javaTab == null || consoleTab == null || godotTab == null
-                || shortsTab == null || tricksTab == null
+                || shortsTab == null || tricksTab == null || scroll == null
                 || videosLabel == null || javaLabel == null || consoleLabel == null
                 || godotLabel == null || shortsLabel == null || tricksLabel == null
                 || videosLine == null || javaLine == null || consoleLine == null
@@ -61,9 +67,10 @@ final class Tabs {
         }
         labels = new TextView[]{videosLabel, javaLabel, consoleLabel, godotLabel, shortsLabel, tricksLabel};
         lines = new View[]{videosLine, javaLine, consoleLine, godotLine, shortsLine, tricksLine};
+        tabViews = new View[]{videosTab, javaTab, consoleTab, godotTab, shortsTab, tricksTab};
     }
 
-    /** يلوّن الشريط حسب التبويب المفتوح. */
+    /** يلوّن الشريط حسب التبويب المفتوح، وبيزحلق الشريط عليه. */
     void paint(int which) {
         for (int i = 0; i < labels.length; i++) {
             boolean on = i == which;
@@ -71,5 +78,35 @@ final class Tabs {
             labels[i].setTypeface(null, on ? Typeface.BOLD : Typeface.NORMAL);
             lines[i].setBackgroundColor(on ? BLUE : CLEAR);
         }
+        reveal(which);
+    }
+
+    /**
+     * بيخلّي التاب المفتوح كامل جوه الشاشة: الشريط بيتزحلق عليه لو كان على الطرف.
+     * requestRectangleOnScreen بتخلّي الـ HorizontalScrollView يتحرك بالاتجاه الصح
+     * (يمين أو شمال) من غير ما نحسب إحنا اتجاه الشريط.
+     */
+    private void reveal(final int which) {
+        if (which < 0 || which >= tabViews.length) {
+            return;
+        }
+        final View tab = tabViews[which];
+        if (tab == null) {
+            return;
+        }
+        attemptReveal(tab, 3);
+    }
+
+    /** بنحاول تاني لو التاب لسه ما اتقاسش (أول رسم بيحصل بعد onCreate). */
+    private void attemptReveal(final View tab, final int attemptsLeft) {
+        scroll.post(() -> {
+            if (tab.getWidth() == 0) {
+                if (attemptsLeft > 1) {
+                    attemptReveal(tab, attemptsLeft - 1);
+                }
+                return;
+            }
+            tab.requestRectangleOnScreen(new Rect(0, 0, tab.getWidth(), tab.getHeight()), true);
+        });
     }
 }

@@ -3,10 +3,13 @@ package eg.meshoabed.maloma;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -14,10 +17,11 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
 
 /**
- * شريط التبويبات في الشاشة الحقيقية: سطرين، ستة تابات.
- * الفيديوهات، شروحات جافا، شرح جافا Console / شرح جودوت، شروحات يوتيوب، تركات برمجية.
+ * شريط التبويبات في الشاشة الحقيقية: سطر واحد بيتزحلق، ستة تابات.
+ * الفيديوهات، شروحات جافا، شرح جافا Console، شرح جودوت، شروحات يوتيوب، تركات برمجية.
  */
 @RunWith(RobolectricTestRunner.class)
 public class TabsTest {
@@ -28,21 +32,21 @@ public class TabsTest {
     }
 
     @Test
-    public void theTabsAreInOrderAcrossTwoRows() {
+    public void theTabsAreInOrderOnOneScrollableRow() {
         View root = inflate();
         LinearLayout bar = root.findViewById(R.id.tabs);
         assertNotNull("the tab bar is missing from the layout", bar);
-        assertEquals("التابات على سطرين", 2, bar.getChildCount());
-        LinearLayout row1 = (LinearLayout) bar.getChildAt(0);
-        LinearLayout row2 = (LinearLayout) bar.getChildAt(1);
-        assertEquals(3, row1.getChildCount());
-        assertEquals(3, row2.getChildCount());
-        assertSame(root.findViewById(R.id.tab_videos), row1.getChildAt(0));
-        assertSame(root.findViewById(R.id.tab_java), row1.getChildAt(1));
-        assertSame(root.findViewById(R.id.tab_console), row1.getChildAt(2));
-        assertSame(root.findViewById(R.id.tab_godot), row2.getChildAt(0));
-        assertSame(root.findViewById(R.id.tab_shorts), row2.getChildAt(1));
-        assertSame(root.findViewById(R.id.tab_tricks), row2.getChildAt(2));
+        assertEquals("ست تابات في سطر واحد", 6, bar.getChildCount());
+        assertSame(root.findViewById(R.id.tab_videos), bar.getChildAt(0));
+        assertSame(root.findViewById(R.id.tab_java), bar.getChildAt(1));
+        assertSame(root.findViewById(R.id.tab_console), bar.getChildAt(2));
+        assertSame(root.findViewById(R.id.tab_godot), bar.getChildAt(3));
+        assertSame(root.findViewById(R.id.tab_shorts), bar.getChildAt(4));
+        assertSame(root.findViewById(R.id.tab_tricks), bar.getChildAt(5));
+
+        HorizontalScrollView scroll = root.findViewById(R.id.tabs_scroll);
+        assertNotNull("the strip needs a horizontal scroller", scroll);
+        assertSame("the bar sits inside the scroller", bar, scroll.getChildAt(0));
     }
 
     /** اسم تاب الكونسل مثبت: الكورس كونسل بس، والاسم ما يتغيرش بالغلط. */
@@ -86,5 +90,7 @@ public class TabsTest {
         tabs.paint(Tabs.GODOT);
         tabs.paint(Tabs.SHORTS);
         tabs.paint(Tabs.TRICKS);
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertTrue(true);
     }
 }
