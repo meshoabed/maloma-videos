@@ -17,6 +17,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Robolectric;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
@@ -73,9 +74,10 @@ public class TabFitTest {
     /** التاب المفتوح بيتزحلق الشريط عليه، وأول تاب بيرجّع الشريط للبداية. */
     @Test
     public void theOpenTabIsTheOneTheStripScrollsTo() {
-        Context ctx = RuntimeEnvironment.getApplication();
-        View root = inflateAndLayOut(ctx);
-        Tabs tabs = new Tabs(root);
+        MainActivity activity = Robolectric.buildActivity(MainActivity.class).setup().get();
+        View content = activity.findViewById(R.id.content);
+        Tabs tabs = new Tabs(content);
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
 
         tabs.paint(Tabs.TRICKS);
         Shadows.shadowOf(Looper.getMainLooper()).idle();

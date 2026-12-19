@@ -114,6 +114,10 @@ final class Tabs {
 
     /** بنحاول تاني لو التاب لسه ما اتقاسش (أول رسم بيحصل بعد onCreate). */
     private void attemptReveal(final View tab, final int attemptsLeft) {
+        if (!scroll.isAttachedToWindow()) {
+            revealNow(tab);
+            return;
+        }
         scroll.post(() -> {
             if (tab.getWidth() == 0) {
                 if (attemptsLeft > 1) {
@@ -121,8 +125,15 @@ final class Tabs {
                 }
                 return;
             }
-            lastRevealed = indexOf(tab);
-            tab.requestRectangleOnScreen(new Rect(0, 0, tab.getWidth(), tab.getHeight()), true);
+            revealNow(tab);
         });
+    }
+
+    private void revealNow(View tab) {
+        lastRevealed = indexOf(tab);
+        if (tab.getWidth() == 0) {
+            return;   // لسه ما اتقاسش، أول رسم بيبعت النداء تاني
+        }
+        tab.requestRectangleOnScreen(new Rect(0, 0, tab.getWidth(), tab.getHeight()), true);
     }
 }
