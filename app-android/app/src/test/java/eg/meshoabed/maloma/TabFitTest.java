@@ -19,7 +19,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 
 /**
- * خمس تابات لازم يقرأوا كلهم على سطر واحد على أضيق شاشة.
+ * ست تابات على سطرين لازم يقرأوا كلهم على أضيق شاشة.
  * التست بيقيس عرض النص الحقيقي ويقارنه بعرض عمود التاب،
  * عشان ما ينفعش تاب يتقص من غير ما حد ياخد باله.
  */
@@ -38,17 +38,22 @@ public class TabFitTest {
         root.layout(0, 0, width, root.getMeasuredHeight());
 
         LinearLayout bar = root.findViewById(R.id.tabs);
-        assertEquals(5, bar.getChildCount());
-        for (int i = 0; i < bar.getChildCount(); i++) {
-            ViewGroup tab = (ViewGroup) bar.getChildAt(i);
-            TextView label = (TextView) tab.getChildAt(0);
-            label.setTypeface(null, Typeface.BOLD);   // التاب المفتوح بيتقل، وده أعرض حالة
-            float need = label.getPaint().measureText(label.getText().toString());
-            int have = tab.getWidth();
-            System.out.println("TABFIT " + i + " '" + label.getText()
-                    + "' need=" + need + " have=" + have);
-            assertTrue("tab " + i + " label is cut off: needs " + need + " but has " + have,
-                    need <= have);
+        int seen = 0;
+        for (int r = 0; r < bar.getChildCount(); r++) {
+            LinearLayout row = (LinearLayout) bar.getChildAt(r);
+            for (int i = 0; i < row.getChildCount(); i++) {
+                ViewGroup tab = (ViewGroup) row.getChildAt(i);
+                TextView label = (TextView) tab.getChildAt(0);
+                label.setTypeface(null, Typeface.BOLD);   // التاب المفتوح بيتقل، وده أعرض حالة
+                float need = label.getPaint().measureText(label.getText().toString());
+                int have = tab.getWidth();
+                System.out.println("TABFIT row" + r + " " + i + " '" + label.getText()
+                        + "' need=" + need + " have=" + have);
+                assertTrue("tab '" + label.getText() + "' is cut off: needs " + need
+                        + " but has " + have, need <= have);
+                seen++;
+            }
         }
+        assertEquals("ست تابات", 6, seen);
     }
 }

@@ -8,6 +8,7 @@
     <string name="tab_godot">شرح جودوت</string>
     <string name="tab_console">شرح جافا Console</string>
     <string name="tab_shorts">شروحات يوتيوب</string>
+    <string name="tab_tricks">تركات برمجية</string>
     <string name="offline_title">مفيش نت</string>
     <string name="offline_body">اتأكد من الاتصال بالإنترنت وجرب تاني</string>
     <string name="retry">جرب تاني</string>

@@ -85,12 +85,14 @@ public class MainActivity extends Activity {
     private WebView consoleWeb;
     private WebView godotWeb;
     private WebView shortsWeb;
+    private WebView tricksWeb;
     private Tabs tabs;
     private int activeTab = 0;
     private volatile String javaState = "list";
     private volatile String consoleState = "list";
     private volatile String godotState = "list";
     private volatile String shortsState = "list";
+    private volatile String tricksState = "list";
 
     private View updateBar;
     private TextView updateText;
@@ -366,10 +368,12 @@ public class MainActivity extends Activity {
         tabs.consoleTab.setOnClickListener(v -> selectTab(Tabs.CONSOLE));
         tabs.godotTab.setOnClickListener(v -> selectTab(Tabs.GODOT));
         tabs.shortsTab.setOnClickListener(v -> selectTab(Tabs.SHORTS));
+        tabs.tricksTab.setOnClickListener(v -> selectTab(Tabs.TRICKS));
         setupJavaWeb();
         setupConsoleWeb();
         setupGodotWeb();
         setupShortsWeb();
+        setupTricksWeb();
         selectTab(Tabs.VIDEOS);   // التطبيق بيفتح على مكتبة الفيديوهات
     }
 
@@ -494,6 +498,33 @@ public class MainActivity extends Activity {
         shortsWeb.loadUrl("file:///android_asset/shorts.html");
     }
 
+    private void setupTricksWeb() {
+        tricksWeb = findViewById(R.id.web_tricks);
+        WebSettings s = tricksWeb.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setAllowFileAccess(true);       // tricks.html جوه assets
+        s.setAllowContentAccess(false);
+        s.setTextZoom(100);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        tricksWeb.setBackgroundColor(0xFFF3EDE4);
+        tricksWeb.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        tricksWeb.addJavascriptInterface(new Bridge(), "MalomaApp");
+        tricksWeb.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                injectVideos(tricksWeb, VideoList.cachedJson(VideoList.TRICKS_URL));
+                loadVideos(tricksWeb, VideoList.TRICKS_URL);
+            }
+        });
+        tricksWeb.loadUrl("file:///android_asset/tricks.html");
+    }
+
     private void selectTab(int which) {
         activeTab = which;
         tabs.paint(which);
@@ -504,6 +535,7 @@ public class MainActivity extends Activity {
         consoleWeb.setVisibility(which == Tabs.CONSOLE ? View.VISIBLE : View.GONE);
         godotWeb.setVisibility(which == Tabs.GODOT ? View.VISIBLE : View.GONE);
         shortsWeb.setVisibility(which == Tabs.SHORTS ? View.VISIBLE : View.GONE);
+        tricksWeb.setVisibility(which == Tabs.TRICKS ? View.VISIBLE : View.GONE);
         if (which == Tabs.VIDEOS) {
             web.onResume();
         } else {
@@ -535,6 +567,12 @@ public class MainActivity extends Activity {
             loadVideos(shortsWeb, VideoList.SHORTS_URL);   // أي فيديو جديد ينزل يبان أول ما يفتح القسم
         } else {
             shortsWeb.onPause();
+        }
+        if (which == Tabs.TRICKS) {
+            tricksWeb.onResume();
+            loadVideos(tricksWeb, VideoList.TRICKS_URL);   // أي تركة جديدة تنزل تبان أول ما يفتح القسم
+        } else {
+            tricksWeb.onPause();
         }
     }
 
@@ -600,6 +638,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void shortsOpen(String state) {
             shortsState = (state == null) ? "list" : state;
+        }
+
+        @JavascriptInterface
+        public void tricksOpen(String state) {
+            tricksState = (state == null) ? "list" : state;
         }
 
         @JavascriptInterface
@@ -1023,6 +1066,14 @@ public class MainActivity extends Activity {
         if (activeTab == Tabs.SHORTS) {
             if (!"list".equals(shortsState)) {
                 shortsWeb.evaluateJavascript("window.pageBack && window.pageBack();", null);
+                return;
+            }
+            selectTab(Tabs.VIDEOS);
+            return;
+        }
+        if (activeTab == Tabs.TRICKS) {
+            if (!"list".equals(tricksState)) {
+                tricksWeb.evaluateJavascript("window.pageBack && window.pageBack();", null);
                 return;
             }
             selectTab(Tabs.VIDEOS);

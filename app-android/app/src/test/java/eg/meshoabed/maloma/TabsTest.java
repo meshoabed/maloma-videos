@@ -16,8 +16,8 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 
 /**
- * شريط التبويبات في الشاشة الحقيقية:
- * الفيديوهات، شروحات جافا، شرح جافا Console، شرح جودوت، شروحات يوتيوب.
+ * شريط التبويبات في الشاشة الحقيقية: سطرين، ستة تابات.
+ * الفيديوهات، شروحات جافا، شرح جافا Console / شرح جودوت، شروحات يوتيوب، تركات برمجية.
  */
 @RunWith(RobolectricTestRunner.class)
 public class TabsTest {
@@ -28,16 +28,21 @@ public class TabsTest {
     }
 
     @Test
-    public void theTabsAreInOrderVideosJavaConsoleGodotShorts() {
+    public void theTabsAreInOrderAcrossTwoRows() {
         View root = inflate();
         LinearLayout bar = root.findViewById(R.id.tabs);
         assertNotNull("the tab bar is missing from the layout", bar);
-        assertEquals(5, bar.getChildCount());
-        assertSame(root.findViewById(R.id.tab_videos), bar.getChildAt(0));
-        assertSame(root.findViewById(R.id.tab_java), bar.getChildAt(1));
-        assertSame(root.findViewById(R.id.tab_console), bar.getChildAt(2));
-        assertSame(root.findViewById(R.id.tab_godot), bar.getChildAt(3));
-        assertSame(root.findViewById(R.id.tab_shorts), bar.getChildAt(4));
+        assertEquals("التابات على سطرين", 2, bar.getChildCount());
+        LinearLayout row1 = (LinearLayout) bar.getChildAt(0);
+        LinearLayout row2 = (LinearLayout) bar.getChildAt(1);
+        assertEquals(3, row1.getChildCount());
+        assertEquals(3, row2.getChildCount());
+        assertSame(root.findViewById(R.id.tab_videos), row1.getChildAt(0));
+        assertSame(root.findViewById(R.id.tab_java), row1.getChildAt(1));
+        assertSame(root.findViewById(R.id.tab_console), row1.getChildAt(2));
+        assertSame(root.findViewById(R.id.tab_godot), row2.getChildAt(0));
+        assertSame(root.findViewById(R.id.tab_shorts), row2.getChildAt(1));
+        assertSame(root.findViewById(R.id.tab_tricks), row2.getChildAt(2));
     }
 
     /** اسم تاب الكونسل مثبت: الكورس كونسل بس، والاسم ما يتغيرش بالغلط. */
@@ -64,6 +69,14 @@ public class TabsTest {
         assertEquals("شروحات يوتيوب", shorts.getText().toString());
     }
 
+    /** تاب التركات اسمه لوحده، مش نسخة من اسم تاب تاني. */
+    @Test
+    public void theTricksTabHasItsOwnName() {
+        View root = inflate();
+        TextView tricks = root.findViewById(R.id.tab_tricks_label);
+        assertEquals("تركات برمجية", tricks.getText().toString());
+    }
+
     @Test
     public void tabsBindAndPaintBothWays() {
         Tabs tabs = new Tabs(inflate());   // throws if any tab view is missing
@@ -72,5 +85,6 @@ public class TabsTest {
         tabs.paint(Tabs.CONSOLE);
         tabs.paint(Tabs.GODOT);
         tabs.paint(Tabs.SHORTS);
+        tabs.paint(Tabs.TRICKS);
     }
 }
