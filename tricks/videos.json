@@ -319,6 +319,22 @@
    "duration": "0:28",
    "date": "2026-12-20",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "الأمر اللي فات من غير ما تكتبه",
+   "dir": "trick-41-bang-bang",
+   "file": "bangbang-1080x1920.mp4",
+   "duration": "0:28",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "الشغل النصّي بعيد عن الـ commit",
+   "dir": "trick-42-git-stash",
+   "file": "gitstash-1080x1920.mp4",
+   "duration": "0:30",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
