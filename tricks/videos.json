@@ -87,6 +87,22 @@
    "duration": "0:38",
    "date": "2026-12-20",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "الحالة بتضيع لما الشاشة تلف",
+   "dir": "trick-12-compose-saveable",
+   "file": "compose-saveable-1080x1920.mp4",
+   "duration": "0:34",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "النص بيتقل في اللوب",
+   "dir": "trick-13-java-stringbuilder",
+   "file": "java-stringbuilder-1080x1920.mp4",
+   "duration": "0:31",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
