@@ -335,6 +335,30 @@
    "duration": "0:30",
    "date": "2026-12-20",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "الحركة من غير Animatable",
+   "dir": "trick-43-animate-float-as-state",
+   "file": "animatefloatasstate-1080x1920.mp4",
+   "duration": "0:33",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "النوع الطويل مش لازم يتكتب",
+   "dir": "trick-44-var-type",
+   "file": "vartype-1080x1920.mp4",
+   "duration": "0:29",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "التطبيق بيقف من غير رسالة",
+   "dir": "trick-45-any-exception-breakpoint",
+   "file": "anyexceptionbreakpoint-1080x1920.mp4",
+   "duration": "0:29",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
