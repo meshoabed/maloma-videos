@@ -447,6 +447,14 @@
    "duration": "0:32",
    "date": "2026-12-20",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "ملف اتضاف بالغلط",
+   "dir": "trick-57-git-rm-cached",
+   "file": "gitrmcached-1080x1920.mp4",
+   "duration": "0:36",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
