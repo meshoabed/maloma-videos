@@ -303,6 +303,22 @@
    "duration": "0:32",
    "date": "2026-12-20",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "الدالة بتتكتب برة الكلاس",
+   "dir": "trick-39-kotlin-extension",
+   "file": "kotlinextension-1080x1920.mp4",
+   "duration": "0:33",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "مين بيستخدم ده",
+   "dir": "trick-40-find-usages",
+   "file": "findusages-1080x1920.mp4",
+   "duration": "0:28",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
