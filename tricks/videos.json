@@ -135,6 +135,30 @@
    "duration": "0:31",
    "date": "2026-12-20",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "الصفوف بتاخد حالة بعض",
+   "dir": "trick-18-compose-keys",
+   "file": "compose-keys-1080x1920.mp4",
+   "duration": "0:31",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "اعمل commit لنص الشغل بس",
+   "dir": "trick-19-git-add-patch",
+   "file": "git-add-patch-1080x1920.mp4",
+   "duration": "0:36",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "البريكبوينت اللي بيوقف لما تحب",
+   "dir": "trick-20-conditional-breakpoint",
+   "file": "conditional-breakpoint-1080x1920.mp4",
+   "duration": "0:32",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
