@@ -247,6 +247,22 @@
    "duration": "0:34",
    "date": "2026-12-20",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "كلاس بيانات في سطر",
+   "dir": "trick-32-java-record",
+   "file": "javarecord-1080x1920.mp4",
+   "duration": "0:33",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "نسخة عميقة في سطر",
+   "dir": "trick-33-structuredclone",
+   "file": "structuredclone-1080x1920.mp4",
+   "duration": "0:32",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
