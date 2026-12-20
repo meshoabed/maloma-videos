@@ -423,6 +423,22 @@
    "duration": "0:33",
    "date": "2026-12-20",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "اللوج مليان كلام مش بتاعك",
+   "dir": "trick-54-logcat-tag-filter",
+   "file": "logcattagfilter-1080x1920.mp4",
+   "duration": "0:31",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "دوّر في المشروع كله",
+   "dir": "trick-55-project-search",
+   "file": "projectsearch-1080x1920.mp4",
+   "duration": "0:34",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
