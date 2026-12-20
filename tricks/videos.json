@@ -79,6 +79,14 @@
    "duration": "0:40",
    "date": "2026-12-19",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "دالة واحدة بدل تلات",
+   "dir": "trick-11-kotlin-defaults",
+   "file": "kotlin-defaults-1080x1920.mp4",
+   "duration": "0:38",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
