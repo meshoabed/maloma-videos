@@ -540,6 +540,96 @@
    "date": "2026-12-19",
    "poster": "poster.jpg",
    "youtube": "https://youtube.com/shorts/hbzoGUyFMnM"
+  },
+  {
+   "title": "ليه لما ريكوست واحد يفشل كل الريكوستات بتفشل؟",
+   "dir": "055-one-failure-fails-all",
+   "file": "one-failure-fails-all-1080x1920.mp4",
+   "duration": "0:43",
+   "date": "2026-12-20",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/yVpLM9dhOyo"
+  },
+  {
+   "title": "ليه الشاشة بتقع لما أحط ليستة جوه ليستة؟",
+   "dir": "056-nested-lazy-column",
+   "file": "nested-lazy-column-1080x1920.mp4",
+   "duration": "0:38",
+   "date": "2026-12-20",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/B4CP2iyEDyI"
+  },
+  {
+   "title": "ليه الصورة طالعة مشوّشة على موبايل جديد؟",
+   "dir": "057-blurry-image-new-phone",
+   "file": "blurry-image-new-phone-1080x1920.mp4",
+   "duration": "0:40",
+   "date": "2026-12-20",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/8ljAa_FJIE8"
+  },
+  {
+   "title": "ليه get_node بيرجع null في جودو؟",
+   "dir": "058-get-node-null",
+   "file": "get-node-null-1080x1920.mp4",
+   "duration": "0:49",
+   "date": "2026-12-20",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/6gxNoE0CcJQ"
+  },
+  {
+   "title": "ليه اللعبة طالعة صغيرة على الموبايل في جودو؟",
+   "dir": "059-game-small-mobile",
+   "file": "game-small-mobile-1080x1920.mp4",
+   "duration": "0:51",
+   "date": "2026-12-20",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/UnywOKmJqqs"
+  },
+  {
+   "title": "ليه الملف مش بيتحفظ على الموبايل؟",
+   "dir": "060-file-save-mobile",
+   "file": "file-save-mobile-1080x1920.mp4",
+   "duration": "0:50",
+   "date": "2026-12-20",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/VfYTLf74evk"
+  },
+  {
+   "title": "ليه الرابط بيفتح في المتصفح وبيفشل جوه التطبيق؟",
+   "dir": "061-http-fails-in-app",
+   "file": "http-fails-in-app-1080x1920.mp4",
+   "duration": "0:49",
+   "date": "2026-12-20",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/1X0hZ0OB7Tc"
+  },
+  {
+   "title": "ليه التطبيق بيقع لما أرجع للشاشة اللي قبلها؟",
+   "dir": "062-crash-on-back",
+   "file": "crash-on-back-1080x1920.mp4",
+   "duration": "0:44",
+   "date": "2026-12-20",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/E6FfNlZ_l04"
+  },
+  {
+   "title": "ليه المنبّه بيوصل متأخر؟",
+   "dir": "063-alarm-late",
+   "file": "alarm-late-1080x1920.mp4",
+   "duration": "0:50",
+   "date": "2026-12-20",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/iMCZ0fSTSF4"
+  },
+  {
+   "title": "ليه التطبيق بيقفل لما أفتح الكاميرا؟",
+   "dir": "064-camera-crash",
+   "file": "camera-crash-1080x1920.mp4",
+   "duration": "0:39",
+   "date": "2026-12-20",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/IFG5Y5K3SV0"
   }
  ]
 }
