@@ -367,6 +367,22 @@
    "duration": "0:30",
    "date": "2026-12-20",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "السكرول بيهنج من صورة",
+   "dir": "trick-47-repaint-boundary",
+   "file": "repaintboundary-1080x1920.mp4",
+   "duration": "0:30",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "الحاجة بتتشال من الذاكرة امتى",
+   "dir": "trick-48-queue-free",
+   "file": "queuefree-1080x1920.mp4",
+   "duration": "0:30",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
