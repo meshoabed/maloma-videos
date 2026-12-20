@@ -383,6 +383,22 @@
    "duration": "0:30",
    "date": "2026-12-20",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "for مع الأرقام",
+   "dir": "trick-49-for-of-entries",
+   "file": "forofentries-1080x1920.mp4",
+   "duration": "0:30",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "حوّل الكود لدالة",
+   "dir": "trick-50-extract-method",
+   "file": "extractmethod-1080x1920.mp4",
+   "duration": "0:29",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
