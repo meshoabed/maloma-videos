@@ -271,6 +271,30 @@
    "duration": "0:33",
    "date": "2026-12-20",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "المتغير مش باين في الإنسبكتور",
+   "dir": "trick-35-godot-export",
+   "file": "godoteexport-1080x1920.mp4",
+   "duration": "0:31",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "آخر commit فيه غلطة",
+   "dir": "trick-36-git-amend",
+   "file": "gitamend-1080x1920.mp4",
+   "duration": "0:33",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "شوف قيمة المتغير وانت واقف",
+   "dir": "trick-37-evaluate-expression",
+   "file": "evaluateexpression-1080x1920.mp4",
+   "duration": "0:31",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
