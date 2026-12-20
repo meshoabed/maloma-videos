@@ -463,6 +463,22 @@
    "duration": "0:31",
    "date": "2026-12-20",
    "poster": "poster.jpg"
+  },
+  {
+   "title": "أوامر ورا بعض بشرط",
+   "dir": "trick-59-and-or-chaining",
+   "file": "andorchaining-1080x1920.mp4",
+   "duration": "0:33",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
+  },
+  {
+   "title": "رجعت لنفس المكان في الكود",
+   "dir": "trick-60-ctrl-alt-left",
+   "file": "ctrlaltleft-1080x1920.mp4",
+   "duration": "0:32",
+   "date": "2026-12-20",
+   "poster": "poster.jpg"
   }
  ]
 }
