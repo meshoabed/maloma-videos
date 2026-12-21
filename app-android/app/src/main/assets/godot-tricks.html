@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تركات Godot</title>
+<style>
+  :root{
+    --paper:#f3ede4; --card:#fffdf8; --line:#e2d9c9; --ink:#20242c;
+    --muted:#7a7466; --blue:#2f6bff; --blue-ink:#1d4ed8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--paper);
+    background-image:radial-gradient(rgba(0,0,0,.045) 1px, transparent 1px);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    line-height:1.85;-webkit-text-size-adjust:100%;
+  }
+  .wrap{padding:14px 14px 40px;max-width:760px;margin:0 auto}
+
+  #pull{
+    height:0;overflow:hidden;text-align:center;color:var(--muted);
+    font-size:12.5px;line-height:34px;transition:height .12s ease-out;
+  }
+
+  .video{
+    display:flex;gap:12px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:10px;margin-bottom:10px;cursor:pointer;
+    box-shadow:0 1px 2px rgba(32,36,44,.06);-webkit-tap-highlight-color:transparent;
+  }
+  .video:active{transform:scale(.995)}
+  .thumb{
+    flex:0 0 auto;width:64px;height:88px;border-radius:10px;overflow:hidden;
+    background:linear-gradient(160deg,#e9e1d4,#dcd3c4);
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:20px;text-shadow:0 1px 6px rgba(0,0,0,.45);
+  }
+  .video .col{flex:1 1 auto;min-width:0}
+  .video .t{font-weight:700;font-size:14.5px;line-height:1.55;margin:0 0 4px}
+  .video .m{font-size:12px;color:var(--muted);margin:0 0 8px}
+  .video .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+  .dl,.sh{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--blue);color:#fff;text-decoration:none;
+    border:0;border-radius:10px;padding:7px 11px;
+    font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .sh{background:#fff;color:var(--blue-ink);border:1px solid var(--line)}
+  .dl:active{background:var(--blue-ink)}
+  .sh:active{background:#f1ebe0}
+  .dl svg,.sh svg{width:15px;height:15px;display:block}
+
+  .empty{
+    background:var(--card);border:1px dashed var(--line);border-radius:14px;
+    padding:20px 16px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.8;
+  }
+  .empty b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px;font-weight:700}
+
+  #player{position:fixed;inset:0;background:#0d0f13;display:none;z-index:50}
+  #player.open{display:flex;flex-direction:column}
+  #player .top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;color:#f3ede4;font-size:13px}
+  #player .close{
+    all:unset;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;
+    padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  #player video{flex:1;width:100%;background:#000;min-height:0}
+  #ptitle{padding:10px 14px 18px;color:#f3ede4;font-size:14px;line-height:1.6;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="pull"></div>
+  <div id="videos"></div>
+</div>
+
+<div id="player">
+  <div class="top"><span>تركة جودوت</span><button class="close" id="pclose" type="button">قفل</button></div>
+  <video id="pv" controls playsinline preload="metadata"></video>
+  <p id="ptitle"></p>
+</div>
+
+<script>
+var BASE = 'https://meshoabed.github.io/maloma-videos/';
+var DIR_BASE = BASE + 'godot-tricks/';   // تركات جودوت كلها تحت godot-tricks/
+var VIDEOS = [];
+var videosEl = document.getElementById('videos');
+var pullEl = document.getElementById('pull');
+var playerEl = document.getElementById('player');
+var DL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" ' +
+  'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>';
+var SH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" ' +
+  'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>';
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+function app(state){
+  if (window.MalomaApp && MalomaApp.godotTricksOpen) MalomaApp.godotTricksOpen(state);
+}
+
+function fileUrl(v){ return DIR_BASE + v.dir + '/' + v.file; }
+function downloadName(v){
+  var clean = String(v.title || '')
+    .replace(/[\\\/:*?"<>|؟،؛,.;!']/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 60);
+  if (!clean) clean = 'video';
+  return clean + '.mp4';
+}
+function captionOf(v){
+  var tag = (v && v.tag) ? String(v.tag) : 'جودوت';
+  return '#معلومة_برمجية #' + tag.replace(/\s+/g, '_');
+}
+
+function drawVideos(){
+  if (!VIDEOS.length) {
+    videosEl.innerHTML = '<div class="empty"><b>تركات جودوت لسه هتنزل</b>' +
+      'أول ما تنزل تركة جودوت هنا هتظهر على طول، من غير ما تحدّث التطبيق.</div>';
+    return;
+  }
+  videosEl.innerHTML = VIDEOS.map(function(v, i){
+    var poster = v.poster ? (DIR_BASE + v.dir + '/' + v.poster) : '';
+    return '<div class="video" role="button" tabindex="0" data-i="' + i + '">' +
+      '<div class="thumb">' +
+        (poster ? '<img src="' + esc(poster) + '" alt="" onerror="this.style.display=\'none\'">' : '') +
+        '<div class="play">▶</div>' +
+      '</div>' +
+      '<div class="col">' +
+        '<p class="t">' + esc(v.title) + '</p>' +
+        '<p class="m">' + (v.duration ? esc(v.duration) : 'فيديو') + '</p>' +
+        '<div class="acts">' +
+          '<a class="dl" href="' + esc(fileUrl(v)) + '" download="' + esc(downloadName(v)) +
+            '" rel="noopener" aria-label="تحميل: ' + esc(v.title) + '">' +
+            DL_ICON + '<span>تحميل</span>' +
+          '</a>' +
+          '<button class="sh" type="button" aria-label="مشاركة: ' + esc(v.title) + '">' +
+            SH_ICON + '<span>مشاركة</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  Array.prototype.forEach.call(videosEl.querySelectorAll('.video'), function(el){
+    el.addEventListener('click', function(e){
+      if (e.target.closest && e.target.closest('.acts')) return;
+      playVideo(parseInt(el.getAttribute('data-i'), 10));
+    });
+  });
+  Array.prototype.forEach.call(videosEl.querySelectorAll('.dl'), function(a){
+    a.addEventListener('click', function(e){
+      e.stopPropagation();
+      /* جوه تطبيق الأندرويد: التطبيق هو اللي بيحفظ الفيديو على الموبايل */
+      if (window.MalomaApp && typeof window.MalomaApp.download === 'function') {
+        e.preventDefault();
+        var v = VIDEOS[parseInt(a.parentNode.parentNode.getAttribute('data-i'), 10)];
+        if (!v) return;
+        window.MalomaApp.download(fileUrl(v), downloadName(v), v.title);
+      }
+    });
+  });
+  Array.prototype.forEach.call(videosEl.querySelectorAll('.sh'), function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var v = VIDEOS[parseInt(b.parentNode.parentNode.getAttribute('data-i'), 10)];
+      if (!v) return;
+      var url = fileUrl(v);
+      if (window.MalomaApp && typeof window.MalomaApp.share === 'function') {
+        window.MalomaApp.share(url, downloadName(v), v.title, captionOf(v));
+      } else if (navigator.share) {
+        navigator.share({ title: v.title, text: captionOf(v), url: url }).catch(function(){});
+      } else {
+        window.open(url, '_blank');
+      }
+    });
+  });
+}
+
+function playVideo(i){
+  var v = VIDEOS[i];
+  if (!v) return;
+  var pv = document.getElementById('pv');
+  pv.src = fileUrl(v);
+  document.getElementById('ptitle').textContent = v.title || '';
+  playerEl.classList.add('open');
+  var p = pv.play();
+  if (p && p.catch) p.catch(function(){});
+  app('player');
+}
+
+function closePlayer(){
+  var pv = document.getElementById('pv');
+  try { pv.pause(); } catch (e) {}
+  pv.removeAttribute('src');
+  pv.load();
+  playerEl.classList.remove('open');
+  app('list');
+}
+
+function javaBack(){
+  if (playerEl.classList.contains('open')) { closePlayer(); return true; }
+  return false;
+}
+
+/* ---------------------------------------------------------------- سحب لتحت */
+var pullFrom = null;
+
+function showPull(text, height){
+  pullEl.textContent = text;
+  pullEl.style.height = height + 'px';
+}
+function hidePull(){
+  pullEl.textContent = '';
+  pullEl.style.height = '0px';
+}
+function refreshList(){
+  showPull('بيتحدّث…', 34);
+  if (window.MalomaApp && typeof window.MalomaApp.godotTricksRefresh === 'function') {
+    window.MalomaApp.godotTricksRefresh();
+  }
+  setTimeout(hidePull, 2500);
+}
+
+document.addEventListener('touchstart', function(e){
+  if (e.touches.length === 1 && (window.scrollY || 0) <= 0) {
+    pullFrom = e.touches[0].clientY;
+  } else {
+    pullFrom = null;
+  }
+}, { passive: true });
+
+document.addEventListener('touchmove', function(e){
+  if (pullFrom === null || e.touches.length !== 1) return;
+  var d = e.touches[0].clientY - pullFrom;
+  if (d <= 0) { hidePull(); return; }
+  var h = Math.min(58, Math.round(d * 0.55));
+  showPull(d > 110 ? 'سيب عشان يتحدّث' : 'اسحب لتحت عشان تحدّث', h);
+}, { passive: true });
+
+document.addEventListener('touchend', function(){
+  if (pullFrom === null) return;
+  pullFrom = null;
+  var h = parseFloat(pullEl.style.height || '0');
+  if (h >= 40) { refreshList(); } else { hidePull(); }
+});
+
+document.getElementById('pclose').addEventListener('click', closePlayer);
+
+window.renderVideos = function(data){
+  try {
+    var parsed = (typeof data === 'string') ? JSON.parse(data) : data;
+    VIDEOS = (parsed && parsed.videos) ? parsed.videos : [];
+  } catch (e) { VIDEOS = []; }
+  hidePull();
+  drawVideos();
+};
+
+window.pageBack = javaBack;
+</script>
+</body>
+</html>

@@ -265,6 +265,36 @@
                         android:background="@android:color/transparent" />
                 </LinearLayout>
 
+                <LinearLayout
+                    android:id="@+id/tab_godot_tricks"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingStart="11dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="11dp">
+
+                    <TextView
+                        android:id="@+id/tab_godot_tricks_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tab_godot_tricks"
+                        android:maxLines="1"
+                        android:textColor="@color/muted"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:id="@+id/tab_godot_tricks_line"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@android:color/transparent" />
+                </LinearLayout>
+
             </LinearLayout>
         </HorizontalScrollView>
 
@@ -314,6 +344,12 @@
 
             <WebView
                 android:id="@+id/web_tricks"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <WebView
+                android:id="@+id/web_godot_tricks"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:visibility="gone" />

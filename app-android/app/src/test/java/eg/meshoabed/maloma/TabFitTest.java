@@ -23,7 +23,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 
 /**
- * ست تابات على سطر واحد بيتزحلق: كل اسم لازم يقرأ كامل جوه تابه على أضيق شاشة،
+ * سبع تابات على سطر واحد بيتزحلق: كل اسم لازم يقرأ كامل جوه تابه على أضيق شاشة،
  * والتاب المفتوح لازم الشريط يزحلق عليه بدل ما يسيبه بره الشاشة.
  */
 @RunWith(RobolectricTestRunner.class)
@@ -45,7 +45,7 @@ public class TabFitTest {
         Context ctx = RuntimeEnvironment.getApplication();
         View root = inflateAndLayOut(ctx);
         LinearLayout bar = root.findViewById(R.id.tabs);
-        assertEquals("ست تابات", 6, bar.getChildCount());
+        assertEquals("سبع تابات", 7, bar.getChildCount());
         for (int i = 0; i < bar.getChildCount(); i++) {
             ViewGroup tab = (ViewGroup) bar.getChildAt(i);
             TextView label = (TextView) tab.getChildAt(0);

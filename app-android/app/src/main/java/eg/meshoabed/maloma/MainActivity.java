@@ -86,6 +86,7 @@ public class MainActivity extends Activity {
     private WebView godotWeb;
     private WebView shortsWeb;
     private WebView tricksWeb;
+    private WebView godotTricksWeb;
     private Tabs tabs;
     private int activeTab = 0;
     private volatile String javaState = "list";
@@ -93,6 +94,7 @@ public class MainActivity extends Activity {
     private volatile String godotState = "list";
     private volatile String shortsState = "list";
     private volatile String tricksState = "list";
+    private volatile String godotTricksState = "list";
 
     private View updateBar;
     private TextView updateText;
@@ -369,11 +371,13 @@ public class MainActivity extends Activity {
         tabs.godotTab.setOnClickListener(v -> selectTab(Tabs.GODOT));
         tabs.shortsTab.setOnClickListener(v -> selectTab(Tabs.SHORTS));
         tabs.tricksTab.setOnClickListener(v -> selectTab(Tabs.TRICKS));
+        tabs.godotTricksTab.setOnClickListener(v -> selectTab(Tabs.GODOT_TRICKS));
         setupJavaWeb();
         setupConsoleWeb();
         setupGodotWeb();
         setupShortsWeb();
         setupTricksWeb();
+        setupGodotTricksWeb();
         selectTab(Tabs.VIDEOS);   // التطبيق بيفتح على مكتبة الفيديوهات
     }
 
@@ -525,6 +529,33 @@ public class MainActivity extends Activity {
         tricksWeb.loadUrl("file:///android_asset/tricks.html");
     }
 
+    private void setupGodotTricksWeb() {
+        godotTricksWeb = findViewById(R.id.web_godot_tricks);
+        WebSettings s = godotTricksWeb.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setAllowFileAccess(true);       // godot-tricks.html جوه assets
+        s.setAllowContentAccess(false);
+        s.setTextZoom(100);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        godotTricksWeb.setBackgroundColor(0xFFF3EDE4);
+        godotTricksWeb.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        godotTricksWeb.addJavascriptInterface(new Bridge(), "MalomaApp");
+        godotTricksWeb.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                injectVideos(godotTricksWeb, VideoList.cachedJson(VideoList.GODOT_TRICKS_URL));
+                loadVideos(godotTricksWeb, VideoList.GODOT_TRICKS_URL);
+            }
+        });
+        godotTricksWeb.loadUrl("file:///android_asset/godot-tricks.html");
+    }
+
     private void selectTab(int which) {
         activeTab = which;
         tabs.paint(which);
@@ -536,6 +567,7 @@ public class MainActivity extends Activity {
         godotWeb.setVisibility(which == Tabs.GODOT ? View.VISIBLE : View.GONE);
         shortsWeb.setVisibility(which == Tabs.SHORTS ? View.VISIBLE : View.GONE);
         tricksWeb.setVisibility(which == Tabs.TRICKS ? View.VISIBLE : View.GONE);
+        godotTricksWeb.setVisibility(which == Tabs.GODOT_TRICKS ? View.VISIBLE : View.GONE);
         if (which == Tabs.VIDEOS) {
             web.onResume();
         } else {
@@ -573,6 +605,12 @@ public class MainActivity extends Activity {
             loadVideos(tricksWeb, VideoList.TRICKS_URL);   // أي تركة جديدة تنزل تبان أول ما يفتح القسم
         } else {
             tricksWeb.onPause();
+        }
+        if (which == Tabs.GODOT_TRICKS) {
+            godotTricksWeb.onResume();
+            loadVideos(godotTricksWeb, VideoList.GODOT_TRICKS_URL);   // تركات جودوت بتتقرا من الموقع
+        } else {
+            godotTricksWeb.onPause();
         }
     }
 
@@ -643,6 +681,17 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void tricksOpen(String state) {
             tricksState = (state == null) ? "list" : state;
+        }
+
+        @JavascriptInterface
+        public void godotTricksOpen(String state) {
+            godotTricksState = (state == null) ? "list" : state;
+        }
+
+        /** سحب لتحت في تاب تركات Godot: التطبيق بيقرا الليستة من الموقع تاني. */
+        @JavascriptInterface
+        public void godotTricksRefresh() {
+            runOnUiThread(() -> loadVideos(godotTricksWeb, VideoList.GODOT_TRICKS_URL));
         }
 
         @JavascriptInterface
@@ -1074,6 +1123,14 @@ public class MainActivity extends Activity {
         if (activeTab == Tabs.TRICKS) {
             if (!"list".equals(tricksState)) {
                 tricksWeb.evaluateJavascript("window.pageBack && window.pageBack();", null);
+                return;
+            }
+            selectTab(Tabs.VIDEOS);
+            return;
+        }
+        if (activeTab == Tabs.GODOT_TRICKS) {
+            if (!"list".equals(godotTricksState)) {
+                godotTricksWeb.evaluateJavascript("window.pageBack && window.pageBack();", null);
                 return;
             }
             selectTab(Tabs.VIDEOS);

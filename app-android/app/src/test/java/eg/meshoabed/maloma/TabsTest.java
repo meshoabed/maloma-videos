@@ -20,8 +20,9 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 
 /**
- * شريط التبويبات في الشاشة الحقيقية: سطر واحد بيتزحلق، ستة تابات.
- * الفيديوهات، شروحات جافا، شرح جافا Console، شرح جودوت، شروحات يوتيوب، تركات برمجية.
+ * شريط التبويبات في الشاشة الحقيقية: سطر واحد بيتزحلق، سبع تابات.
+ * الفيديوهات، شروحات جافا، شرح جافا Console، شرح جودوت، شروحات يوتيوب، تركات برمجية،
+ * تركات Godot.
  */
 @RunWith(RobolectricTestRunner.class)
 public class TabsTest {
@@ -36,13 +37,14 @@ public class TabsTest {
         View root = inflate();
         LinearLayout bar = root.findViewById(R.id.tabs);
         assertNotNull("the tab bar is missing from the layout", bar);
-        assertEquals("ست تابات في سطر واحد", 6, bar.getChildCount());
+        assertEquals("سبع تابات في سطر واحد", 7, bar.getChildCount());
         assertSame(root.findViewById(R.id.tab_videos), bar.getChildAt(0));
         assertSame(root.findViewById(R.id.tab_java), bar.getChildAt(1));
         assertSame(root.findViewById(R.id.tab_console), bar.getChildAt(2));
         assertSame(root.findViewById(R.id.tab_godot), bar.getChildAt(3));
         assertSame(root.findViewById(R.id.tab_shorts), bar.getChildAt(4));
         assertSame(root.findViewById(R.id.tab_tricks), bar.getChildAt(5));
+        assertSame(root.findViewById(R.id.tab_godot_tricks), bar.getChildAt(6));
 
         HorizontalScrollView scroll = root.findViewById(R.id.tabs_scroll);
         assertNotNull("the strip needs a horizontal scroller", scroll);
@@ -81,6 +83,14 @@ public class TabsTest {
         assertEquals("تركات برمجية", tricks.getText().toString());
     }
 
+    /** تاب تركات جودوت اسمه لوحده، مش نسخة من اسم تاب جودوت ولا تاب التركات. */
+    @Test
+    public void theGodotTricksTabHasItsOwnName() {
+        View root = inflate();
+        TextView godotTricks = root.findViewById(R.id.tab_godot_tricks_label);
+        assertEquals("تركات Godot", godotTricks.getText().toString());
+    }
+
     @Test
     public void tabsBindAndPaintBothWays() {
         Tabs tabs = new Tabs(inflate());   // throws if any tab view is missing
@@ -90,6 +100,7 @@ public class TabsTest {
         tabs.paint(Tabs.GODOT);
         tabs.paint(Tabs.SHORTS);
         tabs.paint(Tabs.TRICKS);
+        tabs.paint(Tabs.GODOT_TRICKS);
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         assertTrue(true);
     }
