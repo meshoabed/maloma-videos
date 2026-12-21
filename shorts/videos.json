@@ -630,6 +630,96 @@
    "date": "2026-12-20",
    "poster": "poster.jpg",
    "youtube": "https://youtube.com/shorts/IFG5Y5K3SV0"
+  },
+  {
+   "title": "ليه التطبيق بيكراش لما أبعت صورة كبيرة في الـ Intent؟",
+   "dir": "065-intent-big-image",
+   "file": "intent-big-image-1080x1920.mp4",
+   "duration": "0:41",
+   "date": "2026-12-21",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/0Ic9mVkTAWs"
+  },
+  {
+   "title": "ليه lateinit بيكراش مع إن الكود مظبوط؟",
+   "dir": "066-lateinit-crash",
+   "file": "lateinit-crash-1080x1920.mp4",
+   "duration": "0:43",
+   "date": "2026-12-21",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/DcmAyvyGUe4"
+  },
+  {
+   "title": "ليه الكوتلن رافض يعمل smart cast؟",
+   "dir": "067-smart-cast",
+   "file": "smart-cast-1080x1920.mp4",
+   "duration": "0:44",
+   "date": "2026-12-21",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/HfterKgfLuA"
+  },
+  {
+   "title": "ليه الخلفية مش مغطية المساحة كلها؟",
+   "dir": "068-background-padding",
+   "file": "background-padding-1080x1920.mp4",
+   "duration": "0:37",
+   "date": "2026-12-21",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/cECkH1JojXk"
+  },
+  {
+   "title": "ليه الكود جوه LaunchedEffect بيشوف قيمة قديمة؟",
+   "dir": "069-launched-effect-stale",
+   "file": "launched-effect-stale-1080x1920.mp4",
+   "duration": "0:36",
+   "date": "2026-12-21",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/fAxZV4fbfoQ"
+  },
+  {
+   "title": "ليه الملفات مش موجودة في نسخة الأندرويد؟",
+   "dir": "070-export-files-missing",
+   "file": "export-files-missing-1080x1920.mp4",
+   "duration": "0:40",
+   "date": "2026-12-21",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/bTDiyWH8-p0"
+  },
+  {
+   "title": "ليه اللعبة بتتجمد لما أفتح قائمة الإيقاف؟",
+   "dir": "071-pause-menu-frozen",
+   "file": "pause-menu-frozen-1080x1920.mp4",
+   "duration": "0:35",
+   "date": "2026-12-21",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/s-XSeU78GLI"
+  },
+  {
+   "title": "الملف اللي المستخدم اختاره بيقفل بعد الريستارت؟",
+   "dir": "072-picked-file-lost",
+   "file": "picked-file-lost-1080x1920.mp4",
+   "duration": "0:42",
+   "date": "2026-12-21",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/qIBQC_0WIT4"
+  },
+  {
+   "title": "ضفت مكتبة والـ build بقى بيرفض يكمبايل؟",
+   "dir": "073-library-build-fails",
+   "file": "library-build-fails-1080x1920.mp4",
+   "duration": "0:44",
+   "date": "2026-12-21",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/w1vYE1wsW1o"
+  },
+  {
+   "title": "الـ APK القديم مش بيتنصب على موبايل أندرويد 14؟",
+   "dir": "074-apk-android14-install",
+   "file": "apk-android14-install-1080x1920.mp4",
+   "duration": "0:40",
+   "date": "2026-12-21",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/usLEYScTG-M"
   }
  ]
 }
