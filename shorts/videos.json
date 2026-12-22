@@ -720,6 +720,60 @@
    "date": "2026-12-21",
    "poster": "poster.jpg",
    "youtube": "https://youtube.com/shorts/usLEYScTG-M"
+  },
+  {
+   "title": "الشاشة بقت تحت شريط الحالة بعد ما رفعت الـ target؟",
+   "dir": "075-edge-to-edge-target35",
+   "file": "edge-to-edge-target35-1080x1920.mp4",
+   "duration": "0:37",
+   "date": "2026-12-22",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/LEqNpkqO7SM"
+  },
+  {
+   "title": "الوضع الليلي بيقلب ألوان التطبيق لوحده؟",
+   "dir": "076-night-mode-colors",
+   "file": "night-mode-colors-1080x1920.mp4",
+   "duration": "0:37",
+   "date": "2026-12-22",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/jAUrw_Z06QU"
+  },
+  {
+   "title": "التطبيق بيقع لما يفتح صورة من الكاميرا؟",
+   "dir": "077-camera-photo-crash",
+   "file": "camera-photo-crash-1080x1920.mp4",
+   "duration": "0:43",
+   "date": "2026-12-22",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/ITPJxEZjrcE"
+  },
+  {
+   "title": "الـ extension اللي كتبتها مش بتتنفذ؟",
+   "dir": "078-kotlin-extension-not-called",
+   "file": "kotlin-extension-not-called-1080x1920.mp4",
+   "duration": "0:40",
+   "date": "2026-12-22",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/G_x8QA66EE4"
+  },
+  {
+   "title": "الـ return جوه forEach طلعت من الدالة كلها؟",
+   "dir": "079-foreach-return-nonlocal",
+   "file": "foreach-return-nonlocal-1080x1920.mp4",
+   "duration": "0:40",
+   "date": "2026-12-22",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/W-2dk4dri2s"
+  },
+  {
+   "title": "الليستة بتاخد حالة العنصر الغلط لما تترتب من جديد؟",
+   "dir": "080-lazy-list-key-state",
+   "file": "lazy-list-key-state-1080x1920.mp4",
+   "duration": "0:35",
+   "date": "2026-12-22",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/sK4j8dQg6NA"
   }
  ]
 }
