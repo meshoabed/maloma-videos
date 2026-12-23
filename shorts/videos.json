@@ -774,6 +774,69 @@
    "date": "2026-12-22",
    "poster": "poster.jpg",
    "youtube": "https://youtube.com/shorts/sK4j8dQg6NA"
+  },
+  {
+   "title": "آخر عنصر في الليستة مستخبي تحت الشريط؟",
+   "dir": "081-list-last-item-hidden",
+   "file": "list-last-item-hidden-1080x1920.mp4",
+   "duration": "0:28",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/sswb3aIE-c4"
+  },
+  {
+   "title": "العدو بيموت وبيكمل يضربك؟",
+   "dir": "082-enemy-dies-still-attacks",
+   "file": "enemy-dies-still-attacks-1080x1920.mp4",
+   "duration": "0:39",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/GXWXRaHrxUA"
+  },
+  {
+   "title": "حفظ اللعبة على الويب بيضيع؟",
+   "dir": "083-godot-web-save-lost",
+   "file": "godot-web-save-lost-1080x1920.mp4",
+   "duration": "0:36",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/Fg_KiurrCtc"
+  },
+  {
+   "title": "الشاشة مش بتتحدث لما أغير القيمة؟",
+   "dir": "084-screen-not-updating",
+   "file": "screen-not-updating-1080x1920.mp4",
+   "duration": "0:46",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/C0zVc6kZrK8"
+  },
+  {
+   "title": "غيّرت في النسخة ولقيت الأصل اتغير؟",
+   "dir": "085-shallow-copy-mutation",
+   "file": "shallow-copy-mutation-1080x1920.mp4",
+   "duration": "0:41",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/8D9s5tRsoCo"
+  },
+  {
+   "title": "رجعت للتطبيق بعد ساعة والبيانات اختفت؟",
+   "dir": "086-data-lost-after-hour",
+   "file": "data-lost-after-hour-1080x1920.mp4",
+   "duration": "0:40",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/tLzz3reFJuE"
+  },
+  {
+   "title": "الإشعار مش بيفتح التطبيق على أندرويد ١٢؟",
+   "dir": "087-notification-tap-android12",
+   "file": "notification-tap-android12-1080x1920.mp4",
+   "duration": "0:41",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/GTstqDfp7bI"
   }
  ]
 }
