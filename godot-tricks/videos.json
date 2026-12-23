@@ -1,3 +1,58 @@
 {
- "videos": []
+ "videos": [
+  {
+   "title": "تركات GoDot #1 | ليه F5 بيفتح مشهد غير اللي انت شايفه؟",
+   "dir": "001-f5-wrong-scene",
+   "file": "f5-wrong-scene-1080x1920.mp4",
+   "duration": "1:46",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/D4NTo74x4YM"
+  },
+  {
+   "title": "تركات GoDot #2 | ليه شغلك بيضيع لما تقفل البرنامج؟",
+   "dir": "002-work-lost-on-close",
+   "file": "work-lost-on-close-1080x1920.mp4",
+   "duration": "1:26",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/iWKqFSeNLq0"
+  },
+  {
+   "title": "تركات GoDot #3 | إزاي تنسخ نود بدل ما تعملها من أول؟",
+   "dir": "003-duplicate-node",
+   "file": "duplicate-node-1080x1920.mp4",
+   "duration": "1:31",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/9D4Pub1Erf4"
+  },
+  {
+   "title": "تركات GoDot #4 | فين زرار إضافة نود؟ مش لاقيه",
+   "dir": "004-add-node-button",
+   "file": "add-node-button-1080x1920.mp4",
+   "duration": "1:21",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/CWWGGwJsEuc"
+  },
+  {
+   "title": "تركات GoDot #5 | مشهدك ضاع وسط الملفات؟ افتحه بحرفين",
+   "dir": "005-find-scene-quick",
+   "file": "find-scene-quick-1080x1920.mp4",
+   "duration": "1:24",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/m0isPgjMrYE"
+  },
+  {
+   "title": "تركات GoDot #6 | بتدور على كلمة فين في المشروع كله؟",
+   "dir": "006-search-in-project",
+   "file": "search-in-project-1080x1920.mp4",
+   "duration": "1:22",
+   "date": "2026-12-23",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/fCRv-2Ux7MI"
+  }
+ ]
 }
