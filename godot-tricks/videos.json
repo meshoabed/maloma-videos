@@ -53,6 +53,33 @@
    "date": "2026-12-23",
    "poster": "poster.jpg",
    "youtube": "https://youtube.com/shorts/fCRv-2Ux7MI"
+  },
+  {
+   "title": "تركات GoDot #7 | النود ضاعت من الشاشة؟ رجّعها في ثانية",
+   "dir": "007-node-lost-offscreen",
+   "file": "node-lost-offscreen-1080x1920.mp4",
+   "duration": "1:21",
+   "date": "2026-12-24",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/iEIDjmEEqpA"
+  },
+  {
+   "title": "تركات GoDot #8 | اللعبة واقفة ومش عارف ليه؟ الأخطاء بتظهر هنا",
+   "dir": "008-game-frozen-errors",
+   "file": "game-frozen-errors-1080x1920.mp4",
+   "duration": "1:21",
+   "date": "2026-12-24",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/K4owxiT0i1k"
+  },
+  {
+   "title": "تركات GoDot #23 | إزاي تربط سيجنال من غير ما تكتب كود؟",
+   "dir": "023-connect-signal-no-code",
+   "file": "connect-signal-no-code-1080x1920.mp4",
+   "duration": "1:25",
+   "date": "2026-12-24",
+   "poster": "poster.jpg",
+   "youtube": "https://youtube.com/shorts/cTyzRS0waGA"
   }
  ]
 }
